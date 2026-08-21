@@ -106,15 +106,15 @@
   },
   {
    "path": "seeds/invoice_field_citation.csv",
-   "sql": "source_file,field,field_value,page_number,quote,verified\n"
+   "sql": "source_file,field,field_value,page_number,quote,verified\ninv_001,invoice_number,NT-4471,1,Invoice No.: NT-4471,true\ninv_001,vendor_name,Northwind Traders,1,Northwind Traders,true\ninv_001,invoice_date,2026-07-02,1,Invoice Date: 2026-07-02,true\ninv_001,due_date,2026-08-01,1,Payment Due: 2026-08-01,true\ninv_001,currency,USD,1,Currency: USD,true\ninv_001,total,241.00,1,Invoice Total USD 241.00,true\ninv_001,line.1.description,\"Hex bolt M10x50, zinc\",1,\"Hex bolt M10x50, zinc 200 0.42 84.00\",true\ninv_001,line.1.qty,200,1,\"Hex bolt M10x50, zinc 200 0.42 84.00\",true\ninv_001,line.1.unit_price,0.42,1,\"Hex bolt M10x50, zinc 200 0.42 84.00\",true\ninv_001,line.1.line_total,84.0,1,\"Hex bolt M10x50, zinc 200 0.42 84.00\",true\ninv_001,line.2.description,Steel washer M10,1,Steel washer M10 500 0.08 40.00,true\ninv_001,line.2.qty,500,1,Steel washer M10 500 0.08 40.00,true\ninv_001,line.2.unit_price,0.08,1,Steel washer M10 500 0.08 40.00,true\ninv_001,line.2.line_total,40.0,1,Steel washer M10 500 0.08 40.00,true\ninv_001,line.3.description,\"Threadlocker 243, 50ml\",1,\"Threadlocker 243, 50ml 12 9.75 117.00\",true\ninv_001,line.3.qty,12,1,\"Threadlocker 243, 50ml 12 9.75 117.00\",true\ninv_001,line.3.unit_price,9.75,1,\"Threadlocker 243, 50ml 12 9.75 117.00\",true\ninv_001,line.3.line_total,117.0,1,\"Threadlocker 243, 50ml 12 9.75 117.00\",true\n"
   },
   {
    "path": "seeds/invoice_landing.csv",
-   "sql": "source_file,invoice_number,vendor_name,invoice_date,due_date,currency,total_amount,page_count,expected_line_count,model_name,extract_seconds,tokens_per_second\n"
+   "sql": "source_file,invoice_number,vendor_name,invoice_date,due_date,currency,total_amount,page_count,expected_line_count,model_name,extract_seconds,tokens_per_second\ninv_001,NT-4471,Northwind Traders,2026-07-02,2026-08-01,USD,241.00,1,3,qwen2.5:3b,68.0,14.3\n"
   },
   {
    "path": "seeds/invoice_line_landing.csv",
-   "sql": "source_file,line_num,description,qty,unit_price,line_total\n"
+   "sql": "source_file,line_num,description,qty,unit_price,line_total\ninv_001,1,\"Hex bolt M10x50, zinc\",200.0,0.42,84.0\ninv_001,2,Steel washer M10,500.0,0.08,40.0\ninv_001,3,\"Threadlocker 243, 50ml\",12.0,9.75,117.0\n"
   },
   {
    "path": "seeds/invoice_quarantine.csv",

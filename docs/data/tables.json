@@ -1,8 +1,316 @@
 {
- "fact_invoice": [],
- "fact_invoice_line": [],
- "dim_vendor": [],
- "dim_field_citation": [],
- "dim_invoice_status": [],
- "dm_payables": []
+ "fact_invoice": [
+  {
+   "invoice_key": 5411684357314724021,
+   "vendor_key": 8164170734568788180,
+   "source_file": "inv_001",
+   "invoice_number": "NT-4471",
+   "invoice_date": "2026-07-02",
+   "due_date": "2026-08-01",
+   "currency": "USD",
+   "total_amount": "241.00",
+   "line_total_sum": "241.00",
+   "line_count": 3,
+   "field_count": 18,
+   "verified_field_count": 18,
+   "page_count": 1,
+   "expected_line_count": 3,
+   "is_total_consistent": true,
+   "has_due_date": true,
+   "all_fields_cited": true,
+   "are_lines_complete": true,
+   "model_name": "qwen2.5:3b",
+   "extract_seconds": "68.0",
+   "tokens_per_second": "14.3",
+   "dbt_run_timestamp": "2026-08-21 20:37:57.129000+00:00"
+  }
+ ],
+ "fact_invoice_line": [
+  {
+   "invoice_line_key": 5913582224251102403,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "line_num": 1,
+   "description": "Hex bolt M10x50, zinc",
+   "qty": "200.00",
+   "unit_price": "0.42",
+   "line_total": "84.00",
+   "dbt_run_timestamp": "2026-08-21 20:37:57.125000+00:00"
+  },
+  {
+   "invoice_line_key": 17626228830143203059,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "line_num": 2,
+   "description": "Steel washer M10",
+   "qty": "500.00",
+   "unit_price": "0.08",
+   "line_total": "40.00",
+   "dbt_run_timestamp": "2026-08-21 20:37:57.125000+00:00"
+  },
+  {
+   "invoice_line_key": 14394353796420475730,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "line_num": 3,
+   "description": "Threadlocker 243, 50ml",
+   "qty": "12.00",
+   "unit_price": "9.75",
+   "line_total": "117.00",
+   "dbt_run_timestamp": "2026-08-21 20:37:57.125000+00:00"
+  }
+ ],
+ "dim_vendor": [
+  {
+   "vendor_key": 8164170734568788180,
+   "vendor_name": "Northwind Traders",
+   "billing_currency": "USD",
+   "first_invoice_date": "2026-07-02",
+   "last_invoice_date": "2026-07-02",
+   "dbt_run_timestamp": "2026-08-21 20:37:57.096000+00:00"
+  }
+ ],
+ "dim_field_citation": [
+  {
+   "citation_key": 6440144879100845176,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "invoice_number",
+   "field_value": "NT-4471",
+   "page_number": 1,
+   "quote": "Invoice No.: NT-4471",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 11274591632751273155,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "vendor_name",
+   "field_value": "Northwind Traders",
+   "page_number": 1,
+   "quote": "Northwind Traders",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 3013427121879768985,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "invoice_date",
+   "field_value": "2026-07-02",
+   "page_number": 1,
+   "quote": "Invoice Date: 2026-07-02",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 8116855436137939531,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "due_date",
+   "field_value": "2026-08-01",
+   "page_number": 1,
+   "quote": "Payment Due: 2026-08-01",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 5260441358973034899,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "currency",
+   "field_value": "USD",
+   "page_number": 1,
+   "quote": "Currency: USD",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 9545871835134548017,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "total",
+   "field_value": "241.00",
+   "page_number": 1,
+   "quote": "Invoice Total USD 241.00",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 12148223430295105144,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.1.description",
+   "field_value": "Hex bolt M10x50, zinc",
+   "page_number": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 8775184135856244176,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.1.qty",
+   "field_value": "200",
+   "page_number": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 1227141089501288214,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.1.unit_price",
+   "field_value": "0.42",
+   "page_number": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 15881980142789815821,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.1.line_total",
+   "field_value": "84.0",
+   "page_number": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 10930810997352837476,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.2.description",
+   "field_value": "Steel washer M10",
+   "page_number": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 6239016785994127870,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.2.qty",
+   "field_value": "500",
+   "page_number": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 1471959130164840580,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.2.unit_price",
+   "field_value": "0.08",
+   "page_number": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 12084565246082869632,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.2.line_total",
+   "field_value": "40.0",
+   "page_number": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 5537522347684490347,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.3.description",
+   "field_value": "Threadlocker 243, 50ml",
+   "page_number": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 13036323251853856531,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.3.qty",
+   "field_value": "12",
+   "page_number": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 7265250438602825682,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.3.unit_price",
+   "field_value": "9.75",
+   "page_number": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  },
+  {
+   "citation_key": 4084577791039575323,
+   "invoice_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "field": "line.3.line_total",
+   "field_value": "117.0",
+   "page_number": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+  }
+ ],
+ "dim_invoice_status": [
+  {
+   "invoice_status_key": 5411684357314724021,
+   "source_file": "inv_001",
+   "status": "landed",
+   "reason": null,
+   "failed_field": null,
+   "detail": null,
+   "dbt_run_timestamp": "2026-08-21 20:37:57.043000+00:00"
+  }
+ ],
+ "dm_payables": [
+  {
+   "vendor_key": 8164170734568788180,
+   "vendor_name": "Northwind Traders",
+   "currency": "USD",
+   "due_bucket": "overdue",
+   "invoice_count": 1,
+   "open_total": "241.00",
+   "total_mismatch_count": 0,
+   "incomplete_read_count": 0,
+   "uncited_field_count": 0,
+   "dbt_run_timestamp": "2026-08-21 20:37:59.221000+00:00"
+  }
+ ]
 }
