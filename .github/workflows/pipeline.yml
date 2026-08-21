@@ -27,6 +27,8 @@ jobs:
       DBT_PROFILES_DIR: .
       OLLAMA_URL: http://localhost:11434
       OLLAMA_MODEL: qwen2.5:3b
+      # Keep a whole dispatch under three minutes on a free runner.
+      EXTRACT_BUDGET_S: "90"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

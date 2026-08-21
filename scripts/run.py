@@ -49,7 +49,7 @@ TIMEOUT_S = int(os.environ.get("OLLAMA_TIMEOUT", "120"))
 # A GitHub runner generates about eight times slower than a desktop CPU, so the
 # retries are bounded by wall clock rather than by count: when the budget is
 # gone the best attempt so far is the answer.
-BUDGET_S = float(os.environ.get("EXTRACT_BUDGET_S", "150"))
+BUDGET_S = float(os.environ.get("EXTRACT_BUDGET_S", "90"))
 # Greedy first. A retry at temperature 0 would repeat the same answer word for
 # word, so each retry warms up instead: the citation check picks the winner.
 TEMPERATURES = [0.0, 0.3, 0.6, 0.9]

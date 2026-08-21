@@ -71,7 +71,7 @@ correct, with the same share of them traceable to the page they were quoted from
 | whole dispatch, checkout to commit | — | 2 min 31 s |
 
 The runner generates about eight times slower than this box, so the retries are bounded by
-a wall clock rather than by a count: `EXTRACT_BUDGET_S` (150 s by default) stops the loop
+a wall clock rather than by a count: `EXTRACT_BUDGET_S` (90 s on the runner) stops the loop
 and keeps the best attempt so far. Model blobs are cached between dispatches, so only the
 first run pays the ~2 GB pull. CI does not run the model at all: it builds and tests
 against the committed extractions and finishes in about 50 seconds.
