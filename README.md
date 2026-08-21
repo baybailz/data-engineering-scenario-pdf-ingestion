@@ -33,10 +33,10 @@ in its own quote. The eight invoices are built to make that check earn its keep:
 | `inv_007` | the total cell reads `TBD` | cited correctly and still unusable → **quarantined**, `field_not_readable` |
 
 A citation is not a correctness proof: the model can quote the right line and put the
-wrong number beside it. `scorecard.json` measures both, against `golden/invoices.json` —
-the answer key written by the same script that drew the PDFs. The console's scorecard tab
-carries the current numbers; a full eight-invoice pass on this box scores 93–95% of fields
-correct, with the same share of them traceable to the page they were quoted from.
+wrong number beside it. `scorecard.json` measures both against `golden/invoices.json`, the
+answer key written by the same script that drew the PDFs. A full eight-invoice pass on this
+box scores 93–95% of fields correct, with the same share traceable to the page they were
+quoted from. The console's scorecard tab carries the current numbers.
 
 ## How it works
 
@@ -71,13 +71,12 @@ correct, with the same share of them traceable to the page they were quoted from
 | whole dispatch, checkout to commit | — | 2 min 40 s to 3 min 30 s |
 
 The runner generates about seven times slower than this box, which is the whole tuning
-problem. Retries are bounded by a wall clock rather than a count (`EXTRACT_BUDGET_S`, 90 s),
-and `num_predict` is capped at 500 tokens for the header and 1100 for the item table, which
-bounds the time as much as the length. Before those caps the six-row two-page invoice spent
-298 seconds on the runner and timed out its HTTP call on the try before that; with them the
-longest extraction is 70 seconds and the rest of a dispatch is restoring the model cache,
-which is the part that varies. CI does not run the model at all: it builds and tests against
-the committed extractions in about 40 seconds.
+problem. Retries are bounded by a wall clock, not a count (`EXTRACT_BUDGET_S`, 90 s), and
+`num_predict` is capped at 500 tokens for the header and 1100 for the item table. Before
+those caps the six-row two-page invoice spent 298 seconds on the runner, and timed out its
+HTTP call on the try before that. With them the longest extraction is 70 seconds, and
+restoring the model cache is the part that varies. CI does not run the model at all: it
+builds and tests the committed extractions in about 40 seconds.
 
 ## Layout
 

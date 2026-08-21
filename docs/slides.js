@@ -93,8 +93,8 @@ window.SLIDES = [
       <p class="lead">${m(ex.source_file + '.pdf')} · ${ex.page_count} pages ·
         ${S.esc(ex.model)} · ${ex.extract_seconds}s. Left, the text pdfplumber reads.
         Right, what the model said and the line it says each value came from. Highlighted rows
-        are the ones whose quote was not on the page the model named: those values are dropped,
-        and if a required field is one of them the invoice never lands.</p>
+        quote something that is not on the page the model named. Those values are dropped, and
+        an invoice missing a required field never lands.</p>
       ${two(`${S.codePanel(ex.source_file + '.pdf', 'pdfplumber, page by page', text, 'txt', 430)}
         ${verdict(['Field', 'Page · found', 'Quote the model returned'], body)}`,
         '0.85fr 1.15fr')}`;}},
