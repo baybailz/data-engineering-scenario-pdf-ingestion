@@ -1,73 +1,73 @@
 {
  "model": "qwen2.5:3b",
- "invoices_scored": 1,
+ "invoices_scored": 2,
  "fields": [
   {
    "field": "invoice_number",
-   "correct": 1,
-   "total": 1,
+   "correct": 2,
+   "total": 2,
    "accuracy": 1.0
   },
   {
    "field": "vendor_name",
-   "correct": 1,
-   "total": 1,
+   "correct": 2,
+   "total": 2,
    "accuracy": 1.0
   },
   {
    "field": "invoice_date",
-   "correct": 1,
-   "total": 1,
+   "correct": 2,
+   "total": 2,
    "accuracy": 1.0
   },
   {
    "field": "due_date",
-   "correct": 1,
-   "total": 1,
+   "correct": 2,
+   "total": 2,
    "accuracy": 1.0
   },
   {
    "field": "currency",
-   "correct": 1,
-   "total": 1,
+   "correct": 2,
+   "total": 2,
    "accuracy": 1.0
   },
   {
    "field": "total",
-   "correct": 1,
-   "total": 1,
+   "correct": 2,
+   "total": 2,
    "accuracy": 1.0
   },
   {
    "field": "description",
-   "correct": 3,
-   "total": 3,
+   "correct": 7,
+   "total": 7,
    "accuracy": 1.0
   },
   {
    "field": "qty",
-   "correct": 3,
-   "total": 3,
+   "correct": 7,
+   "total": 7,
    "accuracy": 1.0
   },
   {
    "field": "unit_price",
-   "correct": 3,
-   "total": 3,
+   "correct": 7,
+   "total": 7,
    "accuracy": 1.0
   },
   {
    "field": "line_total",
-   "correct": 3,
-   "total": 3,
+   "correct": 7,
+   "total": 7,
    "accuracy": 1.0
   }
  ],
  "field_accuracy": 1.0,
- "fields_correct": 18,
- "fields_scored": 18,
- "citations_verified": 18,
- "citations": 18,
+ "fields_correct": 40,
+ "fields_scored": 40,
+ "citations_verified": 40,
+ "citations": 40,
  "citation_verified_rate": 1.0,
  "quarantined": 0,
  "quarantine_correct": 0,
@@ -87,6 +87,19 @@
    "citations": 18,
    "extract_seconds": 67.8,
    "tokens_per_second": 14.2
+  },
+  {
+   "source_file": "inv_002",
+   "pages": 1,
+   "status": "landed",
+   "expected_status": "landed",
+   "fields_correct": 22,
+   "fields_total": 22,
+   "field_accuracy": 1.0,
+   "citations_verified": 22,
+   "citations": 22,
+   "extract_seconds": 80.2,
+   "tokens_per_second": 13.7
   }
  ]
 }

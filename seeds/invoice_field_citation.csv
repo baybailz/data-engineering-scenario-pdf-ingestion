@@ -17,3 +17,25 @@ inv_001,line.3.description,"Threadlocker 243, 50ml",1,"Threadlocker 243, 50ml 12
 inv_001,line.3.qty,12,1,"Threadlocker 243, 50ml 12 9.75 117.00",true
 inv_001,line.3.unit_price,9.75,1,"Threadlocker 243, 50ml 12 9.75 117.00",true
 inv_001,line.3.line_total,117.0,1,"Threadlocker 243, 50ml 12 9.75 117.00",true
+inv_002,invoice_number,BAL-2026-0188,1,Invoice # BAL-2026-0188,true
+inv_002,vendor_name,Baltic Supply GmbH,1,Baltic Supply GmbH,true
+inv_002,invoice_date,05/07/2026,1,Date 05/07/2026,true
+inv_002,due_date,04/08/2026,1,Payment due 04/08/2026,true
+inv_002,currency,EUR,1,Currency EUR,true
+inv_002,total,760.80,1,Gesamt / Total EUR 760.80,true
+inv_002,line.1.description,"Aluminium profile 40x40, 2m",1,"Aluminium profile 40x40, 2m 24 18.60 446.40",true
+inv_002,line.1.qty,24,1,"Aluminium profile 40x40, 2m 24 18.60 446.40",true
+inv_002,line.1.unit_price,18.6,1,"Aluminium profile 40x40, 2m 24 18.60 446.40",true
+inv_002,line.1.line_total,446.4,1,"Aluminium profile 40x40, 2m 24 18.60 446.40",true
+inv_002,line.2.description,Corner bracket 40 series,1,Corner bracket 40 series 96 2.15 206.40,true
+inv_002,line.2.qty,96,1,Corner bracket 40 series 96 2.15 206.40,true
+inv_002,line.2.unit_price,2.15,1,Corner bracket 40 series 96 2.15 206.40,true
+inv_002,line.2.line_total,206.4,1,Corner bracket 40 series 96 2.15 206.40,true
+inv_002,line.3.description,T-slot nut M8,1,T-slot nut M8 240 0.34 81.60,true
+inv_002,line.3.qty,240,1,T-slot nut M8 240 0.34 81.60,true
+inv_002,line.3.unit_price,0.34,1,T-slot nut M8 240 0.34 81.60,true
+inv_002,line.3.line_total,81.6,1,T-slot nut M8 240 0.34 81.60,true
+inv_002,line.4.description,End cap 40x40 black,1,End cap 40x40 black 48 0.55 26.40,true
+inv_002,line.4.qty,48,1,End cap 40x40 black 48 0.55 26.40,true
+inv_002,line.4.unit_price,0.55,1,End cap 40x40 black 48 0.55 26.40,true
+inv_002,line.4.line_total,26.4,1,End cap 40x40 black 48 0.55 26.40,true
