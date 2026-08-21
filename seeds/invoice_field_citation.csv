@@ -149,3 +149,17 @@ inv_007,line.4.description,Chain breaker tool,1,Chain breaker tool 1 57.00 57.00
 inv_007,line.4.qty,1,1,Chain breaker tool 1 57.00 57.00,true
 inv_007,line.4.unit_price,57,1,Chain breaker tool 1 57.00 57.00,true
 inv_007,line.4.line_total,57,1,Chain breaker tool 1 57.00 57.00,true
+inv_008,invoice_number,BAL-2026-0219,1,Invoice # BAL-2026-0219,true
+inv_008,vendor_name,Baltic Supply GmbH,1,Baltic Supply GmbH,true
+inv_008,invoice_date,29/07/2026,1,Date 29/07/2026,true
+inv_008,due_date,28/08/2026,1,Payment due 28/08/2026,true
+inv_008,currency,EUR,1,Currency EUR,true
+inv_008,total,307.00,1,Gesamt / Total EUR 307.00,true
+inv_008,line.1.description,"Cable drag chain 15x30, 1m",1,"Cable drag chain 15x30, 1m 20 12.80 256.00",true
+inv_008,line.1.qty,15,1,"Cable drag chain 15x30, 1m 20 12.80 256.00",true
+inv_008,line.1.unit_price,12.8,1,"Cable drag chain 15x30, 1m 20 12.80 256.00",true
+inv_008,line.1.line_total,256,1,"Cable drag chain 15x30, 1m 20 12.80 256.00",true
+inv_008,line.2.description,"Cable tie 200mm, pack 100",1,"Cable tie 200mm, pack 100 15 3.40 51.00",true
+inv_008,line.2.qty,200,1,"Cable tie 200mm, pack 100 15 3.40 51.00",true
+inv_008,line.2.unit_price,3.4,1,"Cable tie 200mm, pack 100 15 3.40 51.00",true
+inv_008,line.2.line_total,51,1,"Cable tie 200mm, pack 100 15 3.40 51.00",true
