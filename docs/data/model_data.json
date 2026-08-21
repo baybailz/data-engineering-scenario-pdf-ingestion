@@ -1,6 +1,30 @@
 {
  "dim_field_citation": [
   {
+   "citation_key": 84864410858282096,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.3.description",
+   "field_value": "T-slot nut M10",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 96739787442952710,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.6.line_total",
+   "field_value": "577.5",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "is_verified": false,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
    "citation_key": 249788835609216039,
    "invoice_key": 3118849560457716860,
    "source_file": "inv_004",
@@ -10,7 +34,19 @@
    "quote": "Shaft collar 20mm 45 3.25 146.25",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 274735861145830241,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "invoice_date",
+   "field_value": "17/07/2026",
+   "page_number": 1,
+   "quote": "Date 17/07/2026",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 280140699397894200,
@@ -22,7 +58,43 @@
    "quote": "TOTAL DUE USD 738.00",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 429221328412390046,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.5.qty",
+   "field_value": "12",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "is_verified": false,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 508007256993251991,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.4.qty",
+   "field_value": "24",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 893470352546474065,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.4.line_total",
+   "field_value": "189.6",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 1010075734696922539,
@@ -34,7 +106,7 @@
    "quote": "Shaft collar 20mm 45 3.25 146.25",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 1094583320324617448,
@@ -46,7 +118,7 @@
    "quote": "Grease cartridge EP2 18 6.40 115.20",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 1188415599501732307,
@@ -58,7 +130,7 @@
    "quote": "Safety glasses, clear AF 60 4.80 288.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 1227141089501288214,
@@ -70,7 +142,19 @@
    "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 1253018417849471140,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.6.unit_price",
+   "field_value": "96.25",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "is_verified": false,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 1427113714001267433,
@@ -82,7 +166,7 @@
    "quote": "CASCADE INDUSTRIAL SUPPLY",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 1471959130164840580,
@@ -94,7 +178,19 @@
    "quote": "Steel washer M10 500 0.08 40.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 1486748129455833116,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.1.unit_price",
+   "field_value": "31.4",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 1760483119622634470,
@@ -106,7 +202,7 @@
    "quote": "Retaining ring 20mm 100 0.62 62.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 2389905149599865458,
@@ -118,7 +214,19 @@
    "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 2598955995073499691,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "vendor_name",
+   "field_value": "Baltic Supply GmbH",
+   "page_number": 1,
+   "quote": "Baltic Supply GmbH",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 2664496655865095878,
@@ -130,7 +238,7 @@
    "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 2665648991556836817,
@@ -142,7 +250,7 @@
    "quote": "Retaining ring 20mm 100 0.62 62.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 2713060456793519923,
@@ -154,7 +262,7 @@
    "quote": "End cap 40x40 black 48 0.55 26.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 3013427121879768985,
@@ -166,7 +274,7 @@
    "quote": "Invoice Date: 2026-07-02",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 3067246142944059994,
@@ -178,7 +286,7 @@
    "quote": "Safety glasses, clear AF 60 4.80 288.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 3136140150372379954,
@@ -190,7 +298,31 @@
    "quote": "Invoice Date:",
    "is_verified": false,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 3666664157417440038,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.5.unit_price",
+   "field_value": "84.5",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "is_verified": false,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 3851842831198790778,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.2.qty",
+   "field_value": "72",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 4051377186158574533,
@@ -202,7 +334,7 @@
    "quote": "Corner bracket 40 series 96 2.15 206.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 4084577791039575323,
@@ -214,7 +346,7 @@
    "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 4137251874037577822,
@@ -226,7 +358,7 @@
    "quote": "Nitrile gloves, size large 40 11.25 450.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 4276775200903164584,
@@ -238,7 +370,19 @@
    "quote": "Ball bearing 6204-2RS 30 5.90 177.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 4576289739913853375,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "total",
+   "field_value": "2,652.30",
+   "page_number": 1,
+   "quote": "Gesamt / Total EUR 2,652.30",
+   "is_verified": false,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 4663686367811573278,
@@ -250,7 +394,19 @@
    "quote": "Payment Due:",
    "is_verified": false,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 4860699227452864397,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.1.qty",
+   "field_value": "18",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 5260441358973034899,
@@ -262,7 +418,7 @@
    "quote": "Currency: USD",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 5292172011975308415,
@@ -274,7 +430,19 @@
    "quote": "Grease cartridge EP2 18 6.40 115.20",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 5343910243731103640,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "due_date",
+   "field_value": "16/08/2026",
+   "page_number": 1,
+   "quote": "Payment due 16/08/2026",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 5537522347684490347,
@@ -286,7 +454,19 @@
    "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 5575630518475469418,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.2.line_total",
+   "field_value": "219.6",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 5595060522276118265,
@@ -298,7 +478,7 @@
    "quote": "Gesamt / Total EUR 760.80",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 5731916444561300983,
@@ -310,7 +490,7 @@
    "quote": "Currency:",
    "is_verified": false,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 5813112773065500292,
@@ -322,7 +502,7 @@
    "quote": "Ball bearing 6204-2RS 30 5.90 177.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 5828829233424248179,
@@ -334,7 +514,7 @@
    "quote": "Nitrile gloves, size large 40 11.25 450.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 5902438290117469508,
@@ -346,7 +526,19 @@
    "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 5999376831482415522,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "invoice_number",
+   "field_value": "BAL-2026-0203",
+   "page_number": 1,
+   "quote": "Invoice # BAL-2026-0203",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 6239016785994127870,
@@ -358,7 +550,19 @@
    "quote": "Steel washer M10 500 0.08 40.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 6404165108091575158,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.4.unit_price",
+   "field_value": "7.9",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 6440144879100845176,
@@ -370,7 +574,7 @@
    "quote": "Invoice No.: NT-4471",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 6953937716156749685,
@@ -382,7 +586,7 @@
    "quote": "Payment due 04/08/2026",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 7232435515177251071,
@@ -394,7 +598,7 @@
    "quote": "Retaining ring 20mm 100 0.62 62.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 7265250438602825682,
@@ -406,7 +610,19 @@
    "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 7333581366933294901,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.5.description",
+   "field_value": "Precision bearing assembly, 40 mm bore",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "is_verified": false,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 7391684030438243451,
@@ -418,7 +634,7 @@
    "quote": "Invoice # BAL-2026-0188",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 7469510186324073541,
@@ -430,7 +646,7 @@
    "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 7781068905343090571,
@@ -442,7 +658,7 @@
    "quote": "Grease cartridge EP2 18 6.40 115.20",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 8031688332685865173,
@@ -454,7 +670,7 @@
    "quote": "Bearing puller, 3-jaw 2 48.00 96.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 8116855436137939531,
@@ -466,7 +682,7 @@
    "quote": "Payment Due: 2026-08-01",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 8160579553857526605,
@@ -478,7 +694,7 @@
    "quote": "Invoice Total",
    "is_verified": false,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 8736398388982424884,
@@ -490,7 +706,7 @@
    "quote": "Corner bracket 40 series 96 2.15 206.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 8775184135856244176,
@@ -502,7 +718,7 @@
    "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 9143936088032580927,
@@ -514,7 +730,7 @@
    "quote": "Date 05/07/2026",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 9545871835134548017,
@@ -526,7 +742,7 @@
    "quote": "Invoice Total USD 241.00",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 9683231168636482278,
@@ -538,7 +754,7 @@
    "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 9726908971812175245,
@@ -550,7 +766,7 @@
    "quote": "Grease cartridge EP2 18 6.40 115.20",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 9729240676965477410,
@@ -562,7 +778,7 @@
    "quote": "Nitrile gloves, size large 40 11.25 450.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 10101980175132246723,
@@ -574,7 +790,7 @@
    "quote": "Nitrile gloves, size large 40 11.25 450.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 10167459178313203296,
@@ -586,7 +802,7 @@
    "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 10701019673792891236,
@@ -598,7 +814,19 @@
    "quote": "Bearing puller, 3-jaw 2 48.00 96.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 10853896113164262103,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.6.description",
+   "field_value": "Linear rail 20mm, 1.5m",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "is_verified": false,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 10861932503745817397,
@@ -610,7 +838,7 @@
    "quote": "INVOICE",
    "is_verified": false,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 10930810997352837476,
@@ -622,7 +850,31 @@
    "quote": "Steel washer M10 500 0.08 40.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 11054547596180529680,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.3.line_total",
+   "field_value": "86.4",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 11214095276077001056,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.3.unit_price",
+   "field_value": "0.48",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 11274591632751273155,
@@ -634,7 +886,7 @@
    "quote": "Northwind Traders",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 11515171482061103009,
@@ -646,7 +898,43 @@
    "quote": "Shaft collar 20mm 45 3.25 146.25",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 11590876346754589918,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.5.line_total",
+   "field_value": "1",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "is_verified": false,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 11780290291385464422,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.2.unit_price",
+   "field_value": "3.05",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 11857676709808365460,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.4.description",
+   "field_value": "Hinge 45 series, zinc",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 11912565176052438874,
@@ -658,7 +946,7 @@
    "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 11947729477633291946,
@@ -670,7 +958,7 @@
    "quote": "T-slot nut M8 240 0.34 81.60",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 12084565246082869632,
@@ -682,7 +970,7 @@
    "quote": "Steel washer M10 500 0.08 40.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 12133317360291862313,
@@ -694,7 +982,7 @@
    "quote": "T-slot nut M8 240 0.34 81.60",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 12148223430295105144,
@@ -706,7 +994,7 @@
    "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 12610628107218138882,
@@ -718,7 +1006,7 @@
    "quote": "Bearing puller, 3-jaw 2 48.00 96.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 12625854823882830516,
@@ -730,7 +1018,7 @@
    "quote": "End cap 40x40 black 48 0.55 26.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 12723800571716624789,
@@ -742,7 +1030,19 @@
    "quote": "Currency EUR",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 12927621885448748008,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "currency",
+   "field_value": "EUR",
+   "page_number": 1,
+   "quote": "Currency EUR",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 13036323251853856531,
@@ -754,7 +1054,7 @@
    "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 13296861278667738291,
@@ -766,7 +1066,7 @@
    "quote": "Corner bracket 40 series 96 2.15 206.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 13750279850902793708,
@@ -778,7 +1078,7 @@
    "quote": "Baltic Supply GmbH",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 13998053393940728313,
@@ -790,7 +1090,7 @@
    "quote": "Safety glasses, clear AF 60 4.80 288.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 14230448547969017492,
@@ -802,7 +1102,19 @@
    "quote": "T-slot nut M8 240 0.34 81.60",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 14833598270566662058,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.3.qty",
+   "field_value": "180",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 15356835752062120724,
@@ -814,7 +1126,19 @@
    "quote": "Safety glasses, clear AF 60 4.80 288.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 15443792427057363910,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.1.description",
+   "field_value": "Aluminium profile 45x45, 3m",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 15675396192007434744,
@@ -826,7 +1150,19 @@
    "quote": "T-slot nut M8 240 0.34 81.60",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 15760329573638594349,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.1.line_total",
+   "field_value": "565.2",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 15881980142789815821,
@@ -838,7 +1174,31 @@
    "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 16017508469780194390,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.6.qty",
+   "field_value": "6",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "is_verified": false,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
+  },
+  {
+   "citation_key": 16042973512051314433,
+   "invoice_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "field": "line.2.description",
+   "field_value": "Corner bracket 45 series",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 16212240574109999980,
@@ -850,7 +1210,7 @@
    "quote": "Retaining ring 20mm 100 0.62 62.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 16975233121105280442,
@@ -862,7 +1222,7 @@
    "quote": "Shaft collar 20mm 45 3.25 146.25",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 17032952428020402726,
@@ -874,7 +1234,7 @@
    "quote": "Ball bearing 6204-2RS 30 5.90 177.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 17149679062588426904,
@@ -886,7 +1246,7 @@
    "quote": "Corner bracket 40 series 96 2.15 206.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 17162796790828864434,
@@ -898,7 +1258,7 @@
    "quote": "Northwind Traders",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 17305154747508119094,
@@ -910,7 +1270,7 @@
    "quote": "Bearing puller, 3-jaw 2 48.00 96.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 17344043319664871353,
@@ -922,7 +1282,7 @@
    "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 17810180646788759573,
@@ -934,7 +1294,7 @@
    "quote": "Ball bearing 6204-2RS 30 5.90 177.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 17822378309574031518,
@@ -946,7 +1306,7 @@
    "quote": "End cap 40x40 black 48 0.55 26.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   },
   {
    "citation_key": 18242320995932183241,
@@ -958,7 +1318,7 @@
    "quote": "End cap 40x40 black 48 0.55 26.40",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 21:35:17.984000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:10.975000+00:00"
   }
  ],
  "dim_invoice_status": [
@@ -969,7 +1329,7 @@
    "reason": "field_not_readable",
    "failed_field": "invoice_number",
    "detail": "cited, but \"NT-4488\" is not a usable invoice_number",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.545000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.454000+00:00"
   },
   {
    "invoice_status_key": 3328400301398607645,
@@ -978,7 +1338,7 @@
    "reason": null,
    "failed_field": null,
    "detail": null,
-   "dbt_run_timestamp": "2026-08-21 21:35:18.545000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.454000+00:00"
   },
   {
    "invoice_status_key": 3945592151887002868,
@@ -987,7 +1347,7 @@
    "reason": null,
    "failed_field": null,
    "detail": null,
-   "dbt_run_timestamp": "2026-08-21 21:35:18.545000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.454000+00:00"
   },
   {
    "invoice_status_key": 5411684357314724021,
@@ -996,7 +1356,16 @@
    "reason": null,
    "failed_field": null,
    "detail": null,
-   "dbt_run_timestamp": "2026-08-21 21:35:18.545000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.454000+00:00"
+  },
+  {
+   "invoice_status_key": 12234602108481722289,
+   "source_file": "inv_005",
+   "status": "quarantined",
+   "reason": "field_not_cited",
+   "failed_field": "total",
+   "detail": "quote is not on page 1: \"Gesamt / Total EUR 2,652.30\"",
+   "dbt_run_timestamp": "2026-08-21 21:40:11.454000+00:00"
   }
  ],
  "dim_vendor": [
@@ -1006,7 +1375,7 @@
    "billing_currency": "USD",
    "first_invoice_date": "2026-07-09",
    "last_invoice_date": "2026-07-09",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.545000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.510000+00:00"
   },
   {
    "vendor_key": 8164170734568788180,
@@ -1014,7 +1383,7 @@
    "billing_currency": "USD",
    "first_invoice_date": "2026-07-02",
    "last_invoice_date": "2026-07-02",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.545000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.510000+00:00"
   },
   {
    "vendor_key": 15354372074584420004,
@@ -1022,7 +1391,7 @@
    "billing_currency": "EUR",
    "first_invoice_date": "2026-07-05",
    "last_invoice_date": "2026-07-05",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.545000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.510000+00:00"
   }
  ],
  "dm_payables": [
@@ -1036,7 +1405,7 @@
    "total_mismatch_count": 0,
    "incomplete_read_count": 0,
    "uncited_field_count": 0,
-   "dbt_run_timestamp": "2026-08-21 21:35:20.620000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:13.446000+00:00"
   },
   {
    "vendor_key": 8164170734568788180,
@@ -1048,7 +1417,7 @@
    "total_mismatch_count": 0,
    "incomplete_read_count": 0,
    "uncited_field_count": 0,
-   "dbt_run_timestamp": "2026-08-21 21:35:20.620000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:13.446000+00:00"
   },
   {
    "vendor_key": 15354372074584420004,
@@ -1060,7 +1429,7 @@
    "total_mismatch_count": 0,
    "incomplete_read_count": 0,
    "uncited_field_count": 0,
-   "dbt_run_timestamp": "2026-08-21 21:35:20.620000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:13.446000+00:00"
   }
  ],
  "fact_invoice": [
@@ -1086,7 +1455,7 @@
    "model_name": "qwen2.5:3b",
    "extract_seconds": "70.2",
    "tokens_per_second": "12.5",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.549000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.494000+00:00"
   },
   {
    "invoice_key": 3945592151887002868,
@@ -1110,7 +1479,7 @@
    "model_name": "qwen2.5:3b",
    "extract_seconds": "80.2",
    "tokens_per_second": "13.7",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.549000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.494000+00:00"
   },
   {
    "invoice_key": 5411684357314724021,
@@ -1134,7 +1503,7 @@
    "model_name": "qwen2.5:3b",
    "extract_seconds": "67.8",
    "tokens_per_second": "14.2",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.549000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.494000+00:00"
   }
  ],
  "fact_invoice_line": [
@@ -1147,7 +1516,7 @@
    "qty": "96.00",
    "unit_price": "2.15",
    "line_total": "206.40",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.548000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.538000+00:00"
   },
   {
    "invoice_line_key": 5064765993452061584,
@@ -1158,7 +1527,7 @@
    "qty": "60.00",
    "unit_price": "4.80",
    "line_total": "288.00",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.548000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.538000+00:00"
   },
   {
    "invoice_line_key": 5913582224251102403,
@@ -1169,7 +1538,7 @@
    "qty": "200.00",
    "unit_price": "0.42",
    "line_total": "84.00",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.548000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.538000+00:00"
   },
   {
    "invoice_line_key": 6121627804236811900,
@@ -1180,7 +1549,7 @@
    "qty": "240.00",
    "unit_price": "0.34",
    "line_total": "81.60",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.548000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.538000+00:00"
   },
   {
    "invoice_line_key": 6242629380443010357,
@@ -1191,7 +1560,7 @@
    "qty": "48.00",
    "unit_price": "0.55",
    "line_total": "26.40",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.548000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.538000+00:00"
   },
   {
    "invoice_line_key": 8723966293552745186,
@@ -1202,7 +1571,7 @@
    "qty": "24.00",
    "unit_price": "18.60",
    "line_total": "446.40",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.548000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.538000+00:00"
   },
   {
    "invoice_line_key": 9767345877927437843,
@@ -1213,7 +1582,7 @@
    "qty": "40.00",
    "unit_price": "11.25",
    "line_total": "450.00",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.548000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.538000+00:00"
   },
   {
    "invoice_line_key": 14394353796420475730,
@@ -1224,7 +1593,7 @@
    "qty": "12.00",
    "unit_price": "9.75",
    "line_total": "117.00",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.548000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.538000+00:00"
   },
   {
    "invoice_line_key": 17626228830143203059,
@@ -1235,7 +1604,7 @@
    "qty": "500.00",
    "unit_price": "0.08",
    "line_total": "40.00",
-   "dbt_run_timestamp": "2026-08-21 21:35:18.548000+00:00"
+   "dbt_run_timestamp": "2026-08-21 21:40:11.538000+00:00"
   }
  ],
  "invoice_field_citation": [
@@ -1878,6 +2247,246 @@
    "page_number": 1,
    "quote": "Northwind Traders",
    "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "currency",
+   "field_value": "EUR",
+   "page_number": 1,
+   "quote": "Currency EUR",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "due_date",
+   "field_value": "16/08/2026",
+   "page_number": 1,
+   "quote": "Payment due 16/08/2026",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "invoice_date",
+   "field_value": "17/07/2026",
+   "page_number": 1,
+   "quote": "Date 17/07/2026",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "invoice_number",
+   "field_value": "BAL-2026-0203",
+   "page_number": 1,
+   "quote": "Invoice # BAL-2026-0203",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.1.description",
+   "field_value": "Aluminium profile 45x45, 3m",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.1.line_total",
+   "field_value": "565.2",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.1.qty",
+   "field_value": "18",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.1.unit_price",
+   "field_value": "31.4",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.2.description",
+   "field_value": "Corner bracket 45 series",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.2.line_total",
+   "field_value": "219.6",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.2.qty",
+   "field_value": "72",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.2.unit_price",
+   "field_value": "3.05",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.3.description",
+   "field_value": "T-slot nut M10",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.3.line_total",
+   "field_value": "86.4",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.3.qty",
+   "field_value": "180",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.3.unit_price",
+   "field_value": "0.48",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.4.description",
+   "field_value": "Hinge 45 series, zinc",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.4.line_total",
+   "field_value": "189.6",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.4.qty",
+   "field_value": "24",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.4.unit_price",
+   "field_value": "7.9",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "verified": true
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.5.description",
+   "field_value": "Precision bearing assembly, 40 mm bore",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "verified": false
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.5.line_total",
+   "field_value": "1",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "verified": false
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.5.qty",
+   "field_value": "12",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "verified": false
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.5.unit_price",
+   "field_value": "84.5",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "verified": false
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.6.description",
+   "field_value": "Linear rail 20mm, 1.5m",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "verified": false
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.6.line_total",
+   "field_value": "577.5",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "verified": false
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.6.qty",
+   "field_value": "6",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "verified": false
+  },
+  {
+   "source_file": "inv_005",
+   "field": "line.6.unit_price",
+   "field_value": "96.25",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "verified": false
+  },
+  {
+   "source_file": "inv_005",
+   "field": "total",
+   "field_value": "2,652.30",
+   "page_number": 1,
+   "quote": "Gesamt / Total EUR 2,652.30",
+   "verified": false
+  },
+  {
+   "source_file": "inv_005",
+   "field": "vendor_name",
+   "field_value": "Baltic Supply GmbH",
+   "page_number": 1,
+   "quote": "Baltic Supply GmbH",
+   "verified": true
   }
  ],
  "invoice_landing": [
@@ -2004,6 +2613,13 @@
    "reason": "field_not_readable",
    "field": "invoice_number",
    "detail": "cited, but \"NT-4488\" is not a usable invoice_number",
+   "model_name": "qwen2.5:3b"
+  },
+  {
+   "source_file": "inv_005",
+   "reason": "field_not_cited",
+   "field": "total",
+   "detail": "quote is not on page 1: \"Gesamt / Total EUR 2,652.30\"",
    "model_name": "qwen2.5:3b"
   }
  ],
@@ -2807,6 +3423,306 @@
    "quote": "Northwind Traders",
    "is_verified": true,
    "is_line_field": false
+  },
+  {
+   "citation_reference": "inv_005:currency",
+   "source_file": "inv_005",
+   "field": "currency",
+   "field_value": "EUR",
+   "page_number": 1,
+   "quote": "Currency EUR",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "citation_reference": "inv_005:due_date",
+   "source_file": "inv_005",
+   "field": "due_date",
+   "field_value": "16/08/2026",
+   "page_number": 1,
+   "quote": "Payment due 16/08/2026",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "citation_reference": "inv_005:invoice_date",
+   "source_file": "inv_005",
+   "field": "invoice_date",
+   "field_value": "17/07/2026",
+   "page_number": 1,
+   "quote": "Date 17/07/2026",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "citation_reference": "inv_005:invoice_number",
+   "source_file": "inv_005",
+   "field": "invoice_number",
+   "field_value": "BAL-2026-0203",
+   "page_number": 1,
+   "quote": "Invoice # BAL-2026-0203",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "citation_reference": "inv_005:line.1.description",
+   "source_file": "inv_005",
+   "field": "line.1.description",
+   "field_value": "Aluminium profile 45x45, 3m",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.1.line_total",
+   "source_file": "inv_005",
+   "field": "line.1.line_total",
+   "field_value": "565.2",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.1.qty",
+   "source_file": "inv_005",
+   "field": "line.1.qty",
+   "field_value": "18",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.1.unit_price",
+   "source_file": "inv_005",
+   "field": "line.1.unit_price",
+   "field_value": "31.4",
+   "page_number": 1,
+   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.2.description",
+   "source_file": "inv_005",
+   "field": "line.2.description",
+   "field_value": "Corner bracket 45 series",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.2.line_total",
+   "source_file": "inv_005",
+   "field": "line.2.line_total",
+   "field_value": "219.6",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.2.qty",
+   "source_file": "inv_005",
+   "field": "line.2.qty",
+   "field_value": "72",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.2.unit_price",
+   "source_file": "inv_005",
+   "field": "line.2.unit_price",
+   "field_value": "3.05",
+   "page_number": 1,
+   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.3.description",
+   "source_file": "inv_005",
+   "field": "line.3.description",
+   "field_value": "T-slot nut M10",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.3.line_total",
+   "source_file": "inv_005",
+   "field": "line.3.line_total",
+   "field_value": "86.4",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.3.qty",
+   "source_file": "inv_005",
+   "field": "line.3.qty",
+   "field_value": "180",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.3.unit_price",
+   "source_file": "inv_005",
+   "field": "line.3.unit_price",
+   "field_value": "0.48",
+   "page_number": 1,
+   "quote": "T-slot nut M10 180 0.48 86.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.4.description",
+   "source_file": "inv_005",
+   "field": "line.4.description",
+   "field_value": "Hinge 45 series, zinc",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.4.line_total",
+   "source_file": "inv_005",
+   "field": "line.4.line_total",
+   "field_value": "189.6",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.4.qty",
+   "source_file": "inv_005",
+   "field": "line.4.qty",
+   "field_value": "24",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.4.unit_price",
+   "source_file": "inv_005",
+   "field": "line.4.unit_price",
+   "field_value": "7.9",
+   "page_number": 1,
+   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.5.description",
+   "source_file": "inv_005",
+   "field": "line.5.description",
+   "field_value": "Precision bearing assembly, 40 mm bore",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "is_verified": false,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.5.line_total",
+   "source_file": "inv_005",
+   "field": "line.5.line_total",
+   "field_value": "1",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "is_verified": false,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.5.qty",
+   "source_file": "inv_005",
+   "field": "line.5.qty",
+   "field_value": "12",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "is_verified": false,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.5.unit_price",
+   "source_file": "inv_005",
+   "field": "line.5.unit_price",
+   "field_value": "84.5",
+   "page_number": 1,
+   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
+   "is_verified": false,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.6.description",
+   "source_file": "inv_005",
+   "field": "line.6.description",
+   "field_value": "Linear rail 20mm, 1.5m",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "is_verified": false,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.6.line_total",
+   "source_file": "inv_005",
+   "field": "line.6.line_total",
+   "field_value": "577.5",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "is_verified": false,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.6.qty",
+   "source_file": "inv_005",
+   "field": "line.6.qty",
+   "field_value": "6",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "is_verified": false,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:line.6.unit_price",
+   "source_file": "inv_005",
+   "field": "line.6.unit_price",
+   "field_value": "96.25",
+   "page_number": 1,
+   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
+   "is_verified": false,
+   "is_line_field": true
+  },
+  {
+   "citation_reference": "inv_005:total",
+   "source_file": "inv_005",
+   "field": "total",
+   "field_value": "2,652.30",
+   "page_number": 1,
+   "quote": "Gesamt / Total EUR 2,652.30",
+   "is_verified": false,
+   "is_line_field": false
+  },
+  {
+   "citation_reference": "inv_005:vendor_name",
+   "source_file": "inv_005",
+   "field": "vendor_name",
+   "field_value": "Baltic Supply GmbH",
+   "page_number": 1,
+   "quote": "Baltic Supply GmbH",
+   "is_verified": true,
+   "is_line_field": false
   }
  ],
  "stg_invoice": [
@@ -2942,6 +3858,13 @@
    "reason": "field_not_readable",
    "failed_field": "invoice_number",
    "detail": "cited, but \"NT-4488\" is not a usable invoice_number",
+   "model_name": "qwen2.5:3b"
+  },
+  {
+   "source_file": "inv_005",
+   "reason": "field_not_cited",
+   "failed_field": "total",
+   "detail": "quote is not on page 1: \"Gesamt / Total EUR 2,652.30\"",
    "model_name": "qwen2.5:3b"
   }
  ],
