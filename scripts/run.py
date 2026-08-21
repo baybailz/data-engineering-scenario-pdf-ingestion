@@ -130,8 +130,9 @@ LINES_SCHEMA = {
 
 # ---------- the model call ----------
 def ollama_json(prompt: str, schema: dict, max_tokens: int, temperature: float) -> dict:
-    """One JSON-mode completion. Hard timeout, two transport retries, and None
-    when the model returns something that is not JSON (a truncated answer)."""
+    """One completion, shaped by a JSON schema. Hard timeout, three tries on a
+    transport error, and an empty answer rather than an exception when the model
+    returns something that will not parse, so the caller can try again."""
     body = json.dumps({
         "model": OLLAMA_MODEL, "prompt": prompt, "format": schema, "stream": False,
         "options": {"temperature": temperature, "seed": 7, "num_predict": max_tokens,
