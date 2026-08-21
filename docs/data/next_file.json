@@ -1,5 +1,7 @@
 {
- "name": null,
+ "name": "inv_001.pdf",
  "rows": [],
- "pages": []
+ "pages": [
+  "Northwind Traders\n1420 Kirkland Ave, Suite 300\nSeattle, WA 98109\nINVOICE\nInvoice No.: NT-4471\nInvoice Date: 2026-07-02\nPayment Due: 2026-08-01\nCurrency: USD\nBill To: Meridian Manufacturing Co.\n600 Congress Ave, Floor 12, Austin, TX 78701\nDescription Qty Unit Price Amount\nHex bolt M10x50, zinc 200 0.42 84.00\nSteel washer M10 500 0.08 40.00\nThreadlocker 243, 50ml 12 9.75 117.00\nInvoice Total USD 241.00\nNet 30. Remit to Northwind Traders, account 8841-22190."
+ ]
 }

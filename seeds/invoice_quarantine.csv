@@ -1,3 +1,1 @@
 source_file,reason,field,detail,model_name
-inv_005,field_not_cited,invoice_number,"quote is not on page 1: ""Invoice BAL-2026-0203""",qwen2.5:3b
-inv_007,field_not_found,total,the model found no text for this field,qwen2.5:3b

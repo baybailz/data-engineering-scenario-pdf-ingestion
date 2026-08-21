@@ -1,6 +1,7 @@
 {
- "generated_at": "2026-08-21T21:17:36+00:00",
- "files_loaded": [
+ "generated_at": "2026-08-21T21:22:03+00:00",
+ "files_loaded": [],
+ "files_pending": [
   "inv_001",
   "inv_002",
   "inv_003",
@@ -10,23 +11,22 @@
   "inv_007",
   "inv_008"
  ],
- "files_pending": [],
- "next_file": null,
+ "next_file": "inv_001",
  "row_counts": {
-  "fact_invoice": 6,
-  "fact_invoice_line": 19,
-  "dim_vendor": 3,
-  "dim_field_citation": 164,
-  "dim_invoice_status": 8,
-  "dm_payables": 5
+  "fact_invoice": 0,
+  "fact_invoice_line": 0,
+  "dim_vendor": 0,
+  "dim_field_citation": 0,
+  "dim_invoice_status": 0,
+  "dm_payables": 0
  },
- "invoices_read": 8,
- "invoices_landed": 6,
- "invoices_quarantined": 2,
- "fields_cited": 152,
- "fields_extracted": 164,
- "totals_flagged": 1,
- "field_accuracy": 0.927,
- "citation_verified_rate": 0.927,
- "model": "qwen2.5:3b"
+ "invoices_read": 0,
+ "invoices_landed": 0,
+ "invoices_quarantined": 0,
+ "fields_cited": 0,
+ "fields_extracted": 0,
+ "totals_flagged": 0,
+ "field_accuracy": 0.0,
+ "citation_verified_rate": 0.0,
+ "model": null
 }
