@@ -1,21 +1,21 @@
 {
- "source_file": "inv_001",
+ "source_file": "inv_004",
  "model": "qwen2.5:3b",
  "pages": [
-  "Northwind Traders\n1420 Kirkland Ave, Suite 300\nSeattle, WA 98109\nINVOICE\nInvoice No.: NT-4471\nInvoice Date: 2026-07-02\nPayment Due: 2026-08-01\nCurrency: USD\nBill To: Meridian Manufacturing Co.\n600 Congress Ave, Floor 12, Austin, TX 78701\nDescription Qty Unit Price Amount\nHex bolt M10x50, zinc 200 0.42 84.00\nSteel washer M10 500 0.08 40.00\nThreadlocker 243, 50ml 12 9.75 117.00\nInvoice Total USD 241.00\nNet 30. Remit to Northwind Traders, account 8841-22190."
+  "Northwind Traders\n1420 Kirkland Ave, Suite 300\nSeattle, WA 98109\nINVOICE\nInvoice No.: NT-4488\nInvoice Date: 2026-07-14\nPayment Due: 2026-08-13\nCurrency: USD\nBill To: Meridian Manufacturing Co.\n600 Congress Ave, Floor 12, Austin, TX 78701\nDescription Qty Unit Price Amount\nBall bearing 6204-2RS 30 5.90 177.00\nShaft collar 20mm 45 3.25 146.25\nRetaining ring 20mm 100 0.62 62.00\nGrease cartridge EP2 18 6.40 115.20\nBearing puller, 3-jaw 2 48.00 96.00\nInvoice Total USD 641.45\nNet 30. Remit to Northwind Traders, account 8841-22190."
  ],
  "page_count": 1,
- "extract_seconds": 67.8,
- "tokens_per_second": 14.2,
- "status": "landed",
+ "extract_seconds": 83.7,
+ "tokens_per_second": 13.8,
+ "status": "quarantined",
  "citations": [
   {
    "field": "invoice_number",
-   "value": "NT-4471",
+   "value": "NT-4488",
    "page": 1,
-   "quote": "Invoice No.: NT-4471",
+   "quote": "INVOICE",
    "quote_found": true,
-   "verified": true
+   "verified": false
   },
   {
    "field": "vendor_name",
@@ -27,129 +27,193 @@
   },
   {
    "field": "invoice_date",
-   "value": "2026-07-02",
+   "value": "2026-07-14",
    "page": 1,
-   "quote": "Invoice Date: 2026-07-02",
+   "quote": "Invoice Date:",
    "quote_found": true,
-   "verified": true
+   "verified": false
   },
   {
    "field": "due_date",
-   "value": "2026-08-01",
+   "value": "2026-08-13",
    "page": 1,
-   "quote": "Payment Due: 2026-08-01",
+   "quote": "Payment Due:",
    "quote_found": true,
-   "verified": true
+   "verified": false
   },
   {
    "field": "currency",
    "value": "USD",
    "page": 1,
-   "quote": "Currency: USD",
+   "quote": "Currency:",
    "quote_found": true,
-   "verified": true
+   "verified": false
   },
   {
    "field": "total",
-   "value": "241.00",
+   "value": "641.45",
    "page": 1,
-   "quote": "Invoice Total USD 241.00",
+   "quote": "Invoice Total",
    "quote_found": true,
-   "verified": true
+   "verified": false
   },
   {
    "field": "line.1.description",
-   "value": "Hex bolt M10x50, zinc",
+   "value": "Ball bearing 6204-2RS",
    "page": 1,
-   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "quote": "Ball bearing 6204-2RS 30 5.90 177.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.1.qty",
-   "value": 200,
+   "value": 30,
    "page": 1,
-   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "quote": "Ball bearing 6204-2RS 30 5.90 177.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.1.unit_price",
-   "value": 0.42,
+   "value": 5.9,
    "page": 1,
-   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "quote": "Ball bearing 6204-2RS 30 5.90 177.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.1.line_total",
-   "value": 84.0,
+   "value": 177.0,
    "page": 1,
-   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "quote": "Ball bearing 6204-2RS 30 5.90 177.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.2.description",
-   "value": "Steel washer M10",
+   "value": "Shaft collar 20mm",
    "page": 1,
-   "quote": "Steel washer M10 500 0.08 40.00",
+   "quote": "Shaft collar 20mm 45 3.25 146.25",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.2.qty",
-   "value": 500,
+   "value": 45,
    "page": 1,
-   "quote": "Steel washer M10 500 0.08 40.00",
+   "quote": "Shaft collar 20mm 45 3.25 146.25",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.2.unit_price",
-   "value": 0.08,
+   "value": 3.25,
    "page": 1,
-   "quote": "Steel washer M10 500 0.08 40.00",
+   "quote": "Shaft collar 20mm 45 3.25 146.25",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.2.line_total",
-   "value": 40.0,
+   "value": 146.25,
    "page": 1,
-   "quote": "Steel washer M10 500 0.08 40.00",
+   "quote": "Shaft collar 20mm 45 3.25 146.25",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.3.description",
-   "value": "Threadlocker 243, 50ml",
+   "value": "Retaining ring 20mm",
    "page": 1,
-   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "quote": "Retaining ring 20mm 100 0.62 62.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.3.qty",
-   "value": 12,
+   "value": 100,
    "page": 1,
-   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "quote": "Retaining ring 20mm 100 0.62 62.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.3.unit_price",
-   "value": 9.75,
+   "value": 0.62,
    "page": 1,
-   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "quote": "Retaining ring 20mm 100 0.62 62.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.3.line_total",
-   "value": 117.0,
+   "value": 62.0,
    "page": 1,
-   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "quote": "Retaining ring 20mm 100 0.62 62.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.4.description",
+   "value": "Grease cartridge EP2",
+   "page": 1,
+   "quote": "Grease cartridge EP2 18 6.40 115.20",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.4.qty",
+   "value": 18,
+   "page": 1,
+   "quote": "Grease cartridge EP2 18 6.40 115.20",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.4.unit_price",
+   "value": 6.4,
+   "page": 1,
+   "quote": "Grease cartridge EP2 18 6.40 115.20",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.4.line_total",
+   "value": 115.2,
+   "page": 1,
+   "quote": "Grease cartridge EP2 18 6.40 115.20",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.5.description",
+   "value": "Bearing puller, 3-jaw",
+   "page": 1,
+   "quote": "Bearing puller, 3-jaw 2 48.00 96.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.5.qty",
+   "value": 2,
+   "page": 1,
+   "quote": "Bearing puller, 3-jaw 2 48.00 96.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.5.unit_price",
+   "value": 48,
+   "page": 1,
+   "quote": "Bearing puller, 3-jaw 2 48.00 96.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.5.line_total",
+   "value": 96.0,
+   "page": 1,
+   "quote": "Bearing puller, 3-jaw 2 48.00 96.00",
    "quote_found": true,
    "verified": true
   }

@@ -1,1 +1,2 @@
 source_file,reason,field,detail,model_name
+inv_004,field_not_readable,invoice_number,"cited, but ""NT-4488"" is not a usable invoice_number",qwen2.5:3b

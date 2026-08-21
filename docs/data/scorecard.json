@@ -1,78 +1,78 @@
 {
  "model": "qwen2.5:3b",
- "invoices_scored": 3,
+ "invoices_scored": 4,
  "fields": [
   {
    "field": "invoice_number",
    "correct": 3,
-   "total": 3,
-   "accuracy": 1.0
+   "total": 4,
+   "accuracy": 0.75
   },
   {
    "field": "vendor_name",
-   "correct": 3,
-   "total": 3,
+   "correct": 4,
+   "total": 4,
    "accuracy": 1.0
   },
   {
    "field": "invoice_date",
    "correct": 3,
-   "total": 3,
-   "accuracy": 1.0
+   "total": 4,
+   "accuracy": 0.75
   },
   {
    "field": "due_date",
    "correct": 3,
-   "total": 3,
-   "accuracy": 1.0
+   "total": 4,
+   "accuracy": 0.75
   },
   {
    "field": "currency",
    "correct": 3,
-   "total": 3,
-   "accuracy": 1.0
+   "total": 4,
+   "accuracy": 0.75
   },
   {
    "field": "total",
    "correct": 3,
-   "total": 3,
-   "accuracy": 1.0
+   "total": 4,
+   "accuracy": 0.75
   },
   {
    "field": "description",
-   "correct": 9,
-   "total": 9,
+   "correct": 14,
+   "total": 14,
    "accuracy": 1.0
   },
   {
    "field": "qty",
-   "correct": 9,
-   "total": 9,
+   "correct": 14,
+   "total": 14,
    "accuracy": 1.0
   },
   {
    "field": "unit_price",
-   "correct": 9,
-   "total": 9,
+   "correct": 14,
+   "total": 14,
    "accuracy": 1.0
   },
   {
    "field": "line_total",
-   "correct": 9,
-   "total": 9,
+   "correct": 14,
+   "total": 14,
    "accuracy": 1.0
   }
  ],
- "field_accuracy": 1.0,
- "fields_correct": 54,
- "fields_scored": 54,
- "citations_verified": 54,
- "citations": 54,
- "citation_verified_rate": 1.0,
- "quarantined": 0,
+ "field_accuracy": 0.938,
+ "fields_correct": 75,
+ "fields_scored": 80,
+ "citations_verified": 75,
+ "citations": 80,
+ "citation_verified_rate": 0.938,
+ "quarantined": 1,
  "quarantine_correct": 0,
  "quarantine_expected": 0,
- "quarantine_precision": null,
+ "quarantine_precision": 0.0,
  "quarantine_recall": null,
  "rows": [
   {
@@ -113,6 +113,19 @@
    "citations": 14,
    "extract_seconds": 70.2,
    "tokens_per_second": 12.5
+  },
+  {
+   "source_file": "inv_004",
+   "pages": 1,
+   "status": "quarantined",
+   "expected_status": "landed",
+   "fields_correct": 21,
+   "fields_total": 26,
+   "field_accuracy": 0.808,
+   "citations_verified": 21,
+   "citations": 26,
+   "extract_seconds": 83.7,
+   "tokens_per_second": 13.8
   }
  ]
 }
