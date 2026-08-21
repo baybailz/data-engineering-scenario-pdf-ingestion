@@ -79,3 +79,33 @@ inv_004,line.5.description,"Bearing puller, 3-jaw",1,"Bearing puller, 3-jaw 2 48
 inv_004,line.5.qty,2,1,"Bearing puller, 3-jaw 2 48.00 96.00",true
 inv_004,line.5.unit_price,48,1,"Bearing puller, 3-jaw 2 48.00 96.00",true
 inv_004,line.5.line_total,96.0,1,"Bearing puller, 3-jaw 2 48.00 96.00",true
+inv_005,invoice_number,BAL-2026-0203,1,Invoice BAL-2026-0203,false
+inv_005,vendor_name,Baltic Supply GmbH,1,Baltic Supply GmbH,true
+inv_005,invoice_date,17/07/2026,1,Date 17/07/2026,true
+inv_005,due_date,16/08/2026,1,Payment due 16/08/2026,true
+inv_005,currency,EUR,1,Currency EUR,true
+inv_005,total,"2,652.30",1,"Gesamt / Total EUR 2,652.30",false
+inv_005,line.1.description,"Aluminium profile 45x45, 3m",1,"Aluminium profile 45x45, 3m 18 31.40 565.20",true
+inv_005,line.1.qty,18,1,"Aluminium profile 45x45, 3m 18 31.40 565.20",true
+inv_005,line.1.unit_price,31.4,1,"Aluminium profile 45x45, 3m 18 31.40 565.20",true
+inv_005,line.1.line_total,565.2,1,"Aluminium profile 45x45, 3m 18 31.40 565.20",true
+inv_005,line.2.description,Corner bracket 45 series,1,Corner bracket 45 series 72 3.05 219.60,true
+inv_005,line.2.qty,72,1,Corner bracket 45 series 72 3.05 219.60,true
+inv_005,line.2.unit_price,3.05,1,Corner bracket 45 series 72 3.05 219.60,true
+inv_005,line.2.line_total,219.6,1,Corner bracket 45 series 72 3.05 219.60,true
+inv_005,line.3.description,T-slot nut M10,1,T-slot nut M10 180 0.48 86.40,true
+inv_005,line.3.qty,180,1,T-slot nut M10 180 0.48 86.40,true
+inv_005,line.3.unit_price,0.48,1,T-slot nut M10 180 0.48 86.40,true
+inv_005,line.3.line_total,86.4,1,T-slot nut M10 180 0.48 86.40,true
+inv_005,line.4.description,"Hinge 45 series, zinc",1,"Hinge 45 series, zinc 24 7.90 189.60",true
+inv_005,line.4.qty,24,1,"Hinge 45 series, zinc 24 7.90 189.60",true
+inv_005,line.4.unit_price,7.9,1,"Hinge 45 series, zinc 24 7.90 189.60",true
+inv_005,line.4.line_total,189.6,1,"Hinge 45 series, zinc 24 7.90 189.60",true
+inv_005,line.5.description,"Precision bearing assembly, 40 mm bore",1,"Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",false
+inv_005,line.5.qty,12,1,"Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",false
+inv_005,line.5.unit_price,84.5,1,"Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",false
+inv_005,line.5.line_total,1,1,"Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",false
+inv_005,line.6.description,"Linear rail 20mm, 1.5m",1,"Linear rail 20mm, 1.5m 6 96.25 577.50",false
+inv_005,line.6.qty,6,1,"Linear rail 20mm, 1.5m 6 96.25 577.50",false
+inv_005,line.6.unit_price,96.25,1,"Linear rail 20mm, 1.5m 6 96.25 577.50",false
+inv_005,line.6.line_total,577.5,1,"Linear rail 20mm, 1.5m 6 96.25 577.50",false
