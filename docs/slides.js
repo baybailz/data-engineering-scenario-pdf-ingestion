@@ -26,8 +26,8 @@ window.SLIDES = [
       <p class="lead">Three vendors, three layouts, three date formats, and one invoice whose
         total reads TBD. A 3-billion-parameter model on the CI runner reads each PDF and has to
         quote the line it took every value from. Python checks the quote against the page.
-        A field that cannot be traced lands as null and flagged, or the invoice does not land
-        at all.</p>
+        A field that cannot be traced lands as null and flagged, or the invoice does not
+        land.</p>
       <div class="byline">${S.esc(S.CFG.author)}</div>
     </div>`;}},
 
@@ -36,26 +36,26 @@ window.SLIDES = [
       <div class="ptsec">What I assumed</div>
       <ul class="pointlist">
         <li><span class="pt">1</span><span><b>The model is a parser, not a source of truth.</b>
-          It proposes values. It decides nothing.</span></li>
-        <li><span class="pt">2</span><span><b>Every value is checked against the page.</b> The model
-          returns a page number and a quote for each field; the quote has to occur in that page's
-          text or the value is discarded.</span></li>
+          It proposes values; it decides nothing.</span></li>
+        <li><span class="pt">2</span><span><b>Every value is checked against the page.</b> Each
+          field comes back with a page number and a quote; a quote that is not on that page
+          discards the value.</span></li>
         <li><span class="pt">3</span><span><b>The contract is the one a CSV source gets.</b> Same
-          layers, same keys, same tests. A PDF is a slower source, not a lower standard.</span></li>
-        <li><span class="pt">4</span><span><b>The model runs on the CI runner for free.</b> Ollama on
-          ${m('ubuntu-latest')}, model blobs cached between runs. No key, no vendor, no per-page
+          layers, same keys, same tests: a PDF is a slower source, not a lower standard.</span></li>
+        <li><span class="pt">4</span><span><b>The model runs on the CI runner for free.</b> Ollama
+          on ${m('ubuntu-latest')}, model blobs cached between runs, no key and no per-page
           price.</span></li>
       </ul>
       <div class="ptsec">How it is built</div>
       <ul class="pointlist">
-        <li><span class="pt">1</span><span><b>Extraction is durable.</b> One document is read once
-          into ${m('state/extracted/*.json')}; the seeds are rebuilt from that, so a re-run costs
-          nothing and produces the same rows.</span></li>
+        <li><span class="pt">1</span><span><b>Extraction is durable.</b> A document is read once
+          into ${m('state/extracted/*.json')}; the seeds rebuild from that, so a re-run costs
+          nothing and repeats the rows.</span></li>
         <li><span class="pt">2</span><span><b>Rejects are data.</b> ${m('invoice_quarantine')} holds
           the file, the field, the reason and the offending quote.</span></li>
         <li><span class="pt">3</span><span><b>Accuracy is measured, not claimed.</b> The generator
-          that drew the PDFs also wrote ${m('golden/invoices.json')}, so the scorecard is a
-          comparison against the truth.</span></li>
+          that drew the PDFs also wrote ${m('golden/invoices.json')}, so the scorecard compares
+          against the truth.</span></li>
       </ul>`;}},
 
   {id: 'arch', kicker: 'THE ARCHITECTURE', render(){
