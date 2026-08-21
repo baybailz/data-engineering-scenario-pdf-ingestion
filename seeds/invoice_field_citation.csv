@@ -53,3 +53,29 @@ inv_003,line.2.description,"Safety glasses, clear AF",1,"Safety glasses, clear A
 inv_003,line.2.qty,60,1,"Safety glasses, clear AF 60 4.80 288.00",true
 inv_003,line.2.unit_price,4.8,1,"Safety glasses, clear AF 60 4.80 288.00",true
 inv_003,line.2.line_total,288.0,1,"Safety glasses, clear AF 60 4.80 288.00",true
+inv_004,invoice_number,NT-4488,1,Invoice No.: NT-4488,true
+inv_004,vendor_name,Northwind Traders,1,Northwind Traders,true
+inv_004,invoice_date,2026-07-14,1,Invoice Date: 2026-07-14,true
+inv_004,due_date,2026-08-13,1,Payment Due: 2026-08-13,true
+inv_004,currency,USD,1,Currency: USD,true
+inv_004,total,641.45,1,Invoice Total USD 641.45,true
+inv_004,line.1.description,Ball bearing 6204-2RS,1,Ball bearing 6204-2RS 30 5.90 177.00,true
+inv_004,line.1.qty,30,1,Ball bearing 6204-2RS 30 5.90 177.00,true
+inv_004,line.1.unit_price,5.9,1,Ball bearing 6204-2RS 30 5.90 177.00,true
+inv_004,line.1.line_total,177.0,1,Ball bearing 6204-2RS 30 5.90 177.00,true
+inv_004,line.2.description,Shaft collar 20mm,1,Shaft collar 20mm 45 3.25 146.25,true
+inv_004,line.2.qty,45,1,Shaft collar 20mm 45 3.25 146.25,true
+inv_004,line.2.unit_price,3.25,1,Shaft collar 20mm 45 3.25 146.25,true
+inv_004,line.2.line_total,146.25,1,Shaft collar 20mm 45 3.25 146.25,true
+inv_004,line.3.description,Retaining ring 20mm,1,Retaining ring 20mm 100 0.62 62.00,true
+inv_004,line.3.qty,100,1,Retaining ring 20mm 100 0.62 62.00,true
+inv_004,line.3.unit_price,0.62,1,Retaining ring 20mm 100 0.62 62.00,true
+inv_004,line.3.line_total,62.0,1,Retaining ring 20mm 100 0.62 62.00,true
+inv_004,line.4.description,Grease cartridge EP2,1,Grease cartridge EP2 18 6.40 115.20,true
+inv_004,line.4.qty,18,1,Grease cartridge EP2 18 6.40 115.20,true
+inv_004,line.4.unit_price,6.4,1,Grease cartridge EP2 18 6.40 115.20,true
+inv_004,line.4.line_total,115.2,1,Grease cartridge EP2 18 6.40 115.20,true
+inv_004,line.5.description,"Bearing puller, 3-jaw",1,"Bearing puller, 3-jaw 2 48.00 96.00",true
+inv_004,line.5.qty,2,1,"Bearing puller, 3-jaw 2 48.00 96.00",true
+inv_004,line.5.unit_price,48,1,"Bearing puller, 3-jaw 2 48.00 96.00",true
+inv_004,line.5.line_total,96.0,1,"Bearing puller, 3-jaw 2 48.00 96.00",true

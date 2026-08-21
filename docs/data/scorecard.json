@@ -1,73 +1,73 @@
 {
  "model": "qwen2.5:3b",
- "invoices_scored": 3,
+ "invoices_scored": 4,
  "fields": [
   {
    "field": "invoice_number",
-   "correct": 3,
-   "total": 3,
+   "correct": 4,
+   "total": 4,
    "accuracy": 1.0
   },
   {
    "field": "vendor_name",
-   "correct": 3,
-   "total": 3,
+   "correct": 4,
+   "total": 4,
    "accuracy": 1.0
   },
   {
    "field": "invoice_date",
-   "correct": 3,
-   "total": 3,
+   "correct": 4,
+   "total": 4,
    "accuracy": 1.0
   },
   {
    "field": "due_date",
-   "correct": 3,
-   "total": 3,
+   "correct": 4,
+   "total": 4,
    "accuracy": 1.0
   },
   {
    "field": "currency",
-   "correct": 3,
-   "total": 3,
+   "correct": 4,
+   "total": 4,
    "accuracy": 1.0
   },
   {
    "field": "total",
-   "correct": 3,
-   "total": 3,
+   "correct": 4,
+   "total": 4,
    "accuracy": 1.0
   },
   {
    "field": "description",
-   "correct": 9,
-   "total": 9,
+   "correct": 14,
+   "total": 14,
    "accuracy": 1.0
   },
   {
    "field": "qty",
-   "correct": 9,
-   "total": 9,
+   "correct": 14,
+   "total": 14,
    "accuracy": 1.0
   },
   {
    "field": "unit_price",
-   "correct": 9,
-   "total": 9,
+   "correct": 14,
+   "total": 14,
    "accuracy": 1.0
   },
   {
    "field": "line_total",
-   "correct": 9,
-   "total": 9,
+   "correct": 14,
+   "total": 14,
    "accuracy": 1.0
   }
  ],
  "field_accuracy": 1.0,
- "fields_correct": 54,
- "fields_scored": 54,
- "citations_verified": 54,
- "citations": 54,
+ "fields_correct": 80,
+ "fields_scored": 80,
+ "citations_verified": 80,
+ "citations": 80,
  "citation_verified_rate": 1.0,
  "quarantined": 0,
  "quarantine_correct": 0,
@@ -113,6 +113,19 @@
    "citations": 14,
    "extract_seconds": 47.9,
    "tokens_per_second": 15.7
+  },
+  {
+   "source_file": "inv_004",
+   "pages": 1,
+   "status": "landed",
+   "expected_status": "landed",
+   "fields_correct": 26,
+   "fields_total": 26,
+   "field_accuracy": 1.0,
+   "citations_verified": 26,
+   "citations": 26,
+   "extract_seconds": 100.1,
+   "tokens_per_second": 13.7
   }
  ]
 }
