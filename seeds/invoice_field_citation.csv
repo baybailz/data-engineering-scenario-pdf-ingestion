@@ -1,1 +1,19 @@
 source_file,field,field_value,page_number,quote,verified
+inv_001,invoice_number,NT-4471,1,Invoice No.: NT-4471,true
+inv_001,vendor_name,Northwind Traders,1,Northwind Traders,true
+inv_001,invoice_date,2026-07-02,1,Invoice Date: 2026-07-02,true
+inv_001,due_date,2026-08-01,1,Payment Due: 2026-08-01,true
+inv_001,currency,USD,1,Currency: USD,true
+inv_001,total,241.00,1,Invoice Total USD 241.00,true
+inv_001,line.1.description,"Hex bolt M10x50, zinc",1,"Hex bolt M10x50, zinc 200 0.42 84.00",true
+inv_001,line.1.qty,200,1,"Hex bolt M10x50, zinc 200 0.42 84.00",true
+inv_001,line.1.unit_price,0.42,1,"Hex bolt M10x50, zinc 200 0.42 84.00",true
+inv_001,line.1.line_total,84.0,1,"Hex bolt M10x50, zinc 200 0.42 84.00",true
+inv_001,line.2.description,Steel washer M10,1,Steel washer M10 500 0.08 40.00,true
+inv_001,line.2.qty,500,1,Steel washer M10 500 0.08 40.00,true
+inv_001,line.2.unit_price,0.08,1,Steel washer M10 500 0.08 40.00,true
+inv_001,line.2.line_total,40.0,1,Steel washer M10 500 0.08 40.00,true
+inv_001,line.3.description,"Threadlocker 243, 50ml",1,"Threadlocker 243, 50ml 12 9.75 117.00",true
+inv_001,line.3.qty,12,1,"Threadlocker 243, 50ml 12 9.75 117.00",true
+inv_001,line.3.unit_price,9.75,1,"Threadlocker 243, 50ml 12 9.75 117.00",true
+inv_001,line.3.line_total,117.0,1,"Threadlocker 243, 50ml 12 9.75 117.00",true
