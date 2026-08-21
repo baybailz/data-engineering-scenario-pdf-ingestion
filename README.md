@@ -67,16 +67,17 @@ correct, with the same share of them traceable to the page they were quoted from
 |---|---|---|
 | generation | 108–112 tok/s | 13.6–15.7 tok/s |
 | Ollama up with the model restored | already running | ~50 s |
-| one invoice, extraction only | 5–14 s typical, 67 s worst case | 48 s to 100 s |
-| whole dispatch, checkout to commit | — | 2 min 30 s |
+| one invoice, extraction only | 5–14 s typical, 67 s worst case | 48–70 s |
+| whole dispatch, checkout to commit | — | 2 min 40 s to 3 min 30 s |
 
 The runner generates about seven times slower than this box, which is the whole tuning
 problem. Retries are bounded by a wall clock rather than a count (`EXTRACT_BUDGET_S`, 90 s),
 and `num_predict` is capped at 500 tokens for the header and 1100 for the item table, which
 bounds the time as much as the length. Before those caps the six-row two-page invoice spent
-298 seconds on the runner and timed out its HTTP call on the try before that. Model blobs
-are cached between dispatches, so only the first run pays the ~2 GB pull. CI does not run
-the model at all: it builds and tests against the committed extractions in about 50 seconds.
+298 seconds on the runner and timed out its HTTP call on the try before that; with them the
+longest extraction is 70 seconds and the rest of a dispatch is restoring the model cache,
+which is the part that varies. CI does not run the model at all: it builds and tests against
+the committed extractions in about 40 seconds.
 
 ## Layout
 
