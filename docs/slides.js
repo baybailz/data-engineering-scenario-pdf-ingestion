@@ -23,11 +23,7 @@ window.SLIDES = [
         <span class="schip">ollama · ${S.esc(s.model || 'qwen2.5:3b')}</span>
         <span class="schip">github actions</span>
       </div>
-      <p class="lead">Three vendors, three layouts, three date formats, and one invoice whose
-        total reads TBD. A 3-billion-parameter model on the CI runner reads each PDF and has to
-        quote the line it took every value from. Python checks the quote against the page.
-        A field that cannot be traced lands as null and flagged, or the invoice does not
-        land.</p>
+      <div class="whw"><span class="whw-k">What</span><span>Vendor invoices arrive as PDFs in different layouts. Someone has to turn them into rows in the accounts-payable system.</span><span class="whw-k">How</span><span>A small language model reads each PDF and must quote the line every value came from. The quote is checked against the page. Unverified values are flagged; untrustworthy invoices are set aside.</span><span class="whw-k">Why</span><span>Automated document reading is only useful if you can prove where each number came from. Here every field carries a page number.</span></div>
       <div class="byline">${S.esc(S.CFG.author)}</div>
     </div>`;}},
 
