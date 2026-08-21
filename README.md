@@ -27,7 +27,7 @@ in its own quote. The eight invoices are built to make that check earn its keep:
 | Invoice | The trap | What the check does with it |
 |---|---|---|
 | `inv_002` `inv_005` `inv_008` | every date is `DD/MM/YYYY` | the model likes to return `2026-05-07` for `05/07/2026`; that value is not in its own quote, so the date is re-read out of the quoted text |
-| `inv_004` | printed total 641.45, item rows add to 596.45 | lands with `is_total_consistent = false`; `dm_payables` counts it next to the money |
+| `inv_004` | printed total 641.45, item rows add to 596.45 | when its five rows all cite cleanly it lands with `is_total_consistent = false`, and `dm_payables` counts it next to the money |
 | `inv_005` | an item row split across a page break, amounts on page 2 | page attribution is where a 3B model actually breaks: quotes taken off page 2 and labelled page 1 fail |
 | `inv_006` | no due date printed at all | `has_due_date = false`, lands; a due date invented for it would fail its own quote |
 | `inv_007` | the total cell reads `TBD` | cited correctly and still unusable → **quarantined**, `field_not_readable` |

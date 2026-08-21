@@ -126,13 +126,17 @@ window.SLIDES = [
       <td>${S.badge(r.status, r.status === 'landed' ? 'b-new' : 'b-dup')}</td>
       <td>${S.meter(r.field_accuracy)}</td>
       <td class="num mono faded">${r.citations_verified}/${r.citations}</td></tr>`).join('');
+    // Name the invoice that was fully cited and still wrong, when there is one:
+    // it is the whole argument for checking the totals as well as the quotes.
+    const wrong = c.rows.find(r => r.citations_verified === r.citations && r.field_accuracy < 1);
     return `<h2>The scorecard</h2>
       <p class="lead">${c.fields_correct} of ${c.fields_scored} fields correct
         (${pctv(c.field_accuracy)}), ${pctv(c.citation_verified_rate)} of them traceable to the
         page they were quoted from. A 3B model on a CPU runner is not an OCR vendor: it drops an
-        item row, it reads a total off the wrong page, and on ${m('inv_008')} it returned a
-        verified quote with the wrong number beside it. A citation proves where a value came from,
-        not that it is right. That is why the totals are also checked against the item rows.</p>
+        item row and it reads a total off the wrong page.${wrong
+          ? ` On ${m(wrong.source_file)} every quote checked out and a value beside one of them
+            was still wrong.` : ''} A citation proves where a value came from, not that it is
+        right. That is why the totals are also checked against the item rows.</p>
       ${two(`${verdict(['Field', 'Accuracy', 'Correct'], fields)}
         ${verdict(['File', 'Pages', 'Verdict', 'Field accuracy', 'Cited'], rows)}`)}`;}},
 
