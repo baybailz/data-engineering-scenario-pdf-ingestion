@@ -46,6 +46,10 @@ STATE_FILE = STATE / "loaded_files.json"
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
 TIMEOUT_S = int(os.environ.get("OLLAMA_TIMEOUT", "120"))
+# A GitHub runner generates about eight times slower than a desktop CPU, so the
+# retries are bounded by wall clock rather than by count: when the budget is
+# gone the best attempt so far is the answer.
+BUDGET_S = float(os.environ.get("EXTRACT_BUDGET_S", "150"))
 # Greedy first. A retry at temperature 0 would repeat the same answer word for
 # word, so each retry warms up instead: the citation check picks the winner.
 TEMPERATURES = [0.0, 0.3, 0.6, 0.9]
@@ -265,7 +269,7 @@ def score(citations: list[dict]) -> int:
     return sum(1 for c in citations if c["verified"])
 
 
-def read_header(pages: list[str], doc: str) -> tuple[dict, list[dict], dict]:
+def read_header(pages: list[str], doc: str, deadline: float) -> tuple[dict, list[dict], dict]:
     """Ask for the six header fields; keep the attempt that cites the most."""
     best, best_rank = None, None
     stats = {"eval_count": 0, "eval_seconds": 0.0, "attempts": 0}
@@ -289,12 +293,12 @@ def read_header(pages: list[str], doc: str) -> tuple[dict, list[dict], dict]:
         rank = (sum(1 for f in REQUIRED_FIELDS if values[f] is not None), score(citations))
         if best_rank is None or rank > best_rank:
             best, best_rank = (values, citations), rank
-        if score(citations) == len(HEADER_FIELDS):
+        if score(citations) == len(HEADER_FIELDS) or time.time() > deadline:
             break
     return best[0], best[1], stats
 
 
-def read_lines(pages: list[str], doc: str) -> tuple[list[dict], list[dict], dict]:
+def read_lines(pages: list[str], doc: str, deadline: float) -> tuple[list[dict], list[dict], dict]:
     """Ask for the item table; keep the attempt that cites the most rows and
     comes closest to the row census."""
     expected = row_census(pages)
@@ -322,6 +326,8 @@ def read_lines(pages: list[str], doc: str) -> tuple[list[dict], list[dict], dict
         rank = (-abs(len(rows) - expected), score(citations))
         if best_rank is None or rank > best_rank:
             best, best_rank = (rows, citations), rank
+        if time.time() > deadline:
+            break
         if len(rows) == expected and citations and score(citations) == len(citations):
             break
     return best[0], best[1], stats
@@ -334,8 +340,11 @@ def extract(name: str) -> dict:
         pages = [page.extract_text() or "" for page in pdf.pages]
     doc = "\n".join(f"=== PAGE {i} ===\n{text}" for i, text in enumerate(pages, 1))
 
-    header, header_citations, header_stats = read_header(pages, doc)
-    lines, line_citations, line_stats = read_lines(pages, doc)
+    # The header decides whether the invoice can land at all, so it gets the
+    # first third of the budget and the item table gets the rest.
+    header, header_citations, header_stats = read_header(
+        pages, doc, started + BUDGET_S * 0.35)
+    lines, line_citations, line_stats = read_lines(pages, doc, started + BUDGET_S)
     citations = header_citations + line_citations
 
     line_sum = round(sum(row["line_total"] for row in lines

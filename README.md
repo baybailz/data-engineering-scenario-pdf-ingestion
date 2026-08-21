@@ -45,7 +45,7 @@ correct, with the same share of them traceable to the page they were quoted from
 2. **Extract** — `scripts/run.py` pulls the next PDF, reads the text of each page with
    pdfplumber, and sends it to Ollama twice: once for the six header fields, once for the
    item table. JSON schema on the response, temperature 0, a retry at a warmer temperature
-   when the citation check comes back short.
+   when the citation check comes back short, and a wall-clock budget on the retries.
 3. **Check** — every quote must occur on the page the model named, every value must occur
    in its own quote and parse to its type, and the number of item rows returned must match
    the number of rows the page structurally has. A field that fails is nulled and flagged;
@@ -65,13 +65,16 @@ correct, with the same share of them traceable to the page they were quoted from
 
 | | This box (WSL2, Ryzen) | `ubuntu-latest` |
 |---|---|---|
-| generation | 108–112 tok/s | see the run log on the page |
-| one invoice, both calls | 5–14 s typical, 52 s worst case | under 3 min including model restore |
+| generation | 108–112 tok/s | 14 tok/s |
+| Ollama up with the model restored | already running | ~50 s |
+| one invoice, extraction only | 5–14 s typical, 52 s worst case | 68 s for `inv_001` |
+| whole dispatch, checkout to commit | — | 2 min 31 s |
 
-The worst case is an invoice where the citation check keeps coming back short and all
-four temperatures get used. Model blobs are cached between dispatches, so only the first
-run pays the ~2 GB pull. CI does not run the model at all: it builds and tests against the
-committed extractions and finishes in about a minute.
+The runner generates about eight times slower than this box, so the retries are bounded by
+a wall clock rather than by a count: `EXTRACT_BUDGET_S` (150 s by default) stops the loop
+and keeps the best attempt so far. Model blobs are cached between dispatches, so only the
+first run pays the ~2 GB pull. CI does not run the model at all: it builds and tests
+against the committed extractions and finishes in about 50 seconds.
 
 ## Layout
 
