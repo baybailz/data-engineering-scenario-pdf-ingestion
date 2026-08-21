@@ -65,16 +65,18 @@ correct, with the same share of them traceable to the page they were quoted from
 
 | | This box (WSL2, Ryzen) | `ubuntu-latest` |
 |---|---|---|
-| generation | 108–112 tok/s | 14 tok/s |
+| generation | 108–112 tok/s | 13.6–15.7 tok/s |
 | Ollama up with the model restored | already running | ~50 s |
-| one invoice, extraction only | 5–14 s typical, 52 s worst case | 68 s for `inv_001` |
-| whole dispatch, checkout to commit | — | 2 min 31 s |
+| one invoice, extraction only | 5–14 s typical, 67 s worst case | 48 s to 100 s |
+| whole dispatch, checkout to commit | — | 2 min 30 s |
 
-The runner generates about eight times slower than this box, so the retries are bounded by
-a wall clock rather than by a count: `EXTRACT_BUDGET_S` (90 s on the runner) stops the loop
-and keeps the best attempt so far. Model blobs are cached between dispatches, so only the
-first run pays the ~2 GB pull. CI does not run the model at all: it builds and tests
-against the committed extractions and finishes in about 50 seconds.
+The runner generates about seven times slower than this box, which is the whole tuning
+problem. Retries are bounded by a wall clock rather than a count (`EXTRACT_BUDGET_S`, 90 s),
+and `num_predict` is capped at 500 tokens for the header and 1100 for the item table, which
+bounds the time as much as the length. Before those caps the six-row two-page invoice spent
+298 seconds on the runner and timed out its HTTP call on the try before that. Model blobs
+are cached between dispatches, so only the first run pays the ~2 GB pull. CI does not run
+the model at all: it builds and tests against the committed extractions in about 50 seconds.
 
 ## Layout
 
