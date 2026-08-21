@@ -1,6 +1,42 @@
 [
  {
   "model_name": "dm_payables",
+  "row_count": 2,
+  "invocation_id": "cd0900a3-0126-472e-89d6-a351336f7479",
+  "loaded_at": "2026-08-21 20:41:07.492000"
+ },
+ {
+  "model_name": "fact_invoice_line",
+  "row_count": 7,
+  "invocation_id": "cd0900a3-0126-472e-89d6-a351336f7479",
+  "loaded_at": "2026-08-21 20:41:06.713000"
+ },
+ {
+  "model_name": "fact_invoice",
+  "row_count": 2,
+  "invocation_id": "cd0900a3-0126-472e-89d6-a351336f7479",
+  "loaded_at": "2026-08-21 20:41:06.712000"
+ },
+ {
+  "model_name": "dim_vendor",
+  "row_count": 2,
+  "invocation_id": "cd0900a3-0126-472e-89d6-a351336f7479",
+  "loaded_at": "2026-08-21 20:41:06.712000"
+ },
+ {
+  "model_name": "dim_invoice_status",
+  "row_count": 2,
+  "invocation_id": "cd0900a3-0126-472e-89d6-a351336f7479",
+  "loaded_at": "2026-08-21 20:41:06.609000"
+ },
+ {
+  "model_name": "dim_field_citation",
+  "row_count": 40,
+  "invocation_id": "cd0900a3-0126-472e-89d6-a351336f7479",
+  "loaded_at": "2026-08-21 20:41:06.203000"
+ },
+ {
+  "model_name": "dm_payables",
   "row_count": 1,
   "invocation_id": "d39c259b-2b92-4127-95d9-7b2441d93842",
   "loaded_at": "2026-08-21 20:37:57.984000"
@@ -48,13 +84,13 @@
   "loaded_at": "2026-08-21 20:34:54.671000"
  },
  {
-  "model_name": "fact_invoice",
+  "model_name": "dim_vendor",
   "row_count": 0,
   "invocation_id": "13001882-314d-4e73-b4ae-c6b893bcdbec",
   "loaded_at": "2026-08-21 20:34:54.668000"
  },
  {
-  "model_name": "dim_vendor",
+  "model_name": "fact_invoice",
   "row_count": 0,
   "invocation_id": "13001882-314d-4e73-b4ae-c6b893bcdbec",
   "loaded_at": "2026-08-21 20:34:54.668000"
@@ -114,14 +150,14 @@
   "loaded_at": "2026-08-21 16:20:51.522000"
  },
  {
-  "model_name": "fact_invoice_line",
-  "row_count": 21,
+  "model_name": "dim_vendor",
+  "row_count": 3,
   "invocation_id": "596247b6-114e-47fd-b7e4-3b6ea1b7135a",
   "loaded_at": "2026-08-21 16:20:51.058000"
  },
  {
-  "model_name": "dim_vendor",
-  "row_count": 3,
+  "model_name": "fact_invoice_line",
+  "row_count": 21,
   "invocation_id": "596247b6-114e-47fd-b7e4-3b6ea1b7135a",
   "loaded_at": "2026-08-21 16:20:51.058000"
  },
@@ -150,14 +186,14 @@
   "loaded_at": "2026-08-21 16:20:36.777000"
  },
  {
-  "model_name": "dim_invoice_status",
-  "row_count": 6,
+  "model_name": "fact_invoice_line",
+  "row_count": 21,
   "invocation_id": "21d33f42-1c19-405b-8fa7-e52e49f7745b",
   "loaded_at": "2026-08-21 16:20:36.352000"
  },
  {
-  "model_name": "fact_invoice_line",
-  "row_count": 21,
+  "model_name": "dim_invoice_status",
+  "row_count": 6,
   "invocation_id": "21d33f42-1c19-405b-8fa7-e52e49f7745b",
   "loaded_at": "2026-08-21 16:20:36.352000"
  },
@@ -264,14 +300,14 @@
   "loaded_at": "2026-08-21 16:19:21.622000"
  },
  {
-  "model_name": "dim_invoice_status",
-  "row_count": 3,
+  "model_name": "fact_invoice",
+  "row_count": 2,
   "invocation_id": "d3c7d5e8-b3ff-4658-9092-9fe17923b462",
   "loaded_at": "2026-08-21 16:19:21.621000"
  },
  {
-  "model_name": "fact_invoice",
-  "row_count": 2,
+  "model_name": "dim_invoice_status",
+  "row_count": 3,
   "invocation_id": "d3c7d5e8-b3ff-4658-9092-9fe17923b462",
   "loaded_at": "2026-08-21 16:19:21.621000"
  },
@@ -738,13 +774,13 @@
   "loaded_at": "2026-08-21 16:03:33.940000"
  },
  {
-  "model_name": "dim_invoice_status",
+  "model_name": "dim_vendor",
   "row_count": 0,
   "invocation_id": "c962b422-e537-459f-a08c-67f2dff9273d",
   "loaded_at": "2026-08-21 16:03:33.939000"
  },
  {
-  "model_name": "dim_vendor",
+  "model_name": "dim_invoice_status",
   "row_count": 0,
   "invocation_id": "c962b422-e537-459f-a08c-67f2dff9273d",
   "loaded_at": "2026-08-21 16:03:33.939000"
@@ -804,14 +840,14 @@
   "loaded_at": "2026-08-21 15:58:21.582000"
  },
  {
-  "model_name": "fact_invoice",
-  "row_count": 6,
+  "model_name": "fact_invoice_line",
+  "row_count": 19,
   "invocation_id": "2085285a-fb2f-4e94-bffb-a015e81d5308",
   "loaded_at": "2026-08-21 15:58:21.239000"
  },
  {
-  "model_name": "fact_invoice_line",
-  "row_count": 19,
+  "model_name": "fact_invoice",
+  "row_count": 6,
   "invocation_id": "2085285a-fb2f-4e94-bffb-a015e81d5308",
   "loaded_at": "2026-08-21 15:58:21.239000"
  },

@@ -1,2 +1,3 @@
 source_file,invoice_number,vendor_name,invoice_date,due_date,currency,total_amount,page_count,expected_line_count,model_name,extract_seconds,tokens_per_second
 inv_001,NT-4471,Northwind Traders,2026-07-02,2026-08-01,USD,241.00,1,3,qwen2.5:3b,68.0,14.3
+inv_002,BAL-2026-0188,Baltic Supply GmbH,2026-07-05,2026-08-04,EUR,760.80,1,4,qwen2.5:3b,79.8,13.6

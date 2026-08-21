@@ -22,7 +22,31 @@
    "model_name": "qwen2.5:3b",
    "extract_seconds": "68.0",
    "tokens_per_second": "14.3",
-   "dbt_run_timestamp": "2026-08-21 20:37:57.129000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.696000+00:00"
+  },
+  {
+   "invoice_key": 3945592151887002868,
+   "vendor_key": 15354372074584420004,
+   "source_file": "inv_002",
+   "invoice_number": "BAL-2026-0188",
+   "invoice_date": "2026-07-05",
+   "due_date": "2026-08-04",
+   "currency": "EUR",
+   "total_amount": "760.80",
+   "line_total_sum": "760.80",
+   "line_count": 4,
+   "field_count": 22,
+   "verified_field_count": 22,
+   "page_count": 1,
+   "expected_line_count": 4,
+   "is_total_consistent": true,
+   "has_due_date": true,
+   "all_fields_cited": true,
+   "are_lines_complete": true,
+   "model_name": "qwen2.5:3b",
+   "extract_seconds": "79.8",
+   "tokens_per_second": "13.6",
+   "dbt_run_timestamp": "2026-08-21 20:41:06.696000+00:00"
   }
  ],
  "fact_invoice_line": [
@@ -35,7 +59,7 @@
    "qty": "200.00",
    "unit_price": "0.42",
    "line_total": "84.00",
-   "dbt_run_timestamp": "2026-08-21 20:37:57.125000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.698000+00:00"
   },
   {
    "invoice_line_key": 17626228830143203059,
@@ -46,7 +70,7 @@
    "qty": "500.00",
    "unit_price": "0.08",
    "line_total": "40.00",
-   "dbt_run_timestamp": "2026-08-21 20:37:57.125000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.698000+00:00"
   },
   {
    "invoice_line_key": 14394353796420475730,
@@ -57,7 +81,51 @@
    "qty": "12.00",
    "unit_price": "9.75",
    "line_total": "117.00",
-   "dbt_run_timestamp": "2026-08-21 20:37:57.125000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.698000+00:00"
+  },
+  {
+   "invoice_line_key": 8723966293552745186,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "line_num": 1,
+   "description": "Aluminium profile 40x40, 2m",
+   "qty": "24.00",
+   "unit_price": "18.60",
+   "line_total": "446.40",
+   "dbt_run_timestamp": "2026-08-21 20:41:06.698000+00:00"
+  },
+  {
+   "invoice_line_key": 1552528677069067886,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "line_num": 2,
+   "description": "Corner bracket 40 series",
+   "qty": "96.00",
+   "unit_price": "2.15",
+   "line_total": "206.40",
+   "dbt_run_timestamp": "2026-08-21 20:41:06.698000+00:00"
+  },
+  {
+   "invoice_line_key": 6121627804236811900,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "line_num": 3,
+   "description": "T-slot nut M8",
+   "qty": "240.00",
+   "unit_price": "0.34",
+   "line_total": "81.60",
+   "dbt_run_timestamp": "2026-08-21 20:41:06.698000+00:00"
+  },
+  {
+   "invoice_line_key": 6242629380443010357,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "line_num": 4,
+   "description": "End cap 40x40 black",
+   "qty": "48.00",
+   "unit_price": "0.55",
+   "line_total": "26.40",
+   "dbt_run_timestamp": "2026-08-21 20:41:06.698000+00:00"
   }
  ],
  "dim_vendor": [
@@ -67,7 +135,15 @@
    "billing_currency": "USD",
    "first_invoice_date": "2026-07-02",
    "last_invoice_date": "2026-07-02",
-   "dbt_run_timestamp": "2026-08-21 20:37:57.096000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.697000+00:00"
+  },
+  {
+   "vendor_key": 15354372074584420004,
+   "vendor_name": "Baltic Supply GmbH",
+   "billing_currency": "EUR",
+   "first_invoice_date": "2026-07-05",
+   "last_invoice_date": "2026-07-05",
+   "dbt_run_timestamp": "2026-08-21 20:41:06.697000+00:00"
   }
  ],
  "dim_field_citation": [
@@ -81,7 +157,7 @@
    "quote": "Invoice No.: NT-4471",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 11274591632751273155,
@@ -93,7 +169,7 @@
    "quote": "Northwind Traders",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 3013427121879768985,
@@ -105,7 +181,7 @@
    "quote": "Invoice Date: 2026-07-02",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 8116855436137939531,
@@ -117,7 +193,7 @@
    "quote": "Payment Due: 2026-08-01",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 5260441358973034899,
@@ -129,7 +205,7 @@
    "quote": "Currency: USD",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 9545871835134548017,
@@ -141,7 +217,7 @@
    "quote": "Invoice Total USD 241.00",
    "is_verified": true,
    "is_line_field": false,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 12148223430295105144,
@@ -153,7 +229,7 @@
    "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 8775184135856244176,
@@ -165,7 +241,7 @@
    "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 1227141089501288214,
@@ -177,7 +253,7 @@
    "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 15881980142789815821,
@@ -189,7 +265,7 @@
    "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 10930810997352837476,
@@ -201,7 +277,7 @@
    "quote": "Steel washer M10 500 0.08 40.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 6239016785994127870,
@@ -213,7 +289,7 @@
    "quote": "Steel washer M10 500 0.08 40.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 1471959130164840580,
@@ -225,7 +301,7 @@
    "quote": "Steel washer M10 500 0.08 40.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 12084565246082869632,
@@ -237,7 +313,7 @@
    "quote": "Steel washer M10 500 0.08 40.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 5537522347684490347,
@@ -249,7 +325,7 @@
    "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 13036323251853856531,
@@ -261,7 +337,7 @@
    "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 7265250438602825682,
@@ -273,7 +349,7 @@
    "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   },
   {
    "citation_key": 4084577791039575323,
@@ -285,7 +361,271 @@
    "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
    "is_verified": true,
    "is_line_field": true,
-   "dbt_run_timestamp": "2026-08-21 20:37:56.593000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 7391684030438243451,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "invoice_number",
+   "field_value": "BAL-2026-0188",
+   "page_number": 1,
+   "quote": "Invoice # BAL-2026-0188",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 13750279850902793708,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "vendor_name",
+   "field_value": "Baltic Supply GmbH",
+   "page_number": 1,
+   "quote": "Baltic Supply GmbH",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 9143936088032580927,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "invoice_date",
+   "field_value": "05/07/2026",
+   "page_number": 1,
+   "quote": "Date 05/07/2026",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 6953937716156749685,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "due_date",
+   "field_value": "04/08/2026",
+   "page_number": 1,
+   "quote": "Payment due 04/08/2026",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 12723800571716624789,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "currency",
+   "field_value": "EUR",
+   "page_number": 1,
+   "quote": "Currency EUR",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 5595060522276118265,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "total",
+   "field_value": "760.80",
+   "page_number": 1,
+   "quote": "Gesamt / Total EUR 760.80",
+   "is_verified": true,
+   "is_line_field": false,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 10167459178313203296,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.1.description",
+   "field_value": "Aluminium profile 40x40, 2m",
+   "page_number": 1,
+   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 2664496655865095878,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.1.qty",
+   "field_value": "24",
+   "page_number": 1,
+   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 11912565176052438874,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.1.unit_price",
+   "field_value": "18.6",
+   "page_number": 1,
+   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 9683231168636482278,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.1.line_total",
+   "field_value": "446.4",
+   "page_number": 1,
+   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 17149679062588426904,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.2.description",
+   "field_value": "Corner bracket 40 series",
+   "page_number": 1,
+   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 8736398388982424884,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.2.qty",
+   "field_value": "96",
+   "page_number": 1,
+   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 4051377186158574533,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.2.unit_price",
+   "field_value": "2.15",
+   "page_number": 1,
+   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 13296861278667738291,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.2.line_total",
+   "field_value": "206.4",
+   "page_number": 1,
+   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 12133317360291862313,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.3.description",
+   "field_value": "T-slot nut M8",
+   "page_number": 1,
+   "quote": "T-slot nut M8 240 0.34 81.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 15675396192007434744,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.3.qty",
+   "field_value": "240",
+   "page_number": 1,
+   "quote": "T-slot nut M8 240 0.34 81.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 11947729477633291946,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.3.unit_price",
+   "field_value": "0.34",
+   "page_number": 1,
+   "quote": "T-slot nut M8 240 0.34 81.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 14230448547969017492,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.3.line_total",
+   "field_value": "81.6",
+   "page_number": 1,
+   "quote": "T-slot nut M8 240 0.34 81.60",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 18242320995932183241,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.4.description",
+   "field_value": "End cap 40x40 black",
+   "page_number": 1,
+   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 17822378309574031518,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.4.qty",
+   "field_value": "48",
+   "page_number": 1,
+   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 12625854823882830516,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.4.unit_price",
+   "field_value": "0.55",
+   "page_number": 1,
+   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
+  },
+  {
+   "citation_key": 2713060456793519923,
+   "invoice_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "field": "line.4.line_total",
+   "field_value": "26.4",
+   "page_number": 1,
+   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "is_verified": true,
+   "is_line_field": true,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.190000+00:00"
   }
  ],
  "dim_invoice_status": [
@@ -296,10 +636,31 @@
    "reason": null,
    "failed_field": null,
    "detail": null,
-   "dbt_run_timestamp": "2026-08-21 20:37:57.043000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:06.598000+00:00"
+  },
+  {
+   "invoice_status_key": 3945592151887002868,
+   "source_file": "inv_002",
+   "status": "landed",
+   "reason": null,
+   "failed_field": null,
+   "detail": null,
+   "dbt_run_timestamp": "2026-08-21 20:41:06.598000+00:00"
   }
  ],
  "dm_payables": [
+  {
+   "vendor_key": 15354372074584420004,
+   "vendor_name": "Baltic Supply GmbH",
+   "currency": "EUR",
+   "due_bucket": "overdue",
+   "invoice_count": 1,
+   "open_total": "760.80",
+   "total_mismatch_count": 0,
+   "incomplete_read_count": 0,
+   "uncited_field_count": 0,
+   "dbt_run_timestamp": "2026-08-21 20:41:08.633000+00:00"
+  },
   {
    "vendor_key": 8164170734568788180,
    "vendor_name": "Northwind Traders",
@@ -310,7 +671,7 @@
    "total_mismatch_count": 0,
    "incomplete_read_count": 0,
    "uncited_field_count": 0,
-   "dbt_run_timestamp": "2026-08-21 20:37:59.221000+00:00"
+   "dbt_run_timestamp": "2026-08-21 20:41:08.633000+00:00"
   }
  ]
 }
