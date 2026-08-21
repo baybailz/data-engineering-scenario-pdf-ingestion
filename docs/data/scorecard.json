@@ -1,79 +1,79 @@
 {
  "model": "qwen2.5:3b",
- "invoices_scored": 6,
+ "invoices_scored": 7,
  "fields": [
   {
    "field": "invoice_number",
-   "correct": 5,
-   "total": 6,
-   "accuracy": 0.833
+   "correct": 6,
+   "total": 7,
+   "accuracy": 0.857
   },
   {
    "field": "vendor_name",
-   "correct": 6,
-   "total": 6,
+   "correct": 7,
+   "total": 7,
    "accuracy": 1.0
   },
   {
    "field": "invoice_date",
-   "correct": 6,
-   "total": 6,
+   "correct": 7,
+   "total": 7,
    "accuracy": 1.0
   },
   {
    "field": "due_date",
-   "correct": 6,
-   "total": 6,
+   "correct": 7,
+   "total": 7,
    "accuracy": 1.0
   },
   {
    "field": "currency",
-   "correct": 6,
-   "total": 6,
+   "correct": 7,
+   "total": 7,
    "accuracy": 1.0
   },
   {
    "field": "total",
-   "correct": 5,
-   "total": 6,
-   "accuracy": 0.833
+   "correct": 6,
+   "total": 7,
+   "accuracy": 0.857
   },
   {
    "field": "description",
-   "correct": 21,
-   "total": 23,
-   "accuracy": 0.913
+   "correct": 25,
+   "total": 27,
+   "accuracy": 0.926
   },
   {
    "field": "qty",
-   "correct": 21,
-   "total": 23,
-   "accuracy": 0.913
+   "correct": 25,
+   "total": 27,
+   "accuracy": 0.926
   },
   {
    "field": "unit_price",
-   "correct": 21,
-   "total": 23,
-   "accuracy": 0.913
+   "correct": 25,
+   "total": 27,
+   "accuracy": 0.926
   },
   {
    "field": "line_total",
-   "correct": 21,
-   "total": 23,
-   "accuracy": 0.913
+   "correct": 25,
+   "total": 27,
+   "accuracy": 0.926
   }
  ],
- "field_accuracy": 0.922,
- "fields_correct": 118,
- "fields_scored": 128,
- "citations_verified": 117,
- "citations": 128,
- "citation_verified_rate": 0.914,
- "quarantined": 1,
- "quarantine_correct": 0,
- "quarantine_expected": 0,
- "quarantine_precision": 0.0,
- "quarantine_recall": null,
+ "field_accuracy": 0.933,
+ "fields_correct": 140,
+ "fields_scored": 150,
+ "citations_verified": 138,
+ "citations": 150,
+ "citation_verified_rate": 0.92,
+ "quarantined": 2,
+ "quarantine_correct": 1,
+ "quarantine_expected": 1,
+ "quarantine_precision": 0.5,
+ "quarantine_recall": 1.0,
  "rows": [
   {
    "source_file": "inv_001",
@@ -152,6 +152,19 @@
    "citations": 18,
    "extract_seconds": 64.7,
    "tokens_per_second": 14.2
+  },
+  {
+   "source_file": "inv_007",
+   "pages": 1,
+   "status": "quarantined",
+   "expected_status": "quarantined",
+   "fields_correct": 22,
+   "fields_total": 22,
+   "field_accuracy": 1.0,
+   "citations_verified": 21,
+   "citations": 22,
+   "extract_seconds": 69.1,
+   "tokens_per_second": 13.6
   }
  ]
 }
