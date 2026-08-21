@@ -1,5 +1,19 @@
 version: 2
 
 models:
-  - name: dm_customer_summary
-    description: Customers by segment and state, with how many were imported.
+  - name: dm_payables
+    description: Open invoice totals by vendor and due bucket, with flag counts.
+    columns:
+      - name: due_bucket
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["overdue", "due within 30 days", "due later", "no due date"]
+      - name: vendor_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_vendor')
+                field: vendor_key

@@ -1,30 +1,77 @@
-# Conformed contracts: keys are unique and never null, every status is one
-# of a closed list, and every imported row traces back to an incoming record.
+# Conformed contracts: every key is unique and never null, every foreign key
+# resolves, every status and every currency is one of a closed list.
 version: 2
 
 models:
-  - name: dim_customer
-    description: The customer dimension, master plus imported rows.
+  - name: dim_vendor
+    description: The vendor dimension, keyed on the vendor name as printed.
     columns:
-      - name: customer_key
+      - name: vendor_key
         data_tests: [unique, not_null]
-      - name: customer_id
+      - name: vendor_name
         data_tests: [unique, not_null]
-      - name: customer_name
-        data_tests: [not_null]
-  - name: dim_record_status
-    description: Disposition of every incoming record.
-    columns:
-      - name: record_key
-        data_tests:
-          - unique
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('stg_incoming_customer')
-                field: record_key
-      - name: status
+      - name: billing_currency
         data_tests:
           - accepted_values:
               arguments:
-                values: [new, duplicate_of_master, duplicate_within_incoming]
+                values: [USD, EUR, GBP]
+  - name: fact_invoice
+    description: One row per invoice that landed. The grain is the PDF.
+    columns:
+      - name: invoice_key
+        data_tests: [unique, not_null]
+      - name: vendor_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_vendor')
+                field: vendor_key
+      - name: total_amount
+        data_tests: [not_null]
+      - name: currency
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [USD, EUR, GBP]
+  - name: fact_invoice_line
+    description: One row per item row of a landed invoice.
+    columns:
+      - name: invoice_line_key
+        data_tests: [unique, not_null]
+      - name: invoice_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fact_invoice')
+                field: invoice_key
+  - name: dim_invoice_status
+    description: What happened to every PDF that was read.
+    columns:
+      - name: invoice_status_key
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [landed, quarantined]
+      - name: reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [field_not_cited, field_not_readable, field_not_found]
+  - name: dim_field_citation
+    description: One row per field the model answered, with page, quote and verdict.
+    columns:
+      - name: citation_key
+        data_tests: [unique, not_null]
+      - name: is_verified
+        data_tests: [not_null]
+      - name: source_file
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_invoice_status')
+                field: source_file

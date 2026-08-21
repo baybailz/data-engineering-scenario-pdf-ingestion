@@ -26,6 +26,7 @@ CFG = json.loads((ROOT / "docs" / "scenario.json").read_text())
 DB = ROOT / "scenario.duckdb"
 STATE_FILE = ROOT / "state" / "loaded_files.json"
 INCOMING = ROOT / "incoming"
+INCOMING_GLOB = CFG.get("incoming", {}).get("glob", "*.csv")
 HISTORY_LIMIT = 12
 SOURCE_GLOBS = ["scripts/*.py", ".github/workflows/*.yml", "dbt_project.yml",
                 "profiles.yml", "seeds/*.yml", "seeds/*.csv", "macros/*.sql",
@@ -87,11 +88,11 @@ def main() -> None:
     hooks = load_hooks()
 
     loaded = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else []
-    all_files = sorted(p.stem for p in INCOMING.glob("*.csv"))
+    all_files = sorted(p.stem for p in INCOMING.glob(INCOMING_GLOB))
     queue = [f for f in all_files if f not in loaded]
     next_file = queue[0] if queue else None
     next_rows = []
-    if next_file:
+    if next_file and INCOMING_GLOB.endswith(".csv"):
         with open(INCOMING / f"{next_file}.csv", newline="") as fh:
             next_rows = list(csv.DictReader(fh))
 
@@ -154,11 +155,16 @@ def main() -> None:
     models = {"files": [{"path": p.relative_to(ROOT).as_posix(), "sql": p.read_text()}
                         for p in files], "compiled": compiled}
 
+    # A scenario whose incoming files are not CSV describes its own preview.
+    next_preview = {"name": next_file, "rows": next_rows}
+    if hasattr(hooks, "next_file_preview"):
+        next_preview = hooks.next_file_preview(ctx) or next_preview
+
     extra = hooks.extra(ctx) if hasattr(hooks, "extra") else {}
     for name, payload in [
         *extra.items(),
         ("summary.json", summary), ("tables.json", tables),
-        ("next_file.json", {"name": next_file, "rows": next_rows}),
+        ("next_file.json", next_preview),
         ("logs.json", logs), ("models.json", models),
         ("model_data.json", model_data), ("lineage.json", lineage()),
         ("audit.json", audit),

@@ -1,15 +1,39 @@
 version: 2
 
 models:
-  - name: stg_customer
-    description: Master customers, typed and renamed.
+  - name: stg_invoice
+    description: One row per invoice that came out of extraction with every required field.
     columns:
-      - name: customer_id
+      - name: source_file
         data_tests: [unique, not_null]
-  - name: stg_incoming_customer
-    description: Incoming batch rows, one per line of every loaded file.
+      - name: currency
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [USD, EUR, GBP]
+  - name: stg_invoice_line
+    description: One row per item row read off an invoice.
     columns:
-      - name: record_key
+      - name: line_reference
         data_tests: [unique, not_null]
-      - name: customer_id
+      - name: source_file
         data_tests: [not_null]
+  - name: stg_citation
+    description: One row per field the model answered, with its page and its quote.
+    columns:
+      - name: citation_reference
+        data_tests: [unique, not_null]
+      - name: is_verified
+        data_tests: [not_null]
+  - name: stg_invoice_quarantine
+    description: One row per invoice that could not land.
+    columns:
+      - name: source_file
+        data_tests: [unique, not_null]
+      - name: reason
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [field_not_cited, field_not_readable, field_not_found]

@@ -1,14 +1,23 @@
 version: 2
 
 models:
-  - name: trn_tbl_customer
-    description: One verdict per incoming record.
+  - name: trn_tbl_invoice
+    description: One row per landed invoice, with every validation answered as a column.
     columns:
-      - name: record_key
+      - name: source_file
         data_tests: [unique, not_null]
-      - name: status
+      - name: invoice_number
+        data_tests: [not_null]
+      - name: total_amount
+        data_tests: [not_null]
+      - name: currency
         data_tests:
-          - not_null
           - accepted_values:
               arguments:
-                values: [new, duplicate_of_master, duplicate_within_incoming]
+                values: [USD, EUR, GBP]
+      - name: is_total_consistent
+        data_tests: [not_null]
+      - name: all_fields_cited
+        data_tests: [not_null]
+      - name: are_lines_complete
+        data_tests: [not_null]

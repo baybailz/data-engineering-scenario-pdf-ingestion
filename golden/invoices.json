@@ -1,0 +1,341 @@
+[
+ {
+  "source_file": "inv_001",
+  "vendor_layout": "northwind",
+  "pages": 1,
+  "invoice_number": "NT-4471",
+  "vendor_name": "Northwind Traders",
+  "invoice_date": "2026-07-02",
+  "due_date": "2026-08-01",
+  "currency": "USD",
+  "total": 241.0,
+  "line_sum": 241.0,
+  "lines": [
+   {
+    "line_num": 1,
+    "description": "Hex bolt M10x50, zinc",
+    "qty": 200,
+    "unit_price": 0.42,
+    "line_total": 84.0
+   },
+   {
+    "line_num": 2,
+    "description": "Steel washer M10",
+    "qty": 500,
+    "unit_price": 0.08,
+    "line_total": 40.0
+   },
+   {
+    "line_num": 3,
+    "description": "Threadlocker 243, 50ml",
+    "qty": 12,
+    "unit_price": 9.75,
+    "line_total": 117.0
+   }
+  ],
+  "expect_status": "landed",
+  "expect_total_mismatch": false,
+  "expect_has_due_date": true
+ },
+ {
+  "source_file": "inv_002",
+  "vendor_layout": "baltic",
+  "pages": 1,
+  "invoice_number": "BAL-2026-0188",
+  "vendor_name": "Baltic Supply GmbH",
+  "invoice_date": "2026-07-05",
+  "due_date": "2026-08-04",
+  "currency": "EUR",
+  "total": 760.8,
+  "line_sum": 760.8,
+  "lines": [
+   {
+    "line_num": 1,
+    "description": "Aluminium profile 40x40, 2m",
+    "qty": 24,
+    "unit_price": 18.6,
+    "line_total": 446.4
+   },
+   {
+    "line_num": 2,
+    "description": "Corner bracket 40 series",
+    "qty": 96,
+    "unit_price": 2.15,
+    "line_total": 206.4
+   },
+   {
+    "line_num": 3,
+    "description": "T-slot nut M8",
+    "qty": 240,
+    "unit_price": 0.34,
+    "line_total": 81.6
+   },
+   {
+    "line_num": 4,
+    "description": "End cap 40x40 black",
+    "qty": 48,
+    "unit_price": 0.55,
+    "line_total": 26.4
+   }
+  ],
+  "expect_status": "landed",
+  "expect_total_mismatch": false,
+  "expect_has_due_date": true
+ },
+ {
+  "source_file": "inv_003",
+  "vendor_layout": "cascade",
+  "pages": 1,
+  "invoice_number": "CIS-90114",
+  "vendor_name": "Cascade Industrial Supply",
+  "invoice_date": "2026-07-09",
+  "due_date": "2026-08-08",
+  "currency": "USD",
+  "total": 738.0,
+  "line_sum": 738.0,
+  "lines": [
+   {
+    "line_num": 1,
+    "description": "Nitrile gloves, size large",
+    "qty": 40,
+    "unit_price": 11.25,
+    "line_total": 450.0
+   },
+   {
+    "line_num": 2,
+    "description": "Safety glasses, clear AF",
+    "qty": 60,
+    "unit_price": 4.8,
+    "line_total": 288.0
+   }
+  ],
+  "expect_status": "landed",
+  "expect_total_mismatch": false,
+  "expect_has_due_date": true
+ },
+ {
+  "source_file": "inv_004",
+  "vendor_layout": "northwind",
+  "pages": 1,
+  "invoice_number": "NT-4488",
+  "vendor_name": "Northwind Traders",
+  "invoice_date": "2026-07-14",
+  "due_date": "2026-08-13",
+  "currency": "USD",
+  "total": 641.45,
+  "line_sum": 596.45,
+  "lines": [
+   {
+    "line_num": 1,
+    "description": "Ball bearing 6204-2RS",
+    "qty": 30,
+    "unit_price": 5.9,
+    "line_total": 177.0
+   },
+   {
+    "line_num": 2,
+    "description": "Shaft collar 20mm",
+    "qty": 45,
+    "unit_price": 3.25,
+    "line_total": 146.25
+   },
+   {
+    "line_num": 3,
+    "description": "Retaining ring 20mm",
+    "qty": 100,
+    "unit_price": 0.62,
+    "line_total": 62.0
+   },
+   {
+    "line_num": 4,
+    "description": "Grease cartridge EP2",
+    "qty": 18,
+    "unit_price": 6.4,
+    "line_total": 115.2
+   },
+   {
+    "line_num": 5,
+    "description": "Bearing puller, 3-jaw",
+    "qty": 2,
+    "unit_price": 48.0,
+    "line_total": 96.0
+   }
+  ],
+  "expect_status": "landed",
+  "expect_total_mismatch": true,
+  "expect_has_due_date": true
+ },
+ {
+  "source_file": "inv_005",
+  "vendor_layout": "baltic",
+  "pages": 2,
+  "invoice_number": "BAL-2026-0203",
+  "vendor_name": "Baltic Supply GmbH",
+  "invoice_date": "2026-07-17",
+  "due_date": "2026-08-16",
+  "currency": "EUR",
+  "total": 2652.3,
+  "line_sum": 2652.3,
+  "lines": [
+   {
+    "line_num": 1,
+    "description": "Aluminium profile 45x45, 3m",
+    "qty": 18,
+    "unit_price": 31.4,
+    "line_total": 565.2
+   },
+   {
+    "line_num": 2,
+    "description": "Corner bracket 45 series",
+    "qty": 72,
+    "unit_price": 3.05,
+    "line_total": 219.6
+   },
+   {
+    "line_num": 3,
+    "description": "T-slot nut M10",
+    "qty": 180,
+    "unit_price": 0.48,
+    "line_total": 86.4
+   },
+   {
+    "line_num": 4,
+    "description": "Hinge 45 series, zinc",
+    "qty": 24,
+    "unit_price": 7.9,
+    "line_total": 189.6
+   },
+   {
+    "line_num": 5,
+    "description": "Precision bearing assembly, 40 mm bore",
+    "qty": 12,
+    "unit_price": 84.5,
+    "line_total": 1014.0
+   },
+   {
+    "line_num": 6,
+    "description": "Linear rail 20mm, 1.5m",
+    "qty": 6,
+    "unit_price": 96.25,
+    "line_total": 577.5
+   }
+  ],
+  "expect_status": "landed",
+  "expect_total_mismatch": false,
+  "expect_has_due_date": true
+ },
+ {
+  "source_file": "inv_006",
+  "vendor_layout": "cascade",
+  "pages": 1,
+  "invoice_number": "CIS-90137",
+  "vendor_name": "Cascade Industrial Supply",
+  "invoice_date": "2026-07-21",
+  "due_date": null,
+  "currency": "USD",
+  "total": 335.7,
+  "line_sum": 335.7,
+  "lines": [
+   {
+    "line_num": 1,
+    "description": "Shop towel roll, blue",
+    "qty": 24,
+    "unit_price": 5.15,
+    "line_total": 123.6
+   },
+   {
+    "line_num": 2,
+    "description": "Degreaser concentrate, drum",
+    "qty": 9,
+    "unit_price": 17.4,
+    "line_total": 156.6
+   },
+   {
+    "line_num": 3,
+    "description": "Spray bottle, 750ml",
+    "qty": 30,
+    "unit_price": 1.85,
+    "line_total": 55.5
+   }
+  ],
+  "expect_status": "landed",
+  "expect_total_mismatch": false,
+  "expect_has_due_date": false
+ },
+ {
+  "source_file": "inv_007",
+  "vendor_layout": "northwind",
+  "pages": 1,
+  "invoice_number": "NT-4502",
+  "vendor_name": "Northwind Traders",
+  "invoice_date": "2026-07-25",
+  "due_date": "2026-08-24",
+  "currency": "USD",
+  "total": null,
+  "line_sum": 511.5,
+  "lines": [
+   {
+    "line_num": 1,
+    "description": "Roller chain #50, 10ft",
+    "qty": 8,
+    "unit_price": 34.2,
+    "line_total": 273.6
+   },
+   {
+    "line_num": 2,
+    "description": "Connecting link #50",
+    "qty": 24,
+    "unit_price": 2.1,
+    "line_total": 50.4
+   },
+   {
+    "line_num": 3,
+    "description": "Sprocket 50B15",
+    "qty": 6,
+    "unit_price": 21.75,
+    "line_total": 130.5
+   },
+   {
+    "line_num": 4,
+    "description": "Chain breaker tool",
+    "qty": 1,
+    "unit_price": 57.0,
+    "line_total": 57.0
+   }
+  ],
+  "expect_status": "quarantined",
+  "expect_total_mismatch": false,
+  "expect_has_due_date": true
+ },
+ {
+  "source_file": "inv_008",
+  "vendor_layout": "baltic",
+  "pages": 1,
+  "invoice_number": "BAL-2026-0219",
+  "vendor_name": "Baltic Supply GmbH",
+  "invoice_date": "2026-07-29",
+  "due_date": "2026-08-28",
+  "currency": "EUR",
+  "total": 307.0,
+  "line_sum": 307.0,
+  "lines": [
+   {
+    "line_num": 1,
+    "description": "Cable drag chain 15x30, 1m",
+    "qty": 20,
+    "unit_price": 12.8,
+    "line_total": 256.0
+   },
+   {
+    "line_num": 2,
+    "description": "Cable tie 200mm, pack 100",
+    "qty": 15,
+    "unit_price": 3.4,
+    "line_total": 51.0
+   }
+  ],
+  "expect_status": "landed",
+  "expect_total_mismatch": false,
+  "expect_has_due_date": true
+ }
+]

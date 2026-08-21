@@ -1,0 +1,24 @@
+source_file,line_num,description,qty,unit_price,line_total
+inv_001,1,"Hex bolt M10x50, zinc",200.0,0.42,84.0
+inv_001,2,Steel washer M10,500.0,0.08,40.0
+inv_001,3,"Threadlocker 243, 50ml",12.0,9.75,117.0
+inv_002,1,"Aluminium profile 40x40, 2m",24.0,18.6,446.4
+inv_002,2,Corner bracket 40 series,96.0,2.15,206.4
+inv_002,3,T-slot nut M8,240.0,0.34,81.6
+inv_002,4,End cap 40x40 black,48.0,0.55,26.4
+inv_004,1,Ball bearing 6204-2RS,30.0,5.9,177.0
+inv_004,2,Shaft collar 20mm,45.0,3.25,146.25
+inv_004,3,Retaining ring 20mm,100.0,0.62,62.0
+inv_004,4,Grease cartridge EP2,18.0,6.4,115.2
+inv_004,5,"Bearing puller, 3-jaw",2.0,48.0,96.0
+inv_005,1,"Aluminium profile 45x45, 3m",18.0,31.4,565.2
+inv_005,2,Corner bracket 45 series,72.0,3.05,219.6
+inv_005,3,T-slot nut M10,180.0,0.48,86.4
+inv_005,4,"Hinge 45 series, zinc",24.0,7.9,189.6
+inv_005,5,,,,
+inv_005,6,,,,
+inv_006,1,"Shop towel roll, blue",24.0,5.15,123.6
+inv_006,2,"Degreaser concentrate, drum",9.0,17.4,156.6
+inv_006,3,"Spray bottle, 750ml",30.0,1.85,55.5
+inv_008,1,"Cable drag chain 15x30, 1m",15.0,12.8,256.0
+inv_008,2,"Cable tie 200mm, pack 100",200.0,3.4,51.0

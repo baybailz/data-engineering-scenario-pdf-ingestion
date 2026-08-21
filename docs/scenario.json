@@ -1,23 +1,27 @@
 {
-  "repo": "baybailz/data-engineering-scenario-template",
-  "title": "Scenario Template",
+  "repo": "baybailz/data-engineering-scenario-pdf-ingestion",
+  "title": "PDF Invoice Ingestion",
   "subtitle": "Data engineering scenario · Bailey Thompson",
   "author": "Bailey Thompson",
   "workflow": "pipeline.yml",
   "actions": { "run": "load_next", "reset": "reset" },
-  "run_label": "Run data pipeline",
+  "run_label": "Extract the next invoice",
   "dbt_select": "tag:scenario",
   "pipeline_steps": [
-    { "key": "python", "label": "Python" },
+    { "key": "python", "label": "Extract (LLM)" },
     { "key": "dbt",    "label": "dbt build" },
-    { "key": "out",    "label": "Conformed tables" }
+    { "key": "out",    "label": "Landed" }
   ],
-  "landing": {
-    "seed": "incoming_customer",
-    "columns": ["customer_id", "customer_name", "city", "state", "segment"]
+  "arch_subtitles": {
+    "python": "pdfplumber · LLM",
+    "dbt": "models · 68 tests",
+    "out": "invoices · citations"
   },
+  "incoming": { "glob": "*.pdf" },
   "export": {
-    "tables": ["dim_customer", "dim_record_status", "dm_customer_summary"],
-    "layers": ["seed", "stage", "transform", "conformed", "datamart"]
+    "tables": ["fact_invoice", "fact_invoice_line", "dim_vendor",
+               "dim_field_citation", "dim_invoice_status", "dm_payables"],
+    "layers": ["seed", "stage", "transform", "conformed", "datamart"],
+    "extra": ["scorecard.json", "example.json", "prompts.json"]
   }
 }

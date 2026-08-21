@@ -25,6 +25,8 @@ jobs:
     env:
       ACTION: ${{ inputs.action || 'load_next' }}
       DBT_PROFILES_DIR: .
+      OLLAMA_URL: http://localhost:11434
+      OLLAMA_MODEL: qwen2.5:3b
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,8 +35,14 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
 
+      # The model runs on this runner. First dispatch pulls ~2 GB, later ones
+      # restore it from the Actions cache.
+      - uses: ./.github/actions/ollama
+        with:
+          model: qwen2.5:3b
+
       # shell: bash => pipefail, so a failing step still fails through tee
-      - name: Land the next file (Python)
+      - name: Extract the next invoice (pdfplumber + LLM)
         shell: bash
         run: python scripts/run.py --action "$ACTION" 2>&1 | tee /tmp/python.log
 
@@ -53,7 +61,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state seeds docs/data
+          git add state seeds docs/data scenario.duckdb
           git diff --cached --quiet && echo "nothing changed" && exit 0
           git commit -m "pipeline: $ACTION ($(date -u +%FT%TZ))"
+          git pull --rebase -X theirs origin main || true
           git push

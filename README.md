@@ -1,72 +1,113 @@
-# data-engineering-scenario-template
+# Invoices arrive as PDFs. They leave as rows with a page number on every field.
 
-The template behind every `data-engineering-scenario-*` repo: a data pipeline you
-can run from a web page. The page is static (GitHub Pages); the **Run** button
-dispatches a GitHub Actions workflow that lands the next incoming file, runs
-`dbt build` (models *and* tests) against DuckDB, and commits the results back as
-JSON for the page to render. No servers, no keys beyond a fine-grained PAT in the
-owner's browser, no cost.
+Accounts payable receives vendor invoices as PDFs in three different layouts, with
+three different date formats, a total that does not add up, an item row split across
+a page break, and one invoice whose total cell reads `TBD`. This pipeline reads each
+one with a local 3B model, checks every value it returns against the page it claims
+to have read it from, and lands only what it can trace.
 
-**[Live demo →](https://baybailz.github.io/data-engineering-scenario-template/)**
+**[Live demo →](https://baybailz.github.io/data-engineering-scenario-pdf-ingestion/)** — a
+presentation and a working console. The Run button dispatches a GitHub Actions workflow
+that starts Ollama on the runner, extracts one invoice, runs `dbt build`, and publishes
+the result back to the page.
 
-## What you get
+## The hard part
 
-```
-docs/index.html        the shell: presentation deck + demo console (do not edit per scenario)
-docs/slides.js         the slides for THIS scenario
-docs/panels.js         the console tabs for THIS scenario
-docs/scenario.json     title, repo, pipeline steps, which tables to export
-scripts/run.py         ingest step: incoming/*.csv -> landing seed, queue in state/
-scripts/export_json.py publishes docs/data/*.json (summary, tables, logs, code, lineage, audit)
-scripts/scenario.py    two hooks: headline numbers + the log row for a run
-models/                stage -> transform -> conformed -> datamart (see CONVENTIONS.md)
-macros/                surrogate_key(), metadata_audit()
-tests/                 singular tests
-.github/workflows/pipeline.yml   the dispatchable run
-.github/workflows/ci.yml         PR gate: sqlfluff + dbt build + export smoke test
-.github/actions/ollama           local LLM on the runner, model blobs cached (for the AI scenarios)
-.github/workflows/ollama-smoke.yml  proves the LLM path and reports tok/s
+A language model will answer confidently about a document it half read. So it is not
+allowed to just answer. For every field it must return the page number and the exact
+line it took the value from:
+
+```json
+{"invoice_date": {"value":"05/07/2026","page":1,"quote":"Date 05/07/2026"}}
 ```
 
-## Start a new scenario
+Python then checks that the quote occurs in that page's text, and that the value occurs
+in its own quote. The eight invoices are built to make that check earn its keep:
 
-1. **Use this template** on GitHub → name it `data-engineering-scenario-<topic>`.
-2. Settings → Pages → Deploy from branch `main`, folder `/docs`.
-3. Edit `docs/scenario.json` (repo, title, steps, export tables) and the `<meta>` tags
-   at the top of `docs/index.html`.
-4. Replace the seeds, `incoming/*.csv`, and the models. Keep the layer folders.
-5. Rewrite `docs/slides.js` and `docs/panels.js`. `S.tablePanel(name, hint)` renders any
-   exported table; `S.incomingPanel()` renders the queue; `S.svgDag()` draws lineage from
-   the manifest. Adjust `scripts/scenario.py` so the log row says something true.
-6. Run the workflow once (`reset`) so `docs/data/` exists, then open the page.
-7. To drive it from the page: gear icon → paste a fine-grained PAT scoped to this repo
-   with *Actions: read & write* and *Contents: read*. Visitors without a token see a
-   locked button and the published state.
+| Invoice | The trap | What the check does with it |
+|---|---|---|
+| `inv_002` `inv_005` `inv_008` | every date is `DD/MM/YYYY` | the model likes to return `2026-05-07` for `05/07/2026`; that value is not in its own quote, so the date is re-read out of the quoted text |
+| `inv_004` | printed total 641.45, item rows add to 596.45 | lands with `is_total_consistent = false`; `dm_payables` counts it next to the money |
+| `inv_005` | an item row split across a page break, amounts on page 2 | page attribution is where a 3B model actually breaks: quotes taken off page 2 and labelled page 1 fail |
+| `inv_006` | no due date printed at all | `has_due_date = false`, lands; a due date invented for it would fail its own quote |
+| `inv_007` | the total cell reads `TBD` | cited correctly and still unusable → **quarantined**, `field_not_readable` |
 
-Locally:
+A citation is not a correctness proof: the model can quote the right line and put the
+wrong number beside it. `scorecard.json` measures both, against `golden/invoices.json` —
+the answer key written by the same script that drew the PDFs. The console's scorecard tab
+carries the current numbers; a full eight-invoice pass on this box scores 93–95% of fields
+correct, with the same share of them traceable to the page they were quoted from.
+
+## How it works
+
+1. **Generate** — `scripts/make_invoices.py` draws eight invoices in three layouts with
+   reportlab and writes the golden answer key. Deterministic; run once, committed.
+2. **Extract** — `scripts/run.py` pulls the next PDF, reads the text of each page with
+   pdfplumber, and sends it to Ollama twice: once for the six header fields, once for the
+   item table. JSON schema on the response, temperature 0, a retry at a warmer temperature
+   when the citation check comes back short.
+3. **Check** — every quote must occur on the page the model named, every value must occur
+   in its own quote and parse to its type, and the number of item rows returned must match
+   the number of rows the page structurally has. A field that fails is nulled and flagged;
+   an invoice missing one of the five required fields goes to `invoice_quarantine` with the
+   field, the reason and the offending quote.
+4. **Land** — the results become four seeds (`invoice_landing`, `invoice_line_landing`,
+   `invoice_field_citation`, `invoice_quarantine`), rebuilt from `state/extracted/*.json`
+   so the seeds are a pure function of state and a re-run costs nothing.
+5. **Build** — dbt: stage → transform (validations as columns) → conformed (`fact_invoice`
+   incremental on `invoice_key`, `dim_field_citation` as the audit trail) → `dm_payables`.
+   68 tests, including one that fails the build if a landed invoice is missing a verified
+   citation, and one that fails it if the consistency flag disagrees with the arithmetic.
+
+## What it costs
+
+`qwen2.5:3b` on CPU, no GPU anywhere in this project.
+
+| | This box (WSL2, Ryzen) | `ubuntu-latest` |
+|---|---|---|
+| generation | 108–112 tok/s | see the run log on the page |
+| one invoice, both calls | 5–14 s typical, 52 s worst case | under 3 min including model restore |
+
+The worst case is an invoice where the citation check keeps coming back short and all
+four temperatures get used. Model blobs are cached between dispatches, so only the first
+run pays the ~2 GB pull. CI does not run the model at all: it builds and tests against the
+committed extractions and finishes in about a minute.
+
+## Layout
+
+```
+incoming/          inv_001.pdf … inv_008.pdf, the raw data
+golden/            invoices.json, the true value of every field
+scripts/           make_invoices.py · run.py (extract + check) · scenario.py (scorecard)
+state/extracted/   one JSON record per document: pages, citations, values, flags
+seeds/             the landing tables run.py rebuilds
+models/stage/      rename and type: invoice, line, citation, quarantine
+models/transform/  trn_tbl_invoice — is_total_consistent · has_due_date · all_fields_cited
+models/conformed/  dim_vendor · fact_invoice · fact_invoice_line
+                   dim_invoice_status · dim_field_citation
+models/datamart/   dm_payables — open totals by vendor and due bucket
+tests/             landed invoices are fully cited · the total flag matches the arithmetic
+docs/              the presentation and console, published by Pages
+```
+
+## Run it
 
 ```bash
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+curl localhost:11434/api/pull -d '{"name":"qwen2.5:3b"}'
 export DBT_PROFILES_DIR=.
-.venv/bin/python scripts/run.py --action reset && .venv/bin/dbt build --full-refresh
+.venv/bin/python scripts/run.py --action reset && .venv/bin/dbt build --select tag:scenario --full-refresh
 .venv/bin/python scripts/run.py --action load_next && .venv/bin/dbt build --select tag:scenario
 .venv/bin/python scripts/export_json.py --action load_next
-(cd docs && python -m http.server 8000)   # http://localhost:8000
 ```
 
-## Using a local LLM in a scenario
+`OLLAMA_URL` and `OLLAMA_MODEL` override the endpoint and the model. Those are the same
+commands the workflow runs.
 
-```yaml
-- uses: ./.github/actions/ollama
-  with: { model: "qwen2.5:3b" }
-- run: curl -s localhost:11434/api/generate -d '{"model":"qwen2.5:3b","format":"json","stream":false,"prompt":"..."}'
-```
+## What I would add next
 
-Free, keyless, runs on `ubuntu-latest`. The first run pulls the model (~2 GB);
-later runs restore it from the Actions cache. Dispatch `ollama-smoke` to see timings.
-
-## Conventions
-
-See [CONVENTIONS.md](CONVENTIONS.md): layers, keys, tests, SQL shape, and workflow,
-with the places where this series deliberately departs from the enterprise standard
-it grew out of.
+- A layout classifier, so a known vendor gets a prompt that names its own field labels.
+- Word-level coordinates from pdfplumber, so a citation is a box on the page and not a line
+  of text, which is what makes a reviewer's job fast.
+- A second pass at higher precision only on the fields that failed, instead of re-reading
+  the whole document.

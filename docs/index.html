@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Edit these for each scenario. The rest of the page reads docs/scenario.json at runtime. -->
-<meta name="description" content="A data engineering scenario with a live pipeline you can run from the page: Python, dbt, DuckDB, GitHub Actions.">
+<meta name="description" content="Vendor invoices as PDFs become warehouse rows with a page number and a quote behind every field. A local LLM parses, Python checks the citation, dbt builds and tests.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Data engineering scenario">
-<meta property="og:description" content="A live pipeline you can run from the page: Python stages data, dbt builds and tests, GitHub Actions publishes the result.">
+<meta property="og:title" content="Invoices arrive as PDFs. They leave as rows with a page number on every field.">
+<meta property="og:description" content="A 3B model on the CI runner reads each invoice and quotes the line it took every value from. Python checks the quote against the page; anything it cannot trace is quarantined.">
 <meta name="twitter:card" content="summary">
-<title>Data engineering scenario</title>
+<title>PDF Invoice Ingestion</title>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%23016698"/><path d="M36 10 18 36h11l-3 18 20-28H34l2-16z" fill="white"/></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -717,6 +717,11 @@ async function loadAll(viaApi=false){
     [fetchJson('summary.json',viaApi),opt('tables.json'),opt('next_file.json'),opt('logs.json'),
      opt('models.json'),opt('model_data.json'),opt('lineage.json'),opt('audit.json')]);
   D={summary,tables:tables||{},next:next||{name:null,rows:[]},logs,models,modelData,lineage,audit:audit||[]};
+  // Any scenario-specific payload named in scenario.json export.extra, keyed by
+  // its basename: docs/data/scorecard.json arrives as S.D.scorecard.
+  const extraNames=CFG.export?.extra||[];
+  const extras=await Promise.all(extraNames.map(n=>opt(n)));
+  extraNames.forEach((n,i)=>{D[n.replace(/\.json$/,'')]=extras[i];});
   if(!modelPick&&models?.files?.length){
     modelPick=(models.files.find(f=>f.path.startsWith('models/transform/')&&f.path.endsWith('.sql'))||models.files.find(f=>f.path.endsWith('.sql'))||models.files[0]).path;
   }
@@ -746,6 +751,8 @@ function highlight(code,lang){
   }
   return out+esc(code.slice(last));
 }
+// The extension of the incoming files, from scenario.json; ".csv" by default.
+const inExt=()=>(CFG.incoming?.glob||'*.csv').replace('*','');
 const langOf=p=>p.endsWith('.yml')?'yml':p.endsWith('.py')?'py':p.endsWith('.csv')?'csv':'sql';
 function fileTree(files,cur){
   const root={};
@@ -921,7 +928,7 @@ function incomingPanel(){
   if(!D.next?.name)return `<div class="card"><div class="empty"><div class="big">✦</div><b>Every incoming file is loaded.</b><br><button class="btn btn-primary" id="resetBtn2">Reset the demo ↺</button></div></div>`;
   const cols=D.next.rows.length?Object.keys(D.next.rows[0]):[];
   const rows=D.next.rows.map((r,i)=>`<tr><td class="num faded">${i+1}</td>${cols.map(c=>`<td>${esc(r[c]||'—')}</td>`).join('')}</tr>`).join('');
-  return `<div class="card"><div class="cardhead"><h2><span class="mono">incoming/${esc(D.next.name)}.csv</span></h2><span class="hint">raw rows, not yet loaded</span></div>
+  return `<div class="card"><div class="cardhead"><h2><span class="mono">incoming/${esc(D.next.name)}${inExt()}</span></h2><span class="hint">raw rows, not yet loaded</span></div>
     ${tableHTML(['#',...cols],rows)}<div class="loadbar">${runButton('loadBtn')}</div></div>`;
 }
 
@@ -970,7 +977,7 @@ function pipe(){
   $('queue').innerHTML=all.length?all.map(f=>{const loaded=(s.files_loaded||[]).includes(f),isNext=f===s.next_file;
     const loading=running&&isNext&&runPhase!=='done';const cls=loading?'loading':loaded?'loaded':isNext?'next':'';
     const mark=loading?'<span class="spin"></span>':loaded?'✓':isNext?'→':'·';
-    return `<span class="fchip ${cls}">${mark}<span class="mono">${esc(f)}.csv</span></span>`;}).join('')
+    return `<span class="fchip ${cls}">${mark}<span class="mono">${esc(f)}${inExt()}</span></span>`;}).join('')
     :'<span class="dim">no queue</span>';
   cta();
   const rl=$('runline');

@@ -1,25 +1,53 @@
 version: 2
 
 seeds:
-  - name: crm_customer
-    description: Master customer list. Master data always wins.
-    config:
-      column_types:
-        customer_id: integer
-        customer_name: varchar
-        city: varchar
-        state: varchar
-        segment: varchar
-  - name: incoming_customer
+  - name: invoice_landing
     description: >
-      Landing table for incoming batches. Rebuilt by scripts/run.py from
-      state/loaded_files.json on every run, so it is a pure function of state.
+      One row per invoice that survived extraction, written by scripts/run.py
+      from state/extracted/*.json. On a warehouse this is the landing table the
+      COPY writes into; here a seed stands in for it.
     config:
       column_types:
         source_file: varchar
-        row_num: integer
-        customer_id: integer
-        customer_name: varchar
-        city: varchar
-        state: varchar
-        segment: varchar
+        invoice_number: varchar
+        vendor_name: varchar
+        invoice_date: date
+        due_date: date
+        currency: varchar
+        total_amount: decimal(12, 2)
+        page_count: integer
+        expected_line_count: integer
+        model_name: varchar
+        extract_seconds: decimal(8, 1)
+        tokens_per_second: decimal(8, 1)
+  - name: invoice_line_landing
+    description: One row per item row read off an invoice.
+    config:
+      column_types:
+        source_file: varchar
+        line_num: integer
+        description: varchar
+        qty: decimal(12, 2)
+        unit_price: decimal(12, 2)
+        line_total: decimal(12, 2)
+  - name: invoice_field_citation
+    description: >
+      One row per field the model answered, with the page it named and the text
+      it quoted. verified is the result of the citation check in run.py.
+    config:
+      column_types:
+        source_file: varchar
+        field: varchar
+        field_value: varchar
+        page_number: integer
+        quote: varchar
+        verified: boolean
+  - name: invoice_quarantine
+    description: One row per invoice that could not land, and why.
+    config:
+      column_types:
+        source_file: varchar
+        reason: varchar
+        field: varchar
+        detail: varchar
+        model_name: varchar

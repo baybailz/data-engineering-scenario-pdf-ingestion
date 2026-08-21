@@ -6,7 +6,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths-ignore: ["docs/data/**", "state/**", "seeds/incoming_*.csv"]
+    paths-ignore: ["docs/data/**", "state/**", "seeds/invoice_*.csv", "scenario.duckdb"]
 
 permissions:
   contents: read
@@ -25,6 +25,9 @@ jobs:
       - run: pip install -r requirements.txt
       - name: sqlfluff lint
         run: sqlfluff lint models macros tests
+      # No Ollama here on purpose. CI proves the SQL, the contracts and the
+      # export against the committed extractions, and finishes in about a
+      # minute; the model runs in the pipeline workflow, where it belongs.
       - name: dbt build --full-refresh
         run: dbt build --full-refresh --no-use-colors
       - name: export smoke test

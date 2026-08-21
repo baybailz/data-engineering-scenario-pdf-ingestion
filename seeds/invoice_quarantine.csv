@@ -1,0 +1,3 @@
+source_file,reason,field,detail,model_name
+inv_003,field_not_found,vendor_name,the model found no text for this field,qwen2.5:3b
+inv_007,field_not_found,total,the model found no text for this field,qwen2.5:3b
