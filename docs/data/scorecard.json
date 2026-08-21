@@ -1,73 +1,73 @@
 {
  "model": "qwen2.5:3b",
- "invoices_scored": 2,
+ "invoices_scored": 3,
  "fields": [
   {
    "field": "invoice_number",
-   "correct": 2,
-   "total": 2,
+   "correct": 3,
+   "total": 3,
    "accuracy": 1.0
   },
   {
    "field": "vendor_name",
-   "correct": 2,
-   "total": 2,
+   "correct": 3,
+   "total": 3,
    "accuracy": 1.0
   },
   {
    "field": "invoice_date",
-   "correct": 2,
-   "total": 2,
+   "correct": 3,
+   "total": 3,
    "accuracy": 1.0
   },
   {
    "field": "due_date",
-   "correct": 2,
-   "total": 2,
+   "correct": 3,
+   "total": 3,
    "accuracy": 1.0
   },
   {
    "field": "currency",
-   "correct": 2,
-   "total": 2,
+   "correct": 3,
+   "total": 3,
    "accuracy": 1.0
   },
   {
    "field": "total",
-   "correct": 2,
-   "total": 2,
+   "correct": 3,
+   "total": 3,
    "accuracy": 1.0
   },
   {
    "field": "description",
-   "correct": 7,
-   "total": 7,
+   "correct": 9,
+   "total": 9,
    "accuracy": 1.0
   },
   {
    "field": "qty",
-   "correct": 7,
-   "total": 7,
+   "correct": 9,
+   "total": 9,
    "accuracy": 1.0
   },
   {
    "field": "unit_price",
-   "correct": 7,
-   "total": 7,
+   "correct": 9,
+   "total": 9,
    "accuracy": 1.0
   },
   {
    "field": "line_total",
-   "correct": 7,
-   "total": 7,
+   "correct": 9,
+   "total": 9,
    "accuracy": 1.0
   }
  ],
  "field_accuracy": 1.0,
- "fields_correct": 40,
- "fields_scored": 40,
- "citations_verified": 40,
- "citations": 40,
+ "fields_correct": 54,
+ "fields_scored": 54,
+ "citations_verified": 54,
+ "citations": 54,
  "citation_verified_rate": 1.0,
  "quarantined": 0,
  "quarantine_correct": 0,
@@ -100,6 +100,19 @@
    "citations": 22,
    "extract_seconds": 79.8,
    "tokens_per_second": 13.6
+  },
+  {
+   "source_file": "inv_003",
+   "pages": 1,
+   "status": "landed",
+   "expected_status": "landed",
+   "fields_correct": 14,
+   "fields_total": 14,
+   "field_accuracy": 1.0,
+   "citations_verified": 14,
+   "citations": 14,
+   "extract_seconds": 47.9,
+   "tokens_per_second": 15.7
   }
  ]
 }
