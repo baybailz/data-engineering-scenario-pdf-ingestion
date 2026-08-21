@@ -127,3 +127,25 @@ inv_006,line.3.description,"Spray bottle, 750ml",1,"Spray bottle, 750ml 30 1.85 
 inv_006,line.3.qty,30,1,"Spray bottle, 750ml 30 1.85 55.50",true
 inv_006,line.3.unit_price,1.85,1,"Spray bottle, 750ml 30 1.85 55.50",true
 inv_006,line.3.line_total,55.5,1,"Spray bottle, 750ml 30 1.85 55.50",true
+inv_007,invoice_number,NT-4502,1,Invoice No.: NT-4502,true
+inv_007,vendor_name,Northwind Traders,1,Northwind Traders,true
+inv_007,invoice_date,2026-07-25,1,Invoice Date: 2026-07-25,true
+inv_007,due_date,2026-08-24,1,Payment Due: 2026-08-24,true
+inv_007,currency,USD,1,Currency: USD,true
+inv_007,total,,1,,false
+inv_007,line.1.description,"Roller chain #50, 10ft",1,"Roller chain #50, 10ft 8 34.20 273.60",true
+inv_007,line.1.qty,8,1,"Roller chain #50, 10ft 8 34.20 273.60",true
+inv_007,line.1.unit_price,34.2,1,"Roller chain #50, 10ft 8 34.20 273.60",true
+inv_007,line.1.line_total,273.6,1,"Roller chain #50, 10ft 8 34.20 273.60",true
+inv_007,line.2.description,Connecting link #50,1,Connecting link #50 24 2.10 50.40,true
+inv_007,line.2.qty,24,1,Connecting link #50 24 2.10 50.40,true
+inv_007,line.2.unit_price,2.1,1,Connecting link #50 24 2.10 50.40,true
+inv_007,line.2.line_total,50.4,1,Connecting link #50 24 2.10 50.40,true
+inv_007,line.3.description,Sprocket 50B15,1,Sprocket 50B15 6 21.75 130.50,true
+inv_007,line.3.qty,6,1,Sprocket 50B15 6 21.75 130.50,true
+inv_007,line.3.unit_price,21.75,1,Sprocket 50B15 6 21.75 130.50,true
+inv_007,line.3.line_total,130.5,1,Sprocket 50B15 6 21.75 130.50,true
+inv_007,line.4.description,Chain breaker tool,1,Chain breaker tool 1 57.00 57.00,true
+inv_007,line.4.qty,1,1,Chain breaker tool 1 57.00 57.00,true
+inv_007,line.4.unit_price,57,1,Chain breaker tool 1 57.00 57.00,true
+inv_007,line.4.line_total,57,1,Chain breaker tool 1 57.00 57.00,true

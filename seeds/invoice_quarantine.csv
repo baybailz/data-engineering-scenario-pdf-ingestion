@@ -1,3 +1,4 @@
 source_file,reason,field,detail,model_name
 inv_004,field_not_readable,invoice_number,"cited, but ""NT-4488"" is not a usable invoice_number",qwen2.5:3b
 inv_005,field_not_cited,total,"quote is not on page 1: ""Gesamt / Total EUR 2,652.30""",qwen2.5:3b
+inv_007,field_not_found,total,the model found no text for this field,qwen2.5:3b
