@@ -50,6 +50,11 @@ TIMEOUT_S = int(os.environ.get("OLLAMA_TIMEOUT", "120"))
 # retries are bounded by wall clock rather than by count: when the budget is
 # gone the best attempt so far is the answer.
 BUDGET_S = float(os.environ.get("EXTRACT_BUDGET_S", "90"))
+# Output caps sized for the answers the schema allows: six header fields, and
+# an item table of up to about ten rows. They bound the wall clock as much as
+# the tokens, which is what keeps a dispatch inside three minutes.
+HEADER_TOKENS = 500
+LINES_TOKENS = 1100
 # Greedy first. A retry at temperature 0 would repeat the same answer word for
 # word, so each retry warms up instead: the citation check picks the winner.
 TEMPERATURES = [0.0, 0.3, 0.6, 0.9]
@@ -275,7 +280,8 @@ def read_header(pages: list[str], doc: str, deadline: float) -> tuple[dict, list
     best, best_rank = None, None
     stats = {"eval_count": 0, "eval_seconds": 0.0, "attempts": 0}
     for temperature in TEMPERATURES:
-        answer = ollama_json(HEADER_PROMPT.format(doc=doc), HEADER_SCHEMA, 900, temperature)
+        answer = ollama_json(HEADER_PROMPT.format(doc=doc), HEADER_SCHEMA,
+                             HEADER_TOKENS, temperature)
         stats["eval_count"] += answer["eval_count"]
         stats["eval_seconds"] += answer["eval_seconds"]
         stats["attempts"] += 1
@@ -305,7 +311,8 @@ def read_lines(pages: list[str], doc: str, deadline: float) -> tuple[list[dict],
     expected = row_census(pages)
     best, best_rank, stats = None, None, {"eval_count": 0, "eval_seconds": 0.0, "attempts": 0}
     for temperature in TEMPERATURES:
-        answer = ollama_json(LINES_PROMPT.format(doc=doc), LINES_SCHEMA, 2600, temperature)
+        answer = ollama_json(LINES_PROMPT.format(doc=doc), LINES_SCHEMA,
+                             LINES_TOKENS, temperature)
         stats["eval_count"] += answer["eval_count"]
         stats["eval_seconds"] += answer["eval_seconds"]
         stats["attempts"] += 1

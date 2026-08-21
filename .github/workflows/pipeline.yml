@@ -29,6 +29,7 @@ jobs:
       OLLAMA_MODEL: qwen2.5:3b
       # Keep a whole dispatch under three minutes on a free runner.
       EXTRACT_BUDGET_S: "90"
+      OLLAMA_TIMEOUT: "240"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
