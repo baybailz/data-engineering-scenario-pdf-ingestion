@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-08-21T21:14:50+00:00",
+ "generated_at": "2026-08-21T21:17:36+00:00",
  "files_loaded": [
   "inv_001",
   "inv_002",
@@ -7,27 +7,26 @@
   "inv_004",
   "inv_005",
   "inv_006",
-  "inv_007"
- ],
- "files_pending": [
+  "inv_007",
   "inv_008"
  ],
- "next_file": "inv_008",
+ "files_pending": [],
+ "next_file": null,
  "row_counts": {
-  "fact_invoice": 5,
-  "fact_invoice_line": 17,
+  "fact_invoice": 6,
+  "fact_invoice_line": 19,
   "dim_vendor": 3,
-  "dim_field_citation": 150,
-  "dim_invoice_status": 7,
-  "dm_payables": 4
+  "dim_field_citation": 164,
+  "dim_invoice_status": 8,
+  "dm_payables": 5
  },
- "invoices_read": 7,
- "invoices_landed": 5,
+ "invoices_read": 8,
+ "invoices_landed": 6,
  "invoices_quarantined": 2,
- "fields_cited": 138,
- "fields_extracted": 150,
+ "fields_cited": 152,
+ "fields_extracted": 164,
  "totals_flagged": 1,
- "field_accuracy": 0.933,
- "citation_verified_rate": 0.92,
+ "field_accuracy": 0.927,
+ "citation_verified_rate": 0.927,
  "model": "qwen2.5:3b"
 }
