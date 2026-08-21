@@ -1,22 +1,16 @@
 {
  "nodes": [
   {
-   "id": "dim_vendor",
-   "layer": "conformed",
+   "id": "trn_tbl_invoice",
+   "layer": "transform",
    "type": "model",
-   "path": "models/conformed/dim_vendor.sql"
+   "path": "models/transform/trn_tbl_invoice.sql"
   },
   {
-   "id": "dim_field_citation",
-   "layer": "conformed",
+   "id": "stg_invoice",
+   "layer": "stage",
    "type": "model",
-   "path": "models/conformed/dim_field_citation.sql"
-  },
-  {
-   "id": "dim_invoice_status",
-   "layer": "conformed",
-   "type": "model",
-   "path": "models/conformed/dim_invoice_status.sql"
+   "path": "models/stage/stg_invoice.sql"
   },
   {
    "id": "stg_citation",
@@ -37,22 +31,28 @@
    "path": "models/stage/stg_invoice_line.sql"
   },
   {
-   "id": "trn_tbl_invoice",
-   "layer": "transform",
+   "id": "dim_invoice_status",
+   "layer": "conformed",
    "type": "model",
-   "path": "models/transform/trn_tbl_invoice.sql"
-  },
-  {
-   "id": "stg_invoice",
-   "layer": "stage",
-   "type": "model",
-   "path": "models/stage/stg_invoice.sql"
+   "path": "models/conformed/dim_invoice_status.sql"
   },
   {
    "id": "fact_invoice",
    "layer": "conformed",
    "type": "model",
    "path": "models/conformed/fact_invoice.sql"
+  },
+  {
+   "id": "dim_vendor",
+   "layer": "conformed",
+   "type": "model",
+   "path": "models/conformed/dim_vendor.sql"
+  },
+  {
+   "id": "dim_field_citation",
+   "layer": "conformed",
+   "type": "model",
+   "path": "models/conformed/dim_field_citation.sql"
   },
   {
    "id": "fact_invoice_line",
@@ -67,59 +67,31 @@
    "path": "models/datamart/dm_payables.sql"
   },
   {
-   "id": "invoice_quarantine",
-   "layer": "seed",
-   "type": "seed",
-   "path": "seeds/invoice_quarantine.csv"
-  },
-  {
    "id": "invoice_field_citation",
    "layer": "seed",
    "type": "seed",
    "path": "seeds/invoice_field_citation.csv"
   },
   {
-   "id": "invoice_line_landing",
+   "id": "invoice_quarantine",
    "layer": "seed",
    "type": "seed",
-   "path": "seeds/invoice_line_landing.csv"
+   "path": "seeds/invoice_quarantine.csv"
   },
   {
    "id": "invoice_landing",
    "layer": "seed",
    "type": "seed",
    "path": "seeds/invoice_landing.csv"
+  },
+  {
+   "id": "invoice_line_landing",
+   "layer": "seed",
+   "type": "seed",
+   "path": "seeds/invoice_line_landing.csv"
   }
  ],
  "edges": [
-  [
-   "trn_tbl_invoice",
-   "dim_vendor"
-  ],
-  [
-   "stg_citation",
-   "dim_field_citation"
-  ],
-  [
-   "trn_tbl_invoice",
-   "dim_invoice_status"
-  ],
-  [
-   "stg_invoice_quarantine",
-   "dim_invoice_status"
-  ],
-  [
-   "invoice_field_citation",
-   "stg_citation"
-  ],
-  [
-   "invoice_quarantine",
-   "stg_invoice_quarantine"
-  ],
-  [
-   "invoice_line_landing",
-   "stg_invoice_line"
-  ],
   [
    "stg_invoice",
    "trn_tbl_invoice"
@@ -137,8 +109,36 @@
    "stg_invoice"
   ],
   [
+   "invoice_field_citation",
+   "stg_citation"
+  ],
+  [
+   "invoice_quarantine",
+   "stg_invoice_quarantine"
+  ],
+  [
+   "invoice_line_landing",
+   "stg_invoice_line"
+  ],
+  [
+   "trn_tbl_invoice",
+   "dim_invoice_status"
+  ],
+  [
+   "stg_invoice_quarantine",
+   "dim_invoice_status"
+  ],
+  [
    "trn_tbl_invoice",
    "fact_invoice"
+  ],
+  [
+   "trn_tbl_invoice",
+   "dim_vendor"
+  ],
+  [
+   "stg_citation",
+   "dim_field_citation"
   ],
   [
    "stg_invoice_line",
