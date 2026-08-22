@@ -34,10 +34,10 @@ in its own quote. The eight invoices are built to make that check earn its keep:
 | `inv_007` | the total cell reads `TBD` | cited correctly and still unusable → **quarantined**, `field_not_readable` |
 
 A citation is not a correctness proof: the model can quote the right line and put the
-wrong number beside it. `scorecard.json` measures both against `golden/invoices.json`, the
-answer key written by the same script that drew the PDFs. A full eight-invoice pass on this
-box scores 93–95% of fields correct, with the same share traceable to the page they were
-quoted from. The console's scorecard tab carries the current numbers.
+wrong number beside it. `scorecard.py` measures both against `golden/invoices.json`, the
+answer key written by the same script that drew the PDFs, and writes field accuracy,
+citation rate, quarantine precision and quarantine recall. The console's scorecard tab
+carries whatever the current numbers are; nothing on the page is typed by hand.
 
 ## How it works
 
@@ -58,8 +58,8 @@ quoted from. The console's scorecard tab carries the current numbers.
    citation rate, and whether the right invoice was quarantined.
 
 The tests never call a model. `verify.py` and `scorecard.py` are pure Python, and the
-model call is stubbed with a fake Ollama, so CI runs `ruff` and 40 tests in about a
-minute and never pulls 2 GB.
+model call is stubbed with a fake Ollama, so CI runs `ruff` and 40 tests in about 15
+seconds and never pulls 2 GB.
 
 ## What it costs
 
@@ -67,16 +67,18 @@ minute and never pulls 2 GB.
 
 | | This box (WSL2, Ryzen) | `ubuntu-latest` |
 |---|---|---|
-| generation | 108–112 tok/s | 13.6–15.7 tok/s |
+| generation | 110–115 tok/s | 13.7–14.1 tok/s |
 | Ollama up with the model restored | already running | ~50 s |
-| one invoice, extraction only | 5–14 s typical, 67 s worst case | 48–70 s |
-| whole dispatch, checkout to commit | — | 2 min 10 s to 3 min |
+| one invoice, extraction only | 4–14 s | 65–78 s |
+| whole dispatch, checkout to commit | — | 2 min 20 s to 3 min |
 
-The runner generates about seven times slower than this box, which is the whole tuning
+The runner generates about eight times slower than this box, which is the whole tuning
 problem. Retries are bounded by a wall clock, not a count (`EXTRACT_BUDGET_S`, 90 s), and
-`num_predict` is capped at 500 tokens for the header and 1100 for the item table. Before
+`num_predict` is capped at 500 tokens for the header and 1500 for the item table. Before
 those caps the six-row two-page invoice spent 298 seconds on the runner, and timed out its
-HTTP call on the try before that. With them the longest extraction is 70 seconds.
+HTTP call on the try before that. The item-table cap is measured, not guessed: the longest
+table in `incoming/` costs 1266 tokens, and a cap below that truncates the JSON mid-string,
+which parses as nothing at all. With the caps the longest extraction is 78 seconds.
 
 ## Layout
 
