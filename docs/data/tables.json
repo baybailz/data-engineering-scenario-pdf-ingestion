@@ -21,6 +21,28 @@
    "model_name": "qwen2.5:3b",
    "extract_seconds": 68.4,
    "tokens_per_second": 14.0
+  },
+  {
+   "source_file": "inv_002",
+   "invoice_number": "BAL-2026-0188",
+   "vendor_name": "Baltic Supply GmbH",
+   "invoice_date": "2026-07-05",
+   "due_date": "2026-08-04",
+   "currency": "EUR",
+   "total_amount": 760.8,
+   "line_count": 4,
+   "line_total_sum": 760.8,
+   "field_count": 22,
+   "verified_field_count": 22,
+   "page_count": 1,
+   "expected_line_count": 4,
+   "is_total_consistent": true,
+   "has_due_date": true,
+   "all_fields_cited": true,
+   "are_lines_complete": true,
+   "model_name": "qwen2.5:3b",
+   "extract_seconds": 77.8,
+   "tokens_per_second": 13.7
   }
  ],
  "invoice_lines": [
@@ -47,6 +69,38 @@
    "qty": 12.0,
    "unit_price": 9.75,
    "line_total": 117.0
+  },
+  {
+   "source_file": "inv_002",
+   "line_num": 1,
+   "description": "Aluminium profile 40x40, 2m",
+   "qty": 24.0,
+   "unit_price": 18.6,
+   "line_total": 446.4
+  },
+  {
+   "source_file": "inv_002",
+   "line_num": 2,
+   "description": "Corner bracket 40 series",
+   "qty": 96.0,
+   "unit_price": 2.15,
+   "line_total": 206.4
+  },
+  {
+   "source_file": "inv_002",
+   "line_num": 3,
+   "description": "T-slot nut M8",
+   "qty": 240.0,
+   "unit_price": 0.34,
+   "line_total": 81.6
+  },
+  {
+   "source_file": "inv_002",
+   "line_num": 4,
+   "description": "End cap 40x40 black",
+   "qty": 48.0,
+   "unit_price": 0.55,
+   "line_total": 26.4
   }
  ],
  "citations": [
@@ -211,12 +265,217 @@
    "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
    "is_verified": true,
    "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "invoice_number",
+   "field_value": "BAL-2026-0188",
+   "page_number": 1,
+   "quote": "Invoice # BAL-2026-0188",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_002",
+   "field": "vendor_name",
+   "field_value": "Baltic Supply GmbH",
+   "page_number": 1,
+   "quote": "Baltic Supply GmbH",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_002",
+   "field": "invoice_date",
+   "field_value": "05/07/2026",
+   "page_number": 1,
+   "quote": "Date 05/07/2026",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_002",
+   "field": "due_date",
+   "field_value": "04/08/2026",
+   "page_number": 1,
+   "quote": "Payment due 04/08/2026",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_002",
+   "field": "currency",
+   "field_value": "EUR",
+   "page_number": 1,
+   "quote": "Currency EUR",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_002",
+   "field": "total",
+   "field_value": "760.80",
+   "page_number": 1,
+   "quote": "Gesamt / Total EUR 760.80",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.1.description",
+   "field_value": "Aluminium profile 40x40, 2m",
+   "page_number": 1,
+   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.1.qty",
+   "field_value": 24,
+   "page_number": 1,
+   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.1.unit_price",
+   "field_value": "18.6",
+   "page_number": 1,
+   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.1.line_total",
+   "field_value": "446.4",
+   "page_number": 1,
+   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.2.description",
+   "field_value": "Corner bracket 40 series",
+   "page_number": 1,
+   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.2.qty",
+   "field_value": 96,
+   "page_number": 1,
+   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.2.unit_price",
+   "field_value": "2.15",
+   "page_number": 1,
+   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.2.line_total",
+   "field_value": "206.4",
+   "page_number": 1,
+   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.3.description",
+   "field_value": "T-slot nut M8",
+   "page_number": 1,
+   "quote": "T-slot nut M8 240 0.34 81.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.3.qty",
+   "field_value": 240,
+   "page_number": 1,
+   "quote": "T-slot nut M8 240 0.34 81.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.3.unit_price",
+   "field_value": "0.34",
+   "page_number": 1,
+   "quote": "T-slot nut M8 240 0.34 81.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.3.line_total",
+   "field_value": "81.6",
+   "page_number": 1,
+   "quote": "T-slot nut M8 240 0.34 81.60",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.4.description",
+   "field_value": "End cap 40x40 black",
+   "page_number": 1,
+   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.4.qty",
+   "field_value": 48,
+   "page_number": 1,
+   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.4.unit_price",
+   "field_value": "0.55",
+   "page_number": 1,
+   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_002",
+   "field": "line.4.line_total",
+   "field_value": "26.4",
+   "page_number": 1,
+   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "is_verified": true,
+   "is_line_field": true
   }
  ],
  "quarantine": [],
  "status": [
   {
    "source_file": "inv_001",
+   "status": "landed",
+   "reason": null,
+   "failed_field": null,
+   "detail": null
+  },
+  {
+   "source_file": "inv_002",
    "status": "landed",
    "reason": null,
    "failed_field": null,

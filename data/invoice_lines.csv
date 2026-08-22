@@ -2,3 +2,7 @@ source_file,line_num,description,qty,unit_price,line_total
 inv_001,1,"Hex bolt M10x50, zinc",200.0,0.42,84.00
 inv_001,2,Steel washer M10,500.0,0.08,40.00
 inv_001,3,"Threadlocker 243, 50ml",12.0,9.75,117.00
+inv_002,1,"Aluminium profile 40x40, 2m",24.0,18.60,446.40
+inv_002,2,Corner bracket 40 series,96.0,2.15,206.40
+inv_002,3,T-slot nut M8,240.0,0.34,81.60
+inv_002,4,End cap 40x40 black,48.0,0.55,26.40
