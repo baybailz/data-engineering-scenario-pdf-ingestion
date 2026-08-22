@@ -162,8 +162,11 @@ def spelled(d: str) -> str:
 DATE_FMT = {"northwind": iso, "baltic": slashed, "cascade": spelled}
 
 
-def rule(c, y, x0=54, x1=W - 54, width=0.6, color=colors.HexColor("#99a3ad")):
-    c.setStrokeColor(color)
+RULE_COLOR = colors.HexColor("#99a3ad")
+
+
+def rule(c, y, x0=54, x1=W - 54, width=0.6, color=None):
+    c.setStrokeColor(color or RULE_COLOR)
     c.setLineWidth(width)
     c.line(x0, y, x1, y)
 
@@ -171,7 +174,7 @@ def rule(c, y, x0=54, x1=W - 54, width=0.6, color=colors.HexColor("#99a3ad")):
 def line_row(c, y, cells, bold=False):
     c.setFont("Helvetica-Bold" if bold else "Helvetica", 9.5)
     c.drawString(54, y, cells[0])
-    for x, txt in zip((362, 432, 522), cells[1:]):
+    for x, txt in zip((362, 432, 522), cells[1:], strict=False):
         c.drawRightString(x, y, txt)
 
 

@@ -8,8 +8,7 @@ const cite = v => S.badge(v ? 'cited' : 'not cited', v ? 'b-new' : 'b-dup',
   v ? S.ICO.check : S.ICO.search);
 const clip = (t, n) => String(t ?? '').length > n ? `${String(t).slice(0, n - 1)}…` : String(t ?? '');
 const pct = v => `${Math.round((v ?? 0) * 100)}%`;
-const statusRows = () => (S.D.tables.dim_invoice_status || []);
-const quarantined = () => statusRows().filter(r => r.status === 'quarantined');
+const MONEY = new Set(['total_amount', 'line_total_sum', 'unit_price', 'line_total']);
 
 function incomingPdf(){
   const next = S.D.next;
@@ -27,7 +26,7 @@ function incomingPdf(){
 }
 
 function citationPanel(){
-  const rows = S.D.tables.dim_field_citation || [];
+  const rows = S.D.tables.citations || [];
   const body = rows.map(r => `<tr${r.is_verified ? '' : ' class="rowdup"'}>
     <td class="mono faded">${S.esc(r.source_file)}</td>
     <td class="mono"><b>${S.esc(r.field)}</b></td>
@@ -35,7 +34,7 @@ function citationPanel(){
     <td class="num mono faded">p${S.esc(r.page_number)}</td>
     <td class="mono">${S.esc(clip(r.quote, 40))}</td>
     <td>${cite(r.is_verified)}</td></tr>`).join('');
-  return `<div class="card"><div class="cardhead"><h2 class="mono">dim_field_citation</h2>
+  return `<div class="card"><div class="cardhead"><h2 class="mono">data/citations.csv</h2>
       <span class="hint">every value the model returned, the page it named, and the text it
         quoted. Highlighted rows are the ones whose quote was not on that page.</span></div>
     <div class="verdicts scrollbox"><table><thead><tr><th>File</th><th>Field</th><th>Value</th>
@@ -43,9 +42,9 @@ function citationPanel(){
 }
 
 function quarantinePanel(){
-  const rows = quarantined();
+  const rows = S.D.tables.quarantine || [];
   if (!rows.length) return `<div class="card"><div class="cardhead">
-    <h2 class="mono">invoice_quarantine</h2><span class="hint">nothing rejected yet</span></div>
+    <h2 class="mono">data/quarantine.csv</h2><span class="hint">nothing rejected yet</span></div>
     <div class="empty"><div class="big">∅</div>Every invoice read so far had all five
       required fields on the page it cited.</div></div>`;
   const body = rows.map(r => `<tr class="rowdup">
@@ -53,7 +52,7 @@ function quarantinePanel(){
     <td class="mono">${S.esc(r.failed_field)}</td>
     <td>${S.badge(S.esc(r.reason), 'b-dup')}</td>
     <td>${S.esc(r.detail)}</td></tr>`).join('');
-  return `<div class="card"><div class="cardhead"><h2 class="mono">invoice_quarantine</h2>
+  return `<div class="card"><div class="cardhead"><h2 class="mono">data/quarantine.csv</h2>
       <span class="hint">nothing lands on a field that could not be traced to a page</span></div>
     <div class="verdicts"><table><thead><tr><th>File</th><th>Field</th><th>Reason</th>
       <th>Detail</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
@@ -74,7 +73,7 @@ function scorecardPanel(){
     <td>${S.meter(r.field_accuracy)}</td>
     <td class="num mono faded">${r.citations_verified} / ${r.citations}</td>
     <td class="num mono faded">${r.extract_seconds}s</td></tr>`).join('');
-  return `<div class="card"><div class="cardhead"><h2 class="mono">scorecard.json</h2>
+  return `<div class="card"><div class="cardhead"><h2 class="mono">scorecard</h2>
       <span class="hint">extracted values against <span class="mono">golden/invoices.json</span>,
         the true value of every field of every invoice · ${S.esc(card.model)}</span></div>
     <div class="verdicts"><table><thead><tr><th>Field</th><th>Accuracy</th><th>Correct</th>
@@ -87,27 +86,28 @@ function scorecardPanel(){
 window.PANELS = {
   tabs: [
     {key: 'incoming', label: 'incoming/*.pdf', count: () => S.D.next?.pages?.length || 0},
-    {key: 'fact_invoice', label: 'fact_invoice', count: () => (S.D.tables.fact_invoice || []).length},
-    {key: 'dim_field_citation', label: 'dim_field_citation', count: () => (S.D.tables.dim_field_citation || []).length},
-    {key: 'invoice_quarantine', label: 'invoice_quarantine', count: () => quarantined().length},
+    {key: 'invoices', label: 'invoices.csv', count: () => (S.D.tables.invoices || []).length},
+    {key: 'citations', label: 'citations.csv', count: () => (S.D.tables.citations || []).length},
+    {key: 'quarantine', label: 'quarantine.csv', count: () => (S.D.tables.quarantine || []).length},
     {key: 'scorecard', label: 'scorecard', count: () => S.D.scorecard?.invoices_scored || 0},
   ],
   render: {
     incoming: incomingPdf,
-    fact_invoice: () => S.tablePanel('fact_invoice',
+    invoices: () => S.tablePanel('invoices',
       'one row per invoice that landed. Highlighted rows carry a validation flag.',
-      {rowClass: r => (r.is_total_consistent && r.all_fields_cited) ? '' : 'rowdup'}),
-    dim_field_citation: citationPanel,
-    invoice_quarantine: quarantinePanel,
+      {rowClass: r => (r.is_total_consistent && r.all_fields_cited) ? '' : 'rowdup',
+       cell: (c, v) => MONEY.has(c) && v != null ? Number(v).toFixed(2) : S.esc(S.fmtCell(v))}),
+    citations: citationPanel,
+    quarantine: quarantinePanel,
     scorecard: scorecardPanel,
   },
-  afterRun: action => action === S.CFG.actions.reset ? 'incoming' : 'fact_invoice',
+  afterRun: action => action === S.CFG.actions.reset ? 'incoming' : 'invoices',
   toast: (action, before, after) => {
     if (action === S.CFG.actions.reset) return 'Demo reset ↺';
     const parts = [], add = (n, w) => { if (n > 0) parts.push(`<b>${n}</b> ${w}`); };
     add((after.invoices_landed ?? 0) - (before.invoices_landed ?? 0), 'invoice landed');
     add((after.invoices_quarantined ?? 0) - (before.invoices_quarantined ?? 0), 'invoice quarantined');
-    add((after.fields_cited ?? 0) - (before.fields_cited ?? 0), 'fields cited');
+    add((after.fields_cited ?? 0) - (before.fields_cited ?? 0), 'values cited');
     return parts.length ? `${parts.join(' · ')} · ${pct(after.citation_verified_rate)} verified`
       : 'Extraction complete';
   },

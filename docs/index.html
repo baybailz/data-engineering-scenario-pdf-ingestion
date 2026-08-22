@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Edit these for each scenario. The rest of the page reads docs/scenario.json at runtime. -->
-<meta name="description" content="Vendor invoices as PDFs become warehouse rows with a page number and a quote behind every field. A local LLM parses, Python checks the citation, dbt builds and tests.">
+<meta name="description" content="A standalone document-extraction service. Vendor invoices as PDFs become CSV rows with a page number and a quote behind every field: a local LLM parses, Python checks the citation against the page.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Invoices arrive as PDFs. They leave as rows with a page number on every field.">
-<meta property="og:description" content="A 3B model on the CI runner reads each invoice and quotes the line it took every value from. Python checks the quote against the page; anything it cannot trace is quarantined.">
+<meta property="og:description" content="A 3B model on a free CI runner reads each invoice and quotes the line it took every value from. Python checks the quote against the page; anything it cannot trace is quarantined.">
 <meta name="twitter:card" content="summary">
-<title>PDF Invoice Ingestion</title>
+<title>PDF Invoice Extraction</title>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%23016698"/><path d="M36 10 18 36h11l-3 18 20-28H34l2-16z" fill="white"/></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -762,7 +762,7 @@ function fileTree(files,cur){
   const root={};
   files.forEach(f=>{const parts=f.path.split('/');let n=root;
     parts.forEach((p,i)=>{if(i===parts.length-1)(n.__files??=[]).push(f);else n=(n[p]??={});});});
-  const ORDER={macros:0,models:1,tests:2,seeds:3,scripts:4,'.github':5,workflows:0,
+  const ORDER={src:0,macros:0,models:1,tests:2,seeds:3,scripts:4,'.github':5,data:6,workflows:0,
                stage:0,staging:0,transform:1,conformed:2,datamart:3};
   const rec=(node,depth)=>{
     let h='';
@@ -840,20 +840,20 @@ function svgArch(){
       <rect class="hnode" x="802" y="118" width="170" height="94" rx="14"/>
       <text class="htext" x="887" y="150" text-anchor="middle">Repository</text>
       <text class="hsub" x="887" y="170" text-anchor="middle">docs/data/*.json</text>
-      <text class="hsub" x="887" y="186" text-anchor="middle">state · landing seed</text>
+      <text class="hsub" x="887" y="186" text-anchor="middle">state · data/*.csv</text>
       <path class="hline flowing" d="M198 165 H270"/><text class="hlabel" x="237" y="153" text-anchor="middle">dispatch</text>
       <path class="hline flowing" d="M724 165 H796"/><text class="hlabel" x="763" y="153" text-anchor="middle">commit</text>
       <path class="hline flowing" d="M887 216 L887 248 Q887 258 877 258 L123 258 Q113 258 113 248 L113 222"/>
       <text class="hlabel" x="500" y="282" text-anchor="middle">poll the run · pull fresh tables + logs</text>
     </g>
     <rect class="hgroup" x="260" y="76" width="480" height="152" rx="16"/>
-    <text class="hlabel" x="276" y="100">Data pipeline via GitHub Actions</text>
+    <text class="hlabel" x="276" y="100">One run, on GitHub Actions</text>
     ${boxes}<path class="hline" d="M408 165 H417"/><path class="hline" d="M575 165 H584"/></svg>`;
 }
 function archFlow(){
   const sub=CFG.arch_subtitles||{};
   return `<div class="vflow"><div class="vnode n-page"><b>This page</b><span>GitHub Pages · static</span></div>
-    <div class="varrow" data-l="dispatch"></div><div class="vgroup"><div class="vtag">Data pipeline via GitHub Actions</div>
+    <div class="varrow" data-l="dispatch"></div><div class="vgroup"><div class="vtag">One run, on GitHub Actions</div>
     ${CFG.pipeline_steps.map((s,i)=>`${i?'<div class="varrow"></div>':''}<div class="vnode n-step"><b>${esc(s.label)}</b><span>${esc(sub[s.key]||'')}</span></div>`).join('')}
     </div><div class="varrow" data-l="commit · poll the run"></div>
     <div class="vnode n-page"><b>This page</b><span>refreshed from docs/data</span></div></div>`;
@@ -1012,7 +1012,7 @@ function renderPanel(){
 }
 function renderConsole(){
   const P=window.PANELS;
-  $('main').innerHTML=`<section class="pipe-card"><div class="pipehead"><div class="pipeh-l"><div class="pipetitle">Data pipeline</div></div>
+  $('main').innerHTML=`<section class="pipe-card"><div class="pipehead"><div class="pipeh-l"><div class="pipetitle">Run log</div></div>
       <span class="extraActs" id="extraActs"></span><button class="btn btn-primary cta" id="ctaBtn">Run</button></div>
     <div class="piperow"><aside class="srcbox"><div class="srclabel">Source</div><div class="queue" id="queue"></div></aside><div class="pipe" id="pipe"></div></div>
     <div class="runline" id="runline" style="display:none"></div></section>

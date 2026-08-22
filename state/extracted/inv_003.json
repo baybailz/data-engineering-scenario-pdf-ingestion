@@ -5,16 +5,16 @@
   "CASCADE INDUSTRIAL SUPPLY\n8801 SE Foster Road, Portland, OR 97266\nINVOICE NUMBER ISSUED DUE CURRENCY\nCIS-90114 09 Jul 2026 08 Aug 2026 USD\nSold to Meridian Manufacturing Co., 600 Congress Ave, Floor 12, Austin, TX 78701\nITEM QTY RATE EXTENDED\nNitrile gloves, size large 40 11.25 450.00\nSafety glasses, clear AF 60 4.80 288.00\nTOTAL DUE USD 738.00\nQuestions: ap@cascadeindustrial.example, terms net 30"
  ],
  "page_count": 1,
- "extract_seconds": 70.2,
- "eval_tokens": 469,
- "tokens_per_second": 12.5,
- "attempts": 2,
+ "extract_seconds": 13.3,
+ "eval_tokens": 1180,
+ "tokens_per_second": 110.2,
+ "attempts": 5,
  "header": {
   "invoice_number": "CIS-90114",
-  "vendor_name": "CASCADE INDUSTRIAL SUPPLY",
+  "vendor_name": null,
   "invoice_date": "2026-07-09",
   "due_date": "2026-08-08",
-  "currency": "USD",
+  "currency": null,
   "total": 738.0
  },
  "lines": [
@@ -46,9 +46,9 @@
    "field": "vendor_name",
    "value": "CASCADE INDUSTRIAL SUPPLY",
    "page": 1,
-   "quote": "CASCADE INDUSTRIAL SUPPLY",
-   "quote_found": true,
-   "verified": true
+   "quote": "",
+   "quote_found": false,
+   "verified": false
   },
   {
    "field": "invoice_date",
@@ -70,9 +70,9 @@
    "field": "currency",
    "value": "USD",
    "page": 1,
-   "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
-   "quote_found": true,
-   "verified": true
+   "quote": "",
+   "quote_found": false,
+   "verified": false
   },
   {
    "field": "total",
@@ -148,8 +148,12 @@
   }
  ],
  "line_sum": 738.0,
- "lines_complete": true,
  "expected_lines": 2,
+ "lines_complete": true,
  "flags": [],
- "quarantine": null
+ "quarantine": {
+  "field": "vendor_name",
+  "reason": "field_not_found",
+  "detail": "the model found no text for this field"
+ }
 }

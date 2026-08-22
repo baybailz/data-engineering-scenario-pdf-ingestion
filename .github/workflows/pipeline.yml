@@ -1,6 +1,7 @@
-# One dispatchable workflow = one pipeline run:
-# land the next file -> dbt build -> publish JSON for the page.
-# Fails closed: a red build commits nothing.
+# One dispatchable workflow = one document, end to end:
+# extract with the model on the runner -> verify -> publish the CSVs and the
+# JSON the page reads -> commit them back. Fails closed: a red run commits
+# nothing.
 name: pipeline
 
 on:
@@ -24,7 +25,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ACTION: ${{ inputs.action || 'load_next' }}
-      DBT_PROFILES_DIR: .
       OLLAMA_URL: http://localhost:11434
       OLLAMA_MODEL: qwen2.5:3b
       # Keep a whole dispatch under three minutes on a free runner.
@@ -45,26 +45,18 @@ jobs:
           model: qwen2.5:3b
 
       # shell: bash => pipefail, so a failing step still fails through tee
-      - name: Extract the next invoice (pdfplumber + LLM)
+      - name: Extract and verify one invoice
         shell: bash
         run: python scripts/run.py --action "$ACTION" 2>&1 | tee /tmp/python.log
 
-      - name: dbt build (seeds + models + tests)
-        shell: bash
-        run: |
-          SELECT=$(python -c "import json;print(json.load(open('docs/scenario.json'))['dbt_select'])")
-          FLAGS=""; [ "$ACTION" = "reset" ] && FLAGS="--full-refresh"
-          echo "+ dbt build --select $SELECT $FLAGS"
-          dbt build --select "$SELECT" $FLAGS --no-use-colors 2>&1 | tee /tmp/dbt.log
-
-      - name: Export JSON for the page
-        run: python scripts/export_json.py --action "$ACTION" --python-log /tmp/python.log --dbt-log /tmp/dbt.log
+      - name: Publish JSON for the page
+        run: python scripts/export_json.py --action "$ACTION" --python-log /tmp/python.log
 
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state seeds docs/data scenario.duckdb
+          git add state data docs/data
           git diff --cached --quiet && echo "nothing changed" && exit 0
           git commit -m "pipeline: $ACTION ($(date -u +%FT%TZ))"
           git pull --rebase -X theirs origin main || true
