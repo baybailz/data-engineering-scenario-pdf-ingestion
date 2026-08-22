@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-08-22T00:02:10+00:00",
- "action": "load_next",
- "passed": 12,
- "failed": 2,
+ "generated_at": "2026-08-22T00:07:50+00:00",
+ "action": "reset",
+ "passed": 0,
+ "failed": 0,
  "history": [
   {
-   "at": "2026-08-21T23:58:13+00:00",
+   "at": "2026-08-22T00:07:50+00:00",
    "action": "reset",
    "extract": "reset \u00b7 queue and extractions cleared",
    "verify": "nothing to check",
@@ -13,37 +13,7 @@
    "loaded_file": null,
    "passed": 0,
    "failed": 0
-  },
-  {
-   "at": "2026-08-21T23:58:17+00:00",
-   "action": "load_next",
-   "extract": "inv_001.pdf \u00b7 qwen2.5:3b \u00b7 4.5s \u00b7 115.1 tok/s",
-   "verify": "18/18 values verified \u00b7 landed",
-   "publish": "1 invoices \u00b7 3 item rows \u00b7 0 quarantined",
-   "loaded_file": "inv_001",
-   "passed": 18,
-   "failed": 0
-  },
-  {
-   "at": "2026-08-21T23:58:31+00:00",
-   "action": "load_next",
-   "extract": "inv_002.pdf \u00b7 qwen2.5:3b \u00b7 13.2s \u00b7 113.7 tok/s",
-   "verify": "22/22 values verified \u00b7 landed",
-   "publish": "2 invoices \u00b7 7 item rows \u00b7 0 quarantined",
-   "loaded_file": "inv_002",
-   "passed": 22,
-   "failed": 0
-  },
-  {
-   "at": "2026-08-21T23:58:44+00:00",
-   "action": "load_next",
-   "extract": "inv_003.pdf \u00b7 qwen2.5:3b \u00b7 13.3s \u00b7 110.2 tok/s",
-   "verify": "12/14 values verified \u00b7 vendor_name not found \u00b7 quarantined",
-   "publish": "2 invoices \u00b7 7 item rows \u00b7 1 quarantined",
-   "loaded_file": "inv_003",
-   "passed": 12,
-   "failed": 2
   }
  ],
- "python": "[pickup] inv_003.pdf\n[extract] qwen2.5:3b \u00b7 13.3s \u00b7 110.2 tok/s \u00b7 5 call(s)\n[verify] 12/14 fields verified against 1 page(s)\n[quarantine] vendor_name \u00b7 field_not_found \u00b7 the model found no text for this field\n[publish] data/invoices.csv \u00b7 2 rows\n[publish] data/invoice_lines.csv \u00b7 7 rows\n[publish] data/citations.csv \u00b7 54 rows\n[publish] data/quarantine.csv \u00b7 1 rows\n[publish] data/status.csv \u00b7 3 rows"
+ "python": "[reset] queue, extractions and outputs cleared\n[publish] data/invoices.csv \u00b7 0 rows\n[publish] data/invoice_lines.csv \u00b7 0 rows\n[publish] data/citations.csv \u00b7 0 rows\n[publish] data/quarantine.csv \u00b7 0 rows\n[publish] data/status.csv \u00b7 0 rows"
 }

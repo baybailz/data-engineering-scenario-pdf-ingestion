@@ -1,7 +1,7 @@
 {
- "name": "inv_004.pdf",
+ "name": "inv_001.pdf",
  "rows": [],
  "pages": [
-  "Northwind Traders\n1420 Kirkland Ave, Suite 300\nSeattle, WA 98109\nINVOICE\nInvoice No.: NT-4488\nInvoice Date: 2026-07-14\nPayment Due: 2026-08-13\nCurrency: USD\nBill To: Meridian Manufacturing Co.\n600 Congress Ave, Floor 12, Austin, TX 78701\nDescription Qty Unit Price Amount\nBall bearing 6204-2RS 30 5.90 177.00\nShaft collar 20mm 45 3.25 146.25\nRetaining ring 20mm 100 0.62 62.00\nGrease cartridge EP2 18 6.40 115.20\nBearing puller, 3-jaw 2 48.00 96.00\nInvoice Total USD 641.45\nNet 30. Remit to Northwind Traders, account 8841-22190."
+  "Northwind Traders\n1420 Kirkland Ave, Suite 300\nSeattle, WA 98109\nINVOICE\nInvoice No.: NT-4471\nInvoice Date: 2026-07-02\nPayment Due: 2026-08-01\nCurrency: USD\nBill To: Meridian Manufacturing Co.\n600 Congress Ave, Floor 12, Austin, TX 78701\nDescription Qty Unit Price Amount\nHex bolt M10x50, zinc 200 0.42 84.00\nSteel washer M10 500 0.08 40.00\nThreadlocker 243, 50ml 12 9.75 117.00\nInvoice Total USD 241.00\nNet 30. Remit to Northwind Traders, account 8841-22190."
  ]
 }
