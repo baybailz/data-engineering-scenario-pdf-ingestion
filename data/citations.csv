@@ -39,3 +39,17 @@ inv_002,line.4.description,End cap 40x40 black,1,End cap 40x40 black 48 0.55 26.
 inv_002,line.4.qty,48,1,End cap 40x40 black 48 0.55 26.40,true,true
 inv_002,line.4.unit_price,0.55,1,End cap 40x40 black 48 0.55 26.40,true,true
 inv_002,line.4.line_total,26.4,1,End cap 40x40 black 48 0.55 26.40,true,true
+inv_003,invoice_number,CIS-90114,1,INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD,true,false
+inv_003,vendor_name,CASCADE INDUSTRIAL SUPPLY,1,CASCADE INDUSTRIAL SUPPLY,true,false
+inv_003,invoice_date,09 Jul 2026,1,INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD,true,false
+inv_003,due_date,08 Aug 2026,1,INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD,true,false
+inv_003,currency,USD,1,INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD,true,false
+inv_003,total,738.00,1,TOTAL DUE USD 738.00,true,false
+inv_003,line.1.description,"Nitrile gloves, size large",1,"Nitrile gloves, size large 40 11.25 450.00",true,true
+inv_003,line.1.qty,40,1,"Nitrile gloves, size large 40 11.25 450.00",true,true
+inv_003,line.1.unit_price,11.25,1,"Nitrile gloves, size large 40 11.25 450.00",true,true
+inv_003,line.1.line_total,450.0,1,"Nitrile gloves, size large 40 11.25 450.00",true,true
+inv_003,line.2.description,"Safety glasses, clear AF",1,"Safety glasses, clear AF 60 4.80 288.00",true,true
+inv_003,line.2.qty,60,1,"Safety glasses, clear AF 60 4.80 288.00",true,true
+inv_003,line.2.unit_price,4.8,1,"Safety glasses, clear AF 60 4.80 288.00",true,true
+inv_003,line.2.line_total,288.0,1,"Safety glasses, clear AF 60 4.80 288.00",true,true

@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-08-22T00:13:09+00:00",
+ "generated_at": "2026-08-22T00:16:07+00:00",
  "action": "load_next",
- "passed": 22,
+ "passed": 14,
  "failed": 0,
  "history": [
   {
@@ -33,7 +33,17 @@
    "loaded_file": "inv_002",
    "passed": 22,
    "failed": 0
+  },
+  {
+   "at": "2026-08-22T00:16:07+00:00",
+   "action": "load_next",
+   "extract": "inv_003.pdf \u00b7 qwen2.5:3b \u00b7 65.4s \u00b7 14.1 tok/s",
+   "verify": "14/14 values verified \u00b7 landed",
+   "publish": "3 invoices \u00b7 9 item rows \u00b7 0 quarantined",
+   "loaded_file": "inv_003",
+   "passed": 14,
+   "failed": 0
   }
  ],
- "python": "[pickup] inv_002.pdf\n[extract] qwen2.5:3b \u00b7 77.8s \u00b7 13.7 tok/s \u00b7 2 call(s)\n[verify] 22/22 fields verified against 1 page(s)\n[landed] BAL-2026-0188 \u00b7 EUR 760.80\n[publish] data/invoices.csv \u00b7 2 rows\n[publish] data/invoice_lines.csv \u00b7 7 rows\n[publish] data/citations.csv \u00b7 40 rows\n[publish] data/quarantine.csv \u00b7 0 rows\n[publish] data/status.csv \u00b7 2 rows"
+ "python": "[pickup] inv_003.pdf\n[extract] qwen2.5:3b \u00b7 65.4s \u00b7 14.1 tok/s \u00b7 2 call(s)\n[verify] 14/14 fields verified against 1 page(s)\n[landed] CIS-90114 \u00b7 USD 738.00\n[publish] data/invoices.csv \u00b7 3 rows\n[publish] data/invoice_lines.csv \u00b7 9 rows\n[publish] data/citations.csv \u00b7 54 rows\n[publish] data/quarantine.csv \u00b7 0 rows\n[publish] data/status.csv \u00b7 3 rows"
 }

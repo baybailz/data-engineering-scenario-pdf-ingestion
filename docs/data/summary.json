@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-08-22T00:13:09+00:00",
+ "generated_at": "2026-08-22T00:16:07+00:00",
  "files_loaded": [
   "inv_001",
-  "inv_002"
+  "inv_002",
+  "inv_003"
  ],
  "files_pending": [
-  "inv_003",
   "inv_004",
   "inv_005",
   "inv_006",
   "inv_007",
   "inv_008"
  ],
- "next_file": "inv_003",
+ "next_file": "inv_004",
  "row_counts": {
-  "invoices": 2,
-  "invoice_lines": 7,
-  "citations": 40,
+  "invoices": 3,
+  "invoice_lines": 9,
+  "citations": 54,
   "quarantine": 0,
-  "status": 2
+  "status": 3
  },
- "invoices_read": 2,
- "invoices_landed": 2,
+ "invoices_read": 3,
+ "invoices_landed": 3,
  "invoices_quarantined": 0,
- "fields_cited": 40,
- "fields_extracted": 40,
+ "fields_cited": 54,
+ "fields_extracted": 54,
  "totals_flagged": 0,
  "field_accuracy": 1.0,
  "citation_verified_rate": 1.0,

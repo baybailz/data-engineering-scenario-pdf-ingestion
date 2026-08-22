@@ -43,6 +43,28 @@
    "model_name": "qwen2.5:3b",
    "extract_seconds": 77.8,
    "tokens_per_second": 13.7
+  },
+  {
+   "source_file": "inv_003",
+   "invoice_number": "CIS-90114",
+   "vendor_name": "CASCADE INDUSTRIAL SUPPLY",
+   "invoice_date": "2026-07-09",
+   "due_date": "2026-08-08",
+   "currency": "USD",
+   "total_amount": 738.0,
+   "line_count": 2,
+   "line_total_sum": 738.0,
+   "field_count": 14,
+   "verified_field_count": 14,
+   "page_count": 1,
+   "expected_line_count": 2,
+   "is_total_consistent": true,
+   "has_due_date": true,
+   "all_fields_cited": true,
+   "are_lines_complete": true,
+   "model_name": "qwen2.5:3b",
+   "extract_seconds": 65.4,
+   "tokens_per_second": 14.1
   }
  ],
  "invoice_lines": [
@@ -101,6 +123,22 @@
    "qty": 48.0,
    "unit_price": 0.55,
    "line_total": 26.4
+  },
+  {
+   "source_file": "inv_003",
+   "line_num": 1,
+   "description": "Nitrile gloves, size large",
+   "qty": 40.0,
+   "unit_price": 11.25,
+   "line_total": 450.0
+  },
+  {
+   "source_file": "inv_003",
+   "line_num": 2,
+   "description": "Safety glasses, clear AF",
+   "qty": 60.0,
+   "unit_price": 4.8,
+   "line_total": 288.0
   }
  ],
  "citations": [
@@ -463,6 +501,132 @@
    "quote": "End cap 40x40 black 48 0.55 26.40",
    "is_verified": true,
    "is_line_field": true
+  },
+  {
+   "source_file": "inv_003",
+   "field": "invoice_number",
+   "field_value": "CIS-90114",
+   "page_number": 1,
+   "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_003",
+   "field": "vendor_name",
+   "field_value": "CASCADE INDUSTRIAL SUPPLY",
+   "page_number": 1,
+   "quote": "CASCADE INDUSTRIAL SUPPLY",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_003",
+   "field": "invoice_date",
+   "field_value": "09 Jul 2026",
+   "page_number": 1,
+   "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_003",
+   "field": "due_date",
+   "field_value": "08 Aug 2026",
+   "page_number": 1,
+   "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_003",
+   "field": "currency",
+   "field_value": "USD",
+   "page_number": 1,
+   "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_003",
+   "field": "total",
+   "field_value": "738.00",
+   "page_number": 1,
+   "quote": "TOTAL DUE USD 738.00",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_003",
+   "field": "line.1.description",
+   "field_value": "Nitrile gloves, size large",
+   "page_number": 1,
+   "quote": "Nitrile gloves, size large 40 11.25 450.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_003",
+   "field": "line.1.qty",
+   "field_value": 40,
+   "page_number": 1,
+   "quote": "Nitrile gloves, size large 40 11.25 450.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_003",
+   "field": "line.1.unit_price",
+   "field_value": "11.25",
+   "page_number": 1,
+   "quote": "Nitrile gloves, size large 40 11.25 450.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_003",
+   "field": "line.1.line_total",
+   "field_value": "450.0",
+   "page_number": 1,
+   "quote": "Nitrile gloves, size large 40 11.25 450.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_003",
+   "field": "line.2.description",
+   "field_value": "Safety glasses, clear AF",
+   "page_number": 1,
+   "quote": "Safety glasses, clear AF 60 4.80 288.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_003",
+   "field": "line.2.qty",
+   "field_value": 60,
+   "page_number": 1,
+   "quote": "Safety glasses, clear AF 60 4.80 288.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_003",
+   "field": "line.2.unit_price",
+   "field_value": "4.8",
+   "page_number": 1,
+   "quote": "Safety glasses, clear AF 60 4.80 288.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_003",
+   "field": "line.2.line_total",
+   "field_value": "288.0",
+   "page_number": 1,
+   "quote": "Safety glasses, clear AF 60 4.80 288.00",
+   "is_verified": true,
+   "is_line_field": true
   }
  ],
  "quarantine": [],
@@ -476,6 +640,13 @@
   },
   {
    "source_file": "inv_002",
+   "status": "landed",
+   "reason": null,
+   "failed_field": null,
+   "detail": null
+  },
+  {
+   "source_file": "inv_003",
    "status": "landed",
    "reason": null,
    "failed_field": null,
