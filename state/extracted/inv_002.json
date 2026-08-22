@@ -5,9 +5,9 @@
   "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90."
  ],
  "page_count": 1,
- "extract_seconds": 80.2,
- "eval_tokens": 549,
- "tokens_per_second": 13.7,
+ "extract_seconds": 13.2,
+ "eval_tokens": 1464,
+ "tokens_per_second": 113.7,
  "attempts": 2,
  "header": {
   "invoice_number": "BAL-2026-0188",
@@ -100,7 +100,7 @@
    "field": "line.1.description",
    "value": "Aluminium profile 40x40, 2m",
    "page": 1,
-   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -108,7 +108,7 @@
    "field": "line.1.qty",
    "value": 24,
    "page": 1,
-   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -116,7 +116,7 @@
    "field": "line.1.unit_price",
    "value": 18.6,
    "page": 1,
-   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -124,7 +124,7 @@
    "field": "line.1.line_total",
    "value": 446.4,
    "page": 1,
-   "quote": "Aluminium profile 40x40, 2m 24 18.60 446.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -132,7 +132,7 @@
    "field": "line.2.description",
    "value": "Corner bracket 40 series",
    "page": 1,
-   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -140,7 +140,7 @@
    "field": "line.2.qty",
    "value": 96,
    "page": 1,
-   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -148,7 +148,7 @@
    "field": "line.2.unit_price",
    "value": 2.15,
    "page": 1,
-   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -156,7 +156,7 @@
    "field": "line.2.line_total",
    "value": 206.4,
    "page": 1,
-   "quote": "Corner bracket 40 series 96 2.15 206.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -164,7 +164,7 @@
    "field": "line.3.description",
    "value": "T-slot nut M8",
    "page": 1,
-   "quote": "T-slot nut M8 240 0.34 81.60",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -172,7 +172,7 @@
    "field": "line.3.qty",
    "value": 240,
    "page": 1,
-   "quote": "T-slot nut M8 240 0.34 81.60",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -180,7 +180,7 @@
    "field": "line.3.unit_price",
    "value": 0.34,
    "page": 1,
-   "quote": "T-slot nut M8 240 0.34 81.60",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -188,7 +188,7 @@
    "field": "line.3.line_total",
    "value": 81.6,
    "page": 1,
-   "quote": "T-slot nut M8 240 0.34 81.60",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -196,7 +196,7 @@
    "field": "line.4.description",
    "value": "End cap 40x40 black",
    "page": 1,
-   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -204,7 +204,7 @@
    "field": "line.4.qty",
    "value": 48,
    "page": 1,
-   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -212,7 +212,7 @@
    "field": "line.4.unit_price",
    "value": 0.55,
    "page": 1,
-   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   },
@@ -220,14 +220,14 @@
    "field": "line.4.line_total",
    "value": 26.4,
    "page": 1,
-   "quote": "End cap 40x40 black 48 0.55 26.40",
+   "quote": "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0188\nDate 05/07/2026\nPayment due 04/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 40x40, 2m 24 18.60 446.40\nCorner bracket 40 series 96 2.15 206.40\nT-slot nut M8 240 0.34 81.60\nEnd cap 40x40 black 48 0.55 26.40\nGesamt / Total EUR 760.80\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90.",
    "quote_found": true,
    "verified": true
   }
  ],
  "line_sum": 760.8,
- "lines_complete": true,
  "expected_lines": 4,
+ "lines_complete": true,
  "flags": [],
  "quarantine": null
 }

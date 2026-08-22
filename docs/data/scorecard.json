@@ -1,79 +1,79 @@
 {
  "model": "qwen2.5:3b",
- "invoices_scored": 8,
+ "invoices_scored": 3,
  "fields": [
   {
    "field": "invoice_number",
-   "correct": 7,
-   "total": 8,
-   "accuracy": 0.875
-  },
-  {
-   "field": "vendor_name",
-   "correct": 8,
-   "total": 8,
+   "correct": 3,
+   "total": 3,
    "accuracy": 1.0
   },
   {
+   "field": "vendor_name",
+   "correct": 2,
+   "total": 3,
+   "accuracy": 0.667
+  },
+  {
    "field": "invoice_date",
-   "correct": 7,
-   "total": 8,
-   "accuracy": 0.875
+   "correct": 3,
+   "total": 3,
+   "accuracy": 1.0
   },
   {
    "field": "due_date",
-   "correct": 7,
-   "total": 8,
-   "accuracy": 0.875
+   "correct": 3,
+   "total": 3,
+   "accuracy": 1.0
   },
   {
    "field": "currency",
-   "correct": 7,
-   "total": 8,
-   "accuracy": 0.875
+   "correct": 2,
+   "total": 3,
+   "accuracy": 0.667
   },
   {
    "field": "total",
-   "correct": 6,
-   "total": 8,
-   "accuracy": 0.75
+   "correct": 3,
+   "total": 3,
+   "accuracy": 1.0
   },
   {
    "field": "description",
-   "correct": 27,
-   "total": 29,
-   "accuracy": 0.931
+   "correct": 9,
+   "total": 9,
+   "accuracy": 1.0
   },
   {
    "field": "qty",
-   "correct": 25,
-   "total": 29,
-   "accuracy": 0.862
+   "correct": 9,
+   "total": 9,
+   "accuracy": 1.0
   },
   {
    "field": "unit_price",
-   "correct": 27,
-   "total": 29,
-   "accuracy": 0.931
+   "correct": 9,
+   "total": 9,
+   "accuracy": 1.0
   },
   {
    "field": "line_total",
-   "correct": 27,
-   "total": 29,
-   "accuracy": 0.931
+   "correct": 9,
+   "total": 9,
+   "accuracy": 1.0
   }
  ],
- "field_accuracy": 0.902,
- "fields_correct": 148,
- "fields_scored": 164,
- "citations_verified": 148,
- "citations": 164,
- "citation_verified_rate": 0.902,
- "quarantined": 3,
- "quarantine_correct": 1,
- "quarantine_expected": 1,
- "quarantine_precision": 0.333,
- "quarantine_recall": 1.0,
+ "field_accuracy": 0.963,
+ "fields_correct": 52,
+ "fields_scored": 54,
+ "citations_verified": 52,
+ "citations": 54,
+ "citation_verified_rate": 0.963,
+ "quarantined": 1,
+ "quarantine_correct": 0,
+ "quarantine_expected": 0,
+ "quarantine_precision": 0.0,
+ "quarantine_recall": null,
  "rows": [
   {
    "source_file": "inv_001",
@@ -85,8 +85,8 @@
    "field_accuracy": 1.0,
    "citations_verified": 18,
    "citations": 18,
-   "extract_seconds": 67.8,
-   "tokens_per_second": 14.2
+   "extract_seconds": 4.5,
+   "tokens_per_second": 115.1
   },
   {
    "source_file": "inv_002",
@@ -98,86 +98,21 @@
    "field_accuracy": 1.0,
    "citations_verified": 22,
    "citations": 22,
-   "extract_seconds": 80.2,
-   "tokens_per_second": 13.7
+   "extract_seconds": 13.2,
+   "tokens_per_second": 113.7
   },
   {
    "source_file": "inv_003",
    "pages": 1,
-   "status": "landed",
-   "expected_status": "landed",
-   "fields_correct": 14,
-   "fields_total": 14,
-   "field_accuracy": 1.0,
-   "citations_verified": 14,
-   "citations": 14,
-   "extract_seconds": 70.2,
-   "tokens_per_second": 12.5
-  },
-  {
-   "source_file": "inv_004",
-   "pages": 1,
    "status": "quarantined",
-   "expected_status": "landed",
-   "fields_correct": 21,
-   "fields_total": 26,
-   "field_accuracy": 0.808,
-   "citations_verified": 21,
-   "citations": 26,
-   "extract_seconds": 83.7,
-   "tokens_per_second": 13.8
-  },
-  {
-   "source_file": "inv_005",
-   "pages": 2,
-   "status": "quarantined",
-   "expected_status": "landed",
-   "fields_correct": 21,
-   "fields_total": 30,
-   "field_accuracy": 0.7,
-   "citations_verified": 21,
-   "citations": 30,
-   "extract_seconds": 112.5,
-   "tokens_per_second": 11.0
-  },
-  {
-   "source_file": "inv_006",
-   "pages": 1,
-   "status": "landed",
-   "expected_status": "landed",
-   "fields_correct": 18,
-   "fields_total": 18,
-   "field_accuracy": 1.0,
-   "citations_verified": 17,
-   "citations": 18,
-   "extract_seconds": 77.4,
-   "tokens_per_second": 9.1
-  },
-  {
-   "source_file": "inv_007",
-   "pages": 1,
-   "status": "quarantined",
-   "expected_status": "quarantined",
-   "fields_correct": 22,
-   "fields_total": 22,
-   "field_accuracy": 1.0,
-   "citations_verified": 21,
-   "citations": 22,
-   "extract_seconds": 78.0,
-   "tokens_per_second": 14.0
-  },
-  {
-   "source_file": "inv_008",
-   "pages": 1,
-   "status": "landed",
    "expected_status": "landed",
    "fields_correct": 12,
    "fields_total": 14,
    "field_accuracy": 0.857,
-   "citations_verified": 14,
+   "citations_verified": 12,
    "citations": 14,
-   "extract_seconds": 63.6,
-   "tokens_per_second": 13.9
+   "extract_seconds": 13.3,
+   "tokens_per_second": 110.2
   }
  ]
 }

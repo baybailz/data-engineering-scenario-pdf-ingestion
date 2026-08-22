@@ -1,131 +1,176 @@
 #!/usr/bin/env python3
-"""Write docs/data/*.json for the web console. Run after dbt build.
+"""Write docs/data/*.json for the page. Run after scripts/run.py.
 
-    summary.json     queue state, row counts, scenario headline numbers
-    tables.json      {table: rows} for every table in scenario.json export.tables
-    next_file.json   preview of the next pending incoming file
-    logs.json        run history (one entry per run) + raw step logs
-    models.json      project source for the code browser (+ compiled Jinja)
-    model_data.json  row samples behind every model, for the play button
-    lineage.json     nodes + edges from the dbt manifest, for the DAG slide
+    summary.json     queue state, row counts, headline numbers
+    tables.json      the five output CSVs, read back as rows
+    next_file.json   the PDF waiting in the queue, its text page by page
+    logs.json        run history, one entry per run, plus the raw stdout
+    models.json      the project source for the code browser
+    model_data.json  the rows behind each output file, for the play button
+    scorecard.json   extracted values against golden/invoices.json
+    example.json     one extracted invoice in full, for the walkthrough slide
+    prompts.json     the two prompts exactly as extract.py sends them
+
+No database and no model: everything here is read off the CSVs in data/, the
+extractions in state/ and the repo itself, so the page can never show a number
+the outputs do not contain.
 """
 
 import argparse
-import csv
-import importlib.util
 import json
-import re
-from datetime import datetime, timezone
+import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
-import duckdb
+import pdfplumber
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from invoice_extract import publish, scorecard  # noqa: E402
+
 OUT = ROOT / "docs" / "data"
+DATA = ROOT / "data"
 CFG = json.loads((ROOT / "docs" / "scenario.json").read_text())
-DB = ROOT / "scenario.duckdb"
 STATE_FILE = ROOT / "state" / "loaded_files.json"
+EXTRACTED = ROOT / "state" / "extracted"
 INCOMING = ROOT / "incoming"
-INCOMING_GLOB = CFG.get("incoming", {}).get("glob", "*.csv")
+GOLDEN = ROOT / "golden" / "invoices.json"
+INCOMING_GLOB = CFG.get("incoming", {}).get("glob", "*.pdf")
 HISTORY_LIMIT = 12
-SOURCE_GLOBS = ["scripts/*.py", ".github/workflows/*.yml", "dbt_project.yml",
-                "profiles.yml", "seeds/*.yml", "seeds/*.csv", "macros/*.sql",
-                "models/**/*.sql", "models/**/*.yml", "tests/*.sql", "tests/*.yml"]
-
-
-def rows_of(con, sql: str) -> list[dict]:
-    cur = con.execute(sql)
-    cols = [d[0] for d in cur.description]
-    return [dict(zip(cols, r)) for r in cur.fetchall()]
+SOURCE_GLOBS = ["src/invoice_extract/*.py", "scripts/*.py", "tests/*.py",
+                ".github/workflows/*.yml", ".github/actions/ollama/action.yml",
+                "data/*.csv"]
+TABLES = ["invoices", "invoice_lines", "citations", "quarantine", "status"]
 
 
 def read_log(path: str | None) -> str:
-    p = Path(path) if path else None
-    return p.read_text(errors="replace").rstrip() if p and p.exists() else ""
+    file = Path(path) if path else None
+    return file.read_text(errors="replace").rstrip() if file and file.exists() else ""
 
 
-def load_hooks():
-    spec = importlib.util.spec_from_file_location("scenario", ROOT / "scripts" / "scenario.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+def next_file_preview(name: str | None) -> dict:
+    """The PDF at the head of the queue, as the text pdfplumber reads off it."""
+    if not name:
+        return {"name": None, "rows": [], "pages": []}
+    with pdfplumber.open(INCOMING / f"{name}.pdf") as pdf:
+        pages = [page.extract_text() or "" for page in pdf.pages]
+    return {"name": f"{name}.pdf", "rows": [], "pages": pages}
 
 
-def lineage() -> dict:
-    """Nodes and edges from target/manifest.json, layered by folder/type."""
-    mf = ROOT / "target" / "manifest.json"
-    if not mf.exists():
-        return {"nodes": [], "edges": []}
-    m = json.loads(mf.read_text())
-    nodes, edges = [], []
-    layer_of = {}
-    for uid, n in m["nodes"].items():
-        if n["resource_type"] not in ("model", "seed"):
-            continue
-        if n["resource_type"] == "seed":
-            layer = "seed"
-        else:
-            layer = Path(n["path"]).parts[0] if "/" in n["path"] else "models"
-        layer_of[uid] = layer
-        nodes.append({"id": n["name"], "layer": layer, "type": n["resource_type"],
-                      "path": ("seeds/" if layer == "seed" else "models/") + n["path"]})
-    for uid, n in m["nodes"].items():
-        if uid not in layer_of:
-            continue
-        for dep in n.get("depends_on", {}).get("nodes", []):
-            if dep in layer_of:
-                edges.append([m["nodes"][dep]["name"], n["name"]])
-    return {"nodes": nodes, "edges": edges, "layers": CFG["export"]["layers"]}
+def summary(tables: dict, card: dict, loaded: list[str], pending: list[str],
+            now: str) -> dict:
+    status = tables["status"]
+    citations = tables["citations"]
+    landed = [row for row in status if row["status"] == "landed"]
+    flagged = [row for row in tables["invoices"] if not row["is_total_consistent"]]
+    return {
+        "generated_at": now,
+        "files_loaded": loaded, "files_pending": pending,
+        "next_file": pending[0] if pending else None,
+        "row_counts": {name: len(rows) for name, rows in tables.items()},
+        "invoices_read": len(status),
+        "invoices_landed": len(landed),
+        "invoices_quarantined": len(status) - len(landed),
+        "fields_cited": sum(1 for c in citations if c["is_verified"]),
+        "fields_extracted": len(citations),
+        "totals_flagged": len(flagged),
+        "field_accuracy": card["field_accuracy"],
+        "citation_verified_rate": card["citation_verified_rate"],
+        "model": card["model"],
+    }
+
+
+def history_entry(action: str, loaded: list[str], tables: dict, now: str) -> dict:
+    """One row of the run log, one cell per pipeline step. It reads as a
+    sentence because that is what a reviewer scans."""
+    last = loaded[-1] if action != "reset" and loaded else None
+    counts = (f'{len(tables["invoices"])} invoices · '
+              f'{len(tables["invoice_lines"])} item rows · '
+              f'{len(tables["quarantine"])} quarantined')
+    if action == "reset":
+        return {"extract": "reset · queue and extractions cleared",
+                "verify": "nothing to check", "publish": "every output file empty",
+                "loaded_file": None, "verified": 0, "unverified": 0}
+    if last is None:
+        return {"extract": "every invoice is already extracted", "verify": "—",
+                "publish": counts, "loaded_file": None, "verified": 0, "unverified": 0}
+
+    record = json.loads((EXTRACTED / f"{last}.json").read_text())
+    cited = sum(1 for c in record["citations"] if c["verified"])
+    extract = (f"{last}.pdf · {record['model_name']} · {record['extract_seconds']}s · "
+               f"{record['tokens_per_second']} tok/s")
+    notes = [f"{cited}/{len(record['citations'])} values verified"]
+    if record["quarantine"]:
+        notes.append(f"{record['quarantine']['field']} "
+                     f"{record['quarantine']['reason'].replace('field_not_', 'not ')}")
+        notes.append("quarantined")
+    else:
+        if "total_mismatch" in record["flags"]:
+            notes.append("total mismatch flagged")
+        if "lines_incomplete" in record["flags"]:
+            notes.append("item rows incomplete")
+        notes.append("landed")
+    return {"extract": extract, "verify": " · ".join(notes), "publish": counts,
+            "loaded_file": last, "verified": cited,
+            "unverified": len(record["citations"]) - cited}
+
+
+def example(records: list[dict], loaded: list[str]) -> dict:
+    """One extracted invoice in full, for the walkthrough slide: the page text
+    pdfplumber produced and every field the model returned against it. Prefer an
+    invoice that shows both outcomes, a verified quote and an unverified one."""
+    candidates = [r for r in records if r["source_file"] in loaded]
+    if not candidates:
+        return {}
+    mixed = [r for r in candidates
+             if any(c["verified"] for c in r["citations"])
+             and not all(c["verified"] for c in r["citations"])]
+    multipage = [r for r in mixed if r["page_count"] > 1]
+    record = (multipage or mixed or candidates)[0]
+    return {
+        "source_file": record["source_file"],
+        "model": record["model_name"],
+        "pages": record["pages"],
+        "page_count": record["page_count"],
+        "extract_seconds": record["extract_seconds"],
+        "tokens_per_second": record["tokens_per_second"],
+        "status": "quarantined" if record["quarantine"] else "landed",
+        "citations": record["citations"],
+    }
+
+
+def prompts() -> dict:
+    """The two prompts read out of the source at publish time, so the slide can
+    never drift from the text that actually ran."""
+    source = (ROOT / "src" / "invoice_extract" / "extract.py").read_text()
+    out = {}
+    for name in ("HEADER_PROMPT", "LINES_PROMPT"):
+        body = source.split(f'{name} = """', 1)[1].split('"""', 1)[0]
+        out[name.lower()] = body.replace("{{", "{").replace("}}", "}")
+    return out
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--python-log")
-    ap.add_argument("--dbt-log")
-    ap.add_argument("--action", default="load_next")
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--python-log")
+    parser.add_argument("--action", default="load_next")
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    hooks = load_hooks()
 
     loaded = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else []
     all_files = sorted(p.stem for p in INCOMING.glob(INCOMING_GLOB))
-    queue = [f for f in all_files if f not in loaded]
-    next_file = queue[0] if queue else None
-    next_rows = []
-    if next_file and INCOMING_GLOB.endswith(".csv"):
-        with open(INCOMING / f"{next_file}.csv", newline="") as fh:
-            next_rows = list(csv.DictReader(fh))
+    pending = [name for name in all_files if name not in loaded]
+    now = datetime.now(UTC).isoformat(timespec="seconds")
 
-    dbt_text = read_log(args.dbt_log)
-    passed = failed = 0
-    for tok in dbt_text.split():
-        if tok.startswith("PASS="):
-            passed = int(tok.split("=")[1])
-        if tok.startswith("ERROR="):
-            failed = int(tok.split("=")[1])
+    tables = {name: publish.read_csv(DATA / f"{name}.csv") for name in TABLES}
+    records = publish.read_records(EXTRACTED, loaded)
+    card = scorecard.score(records, GOLDEN)
 
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    ctx = {"action": args.action, "loaded": loaded, "queue": queue,
-           "next_file": next_file, "passed": passed, "failed": failed, "cfg": CFG}
-
-    con = duckdb.connect(str(DB), read_only=True)
-    tables = {t: rows_of(con, f"select * from main.{t}") for t in CFG["export"]["tables"]}
-    relations = [r[0] for r in con.execute(
-        "select table_name from information_schema.tables where table_schema='main' "
-        "order by table_name").fetchall()]
-    model_data = {rel: rows_of(con, f"select * from main.{rel} order by all limit 120")
-                  for rel in relations}
-    audit = rows_of(con, "select * from audit.tbl_metadata_audit order by loaded_at desc limit 200") \
-        if con.execute("select count(*) from information_schema.tables where table_schema='audit'").fetchone()[0] else []
-    summary = {
-        "generated_at": now,
-        "files_loaded": loaded, "files_pending": queue, "next_file": next_file,
-        "row_counts": {t: len(r) for t, r in tables.items()},
-        **hooks.summary(con, ctx),
-    }
-    entry = {"at": now, "action": args.action, "passed": passed, "failed": failed,
-             **hooks.history(con, ctx)}
-    con.close()
+    entry = {"at": now, "action": args.action,
+             **history_entry(args.action, loaded, tables, now)}
+    entry["passed"] = entry.pop("verified")
+    entry["failed"] = entry.pop("unverified")
 
     previous = []
     log_file = OUT / "logs.json"
@@ -134,40 +179,29 @@ def main() -> None:
             previous = json.loads(log_file.read_text()).get("history", [])
         except (ValueError, OSError):
             previous = []
-    logs = {"generated_at": now, "action": args.action, "passed": passed, "failed": failed,
-            "history": (previous + [entry])[-HISTORY_LIMIT:],
-            "python": read_log(args.python_log), "dbt": dbt_text}
+    logs = {"generated_at": now, "action": args.action, "passed": entry["passed"],
+            "failed": entry["failed"], "history": (previous + [entry])[-HISTORY_LIMIT:],
+            "python": read_log(args.python_log)}
 
-    # Project source, published from the repo itself so the deck can never
-    # drift from the code. Compiled SQL is included where Jinja changed it.
-    files = sorted({p for g in SOURCE_GLOBS for p in ROOT.glob(g) if p.is_file()})
-    compiled = {}
-    for p in files:
-        rel = p.relative_to(ROOT).as_posix()
-        built = ROOT / "target" / "compiled" / CFG.get("dbt_project", "scenario") / rel
-        if built.is_file() and rel.startswith("models/"):
-            # Only models whose Jinja does more than ref()/source()/config():
-            # those are the ones where "what does this compile to" is a question.
-            src = re.sub(r"\{\{\s*config\([\s\S]*?\)\s*\}\}", "", p.read_text())
-            src = re.sub(r"\{\{\s*(ref|source)\([^}]*\)\s*\}\}", "", src)
-            if "{{" in src or "{%" in src:
-                compiled[rel] = built.read_text().strip()
+    # The source, published from the repo itself so the deck can never drift
+    # from the code. Nothing is generated here, so nothing is compiled.
+    files, seen = [], set()
+    for glob in SOURCE_GLOBS:
+        for path in sorted(ROOT.glob(glob)):
+            if path.is_file() and path not in seen:
+                seen.add(path)
+                files.append(path)
     models = {"files": [{"path": p.relative_to(ROOT).as_posix(), "sql": p.read_text()}
-                        for p in files], "compiled": compiled}
+                        for p in files], "compiled": {}}
 
-    # A scenario whose incoming files are not CSV describes its own preview.
-    next_preview = {"name": next_file, "rows": next_rows}
-    if hasattr(hooks, "next_file_preview"):
-        next_preview = hooks.next_file_preview(ctx) or next_preview
-
-    extra = hooks.extra(ctx) if hasattr(hooks, "extra") else {}
     for name, payload in [
-        *extra.items(),
-        ("summary.json", summary), ("tables.json", tables),
-        ("next_file.json", next_preview),
+        ("summary.json", summary(tables, card, loaded, pending, now)),
+        ("tables.json", tables),
+        ("next_file.json", next_file_preview(pending[0] if pending else None)),
         ("logs.json", logs), ("models.json", models),
-        ("model_data.json", model_data), ("lineage.json", lineage()),
-        ("audit.json", audit),
+        ("model_data.json", tables),
+        ("scorecard.json", card), ("example.json", example(records, loaded)),
+        ("prompts.json", prompts()),
     ]:
         (OUT / name).write_text(json.dumps(payload, indent=1, default=str) + "\n")
         print(f"wrote docs/data/{name}")

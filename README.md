@@ -2,14 +2,15 @@
 
 Accounts payable receives vendor invoices as PDFs in three different layouts, with
 three different date formats, a total that does not add up, an item row split across
-a page break, and one invoice whose total cell reads `TBD`. This pipeline reads each
-one with a local 3B model, checks every value it returns against the page it claims
-to have read it from, and lands only what it can trace.
+a page break, and one invoice whose total cell reads `TBD`. This is a standalone
+service that reads each one with a local 3B model, checks every value against the
+page it claims to have read it from, and writes plain CSV. No database, no
+warehouse, no scheduler: a folder of PDFs in, five files out.
 
 **[Live demo →](https://baybailz.github.io/data-engineering-scenario-pdf-ingestion/)** — a
 presentation and a working console. The Run button dispatches a GitHub Actions workflow
-that starts Ollama on the runner, extracts one invoice, runs `dbt build`, and publishes
-the result back to the page.
+that starts Ollama on the runner, extracts one invoice, verifies it, and commits the
+outputs back to the page.
 
 ## The hard part
 
@@ -27,7 +28,7 @@ in its own quote. The eight invoices are built to make that check earn its keep:
 | Invoice | The trap | What the check does with it |
 |---|---|---|
 | `inv_002` `inv_005` `inv_008` | every date is `DD/MM/YYYY` | the model likes to return `2026-05-07` for `05/07/2026`; that value is not in its own quote, so the date is re-read out of the quoted text |
-| `inv_004` | printed total 641.45, item rows add to 596.45 | when its five rows all cite cleanly it lands with `is_total_consistent = false`, and `dm_payables` counts it next to the money |
+| `inv_004` | printed total 641.45, item rows add to 596.45 | when its five rows all cite cleanly it lands with `is_total_consistent = false`, next to the money in `invoices.csv` |
 | `inv_005` | an item row split across a page break, amounts on page 2 | page attribution is where a 3B model actually breaks: quotes taken off page 2 and labelled page 1 fail |
 | `inv_006` | no due date printed at all | `has_due_date = false`, lands; a due date invented for it would fail its own quote |
 | `inv_007` | the total cell reads `TBD` | cited correctly and still unusable → **quarantined**, `field_not_readable` |
@@ -42,22 +43,23 @@ quoted from. The console's scorecard tab carries the current numbers.
 
 1. **Generate** — `scripts/make_invoices.py` draws eight invoices in three layouts with
    reportlab and writes the golden answer key. Deterministic; run once, committed.
-2. **Extract** — `scripts/run.py` pulls the next PDF, reads the text of each page with
-   pdfplumber, and sends it to Ollama twice: once for the six header fields, once for the
-   item table. JSON schema on the response, temperature 0, a retry at a warmer temperature
-   when the citation check comes back short, and a wall-clock budget on the retries.
-3. **Check** — every quote must occur on the page the model named, every value must occur
-   in its own quote and parse to its type, and the number of item rows returned must match
-   the number of rows the page structurally has. A field that fails is nulled and flagged;
-   an invoice missing one of the five required fields goes to `invoice_quarantine` with the
-   field, the reason and the offending quote.
-4. **Land** — the results become four seeds (`invoice_landing`, `invoice_line_landing`,
-   `invoice_field_citation`, `invoice_quarantine`), rebuilt from `state/extracted/*.json`
-   so the seeds are a pure function of state and a re-run costs nothing.
-5. **Build** — dbt: stage → transform (validations as columns) → conformed (`fact_invoice`
-   incremental on `invoice_key`, `dim_field_citation` as the audit trail) → `dm_payables`.
-   68 tests, including one that fails the build if a landed invoice is missing a verified
-   citation, and one that fails it if the consistency flag disagrees with the arithmetic.
+2. **Extract** — `extract.py` reads the text of each page with pdfplumber and sends it to
+   Ollama twice: once for the six header fields, once for the item table. JSON schema on
+   the response, temperature 0, a retry at a warmer temperature when the citation check
+   comes back short, and a wall-clock budget on the retries.
+3. **Verify** — `verify.py` requires every quote to occur on the page the model named,
+   every value to occur in its own quote and parse to its type, and the number of item
+   rows returned to match the number the page structurally has. A field that fails is
+   nulled and flagged; an invoice missing one of the five required fields is quarantined
+   with the field, the reason and the offending quote.
+4. **Publish** — `publish.py` rewrites `data/*.csv` from `state/extracted/*.json`, so the
+   outputs are a pure function of the state directory and a re-run costs nothing.
+5. **Score** — `scorecard.py` compares what landed against the golden set: field accuracy,
+   citation rate, and whether the right invoice was quarantined.
+
+The tests never call a model. `verify.py` and `scorecard.py` are pure Python, and the
+model call is stubbed with a fake Ollama, so CI runs `ruff` and 40 tests in about a
+minute and never pulls 2 GB.
 
 ## What it costs
 
@@ -68,31 +70,27 @@ quoted from. The console's scorecard tab carries the current numbers.
 | generation | 108–112 tok/s | 13.6–15.7 tok/s |
 | Ollama up with the model restored | already running | ~50 s |
 | one invoice, extraction only | 5–14 s typical, 67 s worst case | 48–70 s |
-| whole dispatch, checkout to commit | — | 2 min 40 s to 3 min 30 s |
+| whole dispatch, checkout to commit | — | 2 min 10 s to 3 min |
 
 The runner generates about seven times slower than this box, which is the whole tuning
 problem. Retries are bounded by a wall clock, not a count (`EXTRACT_BUDGET_S`, 90 s), and
 `num_predict` is capped at 500 tokens for the header and 1100 for the item table. Before
 those caps the six-row two-page invoice spent 298 seconds on the runner, and timed out its
-HTTP call on the try before that. With them the longest extraction is 70 seconds, and
-restoring the model cache is the part that varies. CI does not run the model at all: it
-builds and tests the committed extractions in about 40 seconds.
+HTTP call on the try before that. With them the longest extraction is 70 seconds.
 
 ## Layout
 
 ```
-incoming/          inv_001.pdf … inv_008.pdf, the raw data
-golden/            invoices.json, the true value of every field
-scripts/           make_invoices.py · run.py (extract + check) · scenario.py (scorecard)
-state/extracted/   one JSON record per document: pages, citations, values, flags
-seeds/             the landing tables run.py rebuilds
-models/stage/      rename and type: invoice, line, citation, quarantine
-models/transform/  trn_tbl_invoice — is_total_consistent · has_due_date · all_fields_cited
-models/conformed/  dim_vendor · fact_invoice · fact_invoice_line
-                   dim_invoice_status · dim_field_citation
-models/datamart/   dm_payables — open totals by vendor and due bucket
-tests/             landed invoices are fully cited · the total flag matches the arithmetic
-docs/              the presentation and console, published by Pages
+incoming/            inv_001.pdf … inv_008.pdf, the raw data
+golden/              invoices.json, the true value of every field
+src/invoice_extract/ extract.py (pdfplumber + Ollama) · verify.py (the citation check)
+                     publish.py (the CSVs) · scorecard.py (against the golden set)
+scripts/             run.py — one document end to end · make_invoices.py · export_json.py
+state/extracted/     one JSON record per document: pages, citations, values, flags
+data/                invoices.csv · invoice_lines.csv · citations.csv
+                     quarantine.csv · status.csv — the deliverable
+tests/               the check, the scorecard math, extract.py against a fake Ollama
+docs/                the presentation and console, published by Pages
 ```
 
 ## Run it
@@ -100,9 +98,9 @@ docs/              the presentation and console, published by Pages
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 curl localhost:11434/api/pull -d '{"name":"qwen2.5:3b"}'
-export DBT_PROFILES_DIR=.
-.venv/bin/python scripts/run.py --action reset && .venv/bin/dbt build --select tag:scenario --full-refresh
-.venv/bin/python scripts/run.py --action load_next && .venv/bin/dbt build --select tag:scenario
+.venv/bin/pytest -q
+.venv/bin/python scripts/run.py --action reset
+.venv/bin/python scripts/run.py --action load_next
 .venv/bin/python scripts/export_json.py --action load_next
 ```
 

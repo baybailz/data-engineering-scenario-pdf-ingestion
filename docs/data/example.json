@@ -1,254 +1,125 @@
 {
- "source_file": "inv_005",
+ "source_file": "inv_003",
  "model": "qwen2.5:3b",
  "pages": [
-  "Baltic Supply GmbH\nRechnung\nHafenstrasse 44, 20457 Hamburg, Germany\nInvoice # BAL-2026-0203\nDate 17/07/2026\nPayment due 16/08/2026\nCurrency EUR\nBilled to Meridian Manufacturing Co., 600 Congress Ave, Floor 12\nPosition Menge / Qty Unit Price Line Total\nAluminium profile 45x45, 3m 18 31.40 565.20\nCorner bracket 45 series 72 3.05 219.60\nT-slot nut M10 180 0.48 86.40\nHinge 45 series, zinc 24 7.90 189.60\nPrecision bearing assembly, 40 mm bore",
-  "Invoice BAL-2026-0203 \u2014 page 2 of 2 (continued)\nPosition Menge / Qty Unit Price Line Total\n(continued from page 1) 12 84.50 1,014.00\nLinear rail 20mm, 1.5m 6 96.25 577.50\nGesamt / Total EUR 2,652.30\nZahlbar innerhalb 30 Tagen. IBAN DE44 2005 0550 1234 5678 90."
+  "CASCADE INDUSTRIAL SUPPLY\n8801 SE Foster Road, Portland, OR 97266\nINVOICE NUMBER ISSUED DUE CURRENCY\nCIS-90114 09 Jul 2026 08 Aug 2026 USD\nSold to Meridian Manufacturing Co., 600 Congress Ave, Floor 12, Austin, TX 78701\nITEM QTY RATE EXTENDED\nNitrile gloves, size large 40 11.25 450.00\nSafety glasses, clear AF 60 4.80 288.00\nTOTAL DUE USD 738.00\nQuestions: ap@cascadeindustrial.example, terms net 30"
  ],
- "page_count": 2,
- "extract_seconds": 112.5,
- "tokens_per_second": 11.0,
+ "page_count": 1,
+ "extract_seconds": 13.3,
+ "tokens_per_second": 110.2,
  "status": "quarantined",
  "citations": [
   {
    "field": "invoice_number",
-   "value": "BAL-2026-0203",
+   "value": "CIS-90114",
    "page": 1,
-   "quote": "Invoice # BAL-2026-0203",
+   "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "vendor_name",
-   "value": "Baltic Supply GmbH",
+   "value": "CASCADE INDUSTRIAL SUPPLY",
    "page": 1,
-   "quote": "Baltic Supply GmbH",
-   "quote_found": true,
-   "verified": true
+   "quote": "",
+   "quote_found": false,
+   "verified": false
   },
   {
    "field": "invoice_date",
-   "value": "17/07/2026",
+   "value": "09 Jul 2026",
    "page": 1,
-   "quote": "Date 17/07/2026",
+   "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "due_date",
-   "value": "16/08/2026",
+   "value": "08 Aug 2026",
    "page": 1,
-   "quote": "Payment due 16/08/2026",
+   "quote": "INVOICE NUMBER ISSUED DUE CURRENCY CIS-90114 09 Jul 2026 08 Aug 2026 USD",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "currency",
-   "value": "EUR",
+   "value": "USD",
    "page": 1,
-   "quote": "Currency EUR",
-   "quote_found": true,
-   "verified": true
-  },
-  {
-   "field": "total",
-   "value": "2,652.30",
-   "page": 1,
-   "quote": "Gesamt / Total EUR 2,652.30",
+   "quote": "",
    "quote_found": false,
    "verified": false
   },
   {
-   "field": "line.1.description",
-   "value": "Aluminium profile 45x45, 3m",
+   "field": "total",
+   "value": "738.00",
    "page": 1,
-   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "quote": "TOTAL DUE USD 738.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.1.description",
+   "value": "Nitrile gloves, size large",
+   "page": 1,
+   "quote": "Nitrile gloves, size large 40 11.25 450.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.1.qty",
-   "value": 18,
+   "value": 40,
    "page": 1,
-   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "quote": "Nitrile gloves, size large 40 11.25 450.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.1.unit_price",
-   "value": 31.4,
+   "value": 11.25,
    "page": 1,
-   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "quote": "Nitrile gloves, size large 40 11.25 450.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.1.line_total",
-   "value": 565.2,
+   "value": 450.0,
    "page": 1,
-   "quote": "Aluminium profile 45x45, 3m 18 31.40 565.20",
+   "quote": "Nitrile gloves, size large 40 11.25 450.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.2.description",
-   "value": "Corner bracket 45 series",
+   "value": "Safety glasses, clear AF",
    "page": 1,
-   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "quote": "Safety glasses, clear AF 60 4.80 288.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.2.qty",
-   "value": 72,
+   "value": 60,
    "page": 1,
-   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "quote": "Safety glasses, clear AF 60 4.80 288.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.2.unit_price",
-   "value": 3.05,
+   "value": 4.8,
    "page": 1,
-   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "quote": "Safety glasses, clear AF 60 4.80 288.00",
    "quote_found": true,
    "verified": true
   },
   {
    "field": "line.2.line_total",
-   "value": 219.6,
+   "value": 288.0,
    "page": 1,
-   "quote": "Corner bracket 45 series 72 3.05 219.60",
+   "quote": "Safety glasses, clear AF 60 4.80 288.00",
    "quote_found": true,
    "verified": true
-  },
-  {
-   "field": "line.3.description",
-   "value": "T-slot nut M10",
-   "page": 1,
-   "quote": "T-slot nut M10 180 0.48 86.40",
-   "quote_found": true,
-   "verified": true
-  },
-  {
-   "field": "line.3.qty",
-   "value": 180,
-   "page": 1,
-   "quote": "T-slot nut M10 180 0.48 86.40",
-   "quote_found": true,
-   "verified": true
-  },
-  {
-   "field": "line.3.unit_price",
-   "value": 0.48,
-   "page": 1,
-   "quote": "T-slot nut M10 180 0.48 86.40",
-   "quote_found": true,
-   "verified": true
-  },
-  {
-   "field": "line.3.line_total",
-   "value": 86.4,
-   "page": 1,
-   "quote": "T-slot nut M10 180 0.48 86.40",
-   "quote_found": true,
-   "verified": true
-  },
-  {
-   "field": "line.4.description",
-   "value": "Hinge 45 series, zinc",
-   "page": 1,
-   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
-   "quote_found": true,
-   "verified": true
-  },
-  {
-   "field": "line.4.qty",
-   "value": 24,
-   "page": 1,
-   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
-   "quote_found": true,
-   "verified": true
-  },
-  {
-   "field": "line.4.unit_price",
-   "value": 7.9,
-   "page": 1,
-   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
-   "quote_found": true,
-   "verified": true
-  },
-  {
-   "field": "line.4.line_total",
-   "value": 189.6,
-   "page": 1,
-   "quote": "Hinge 45 series, zinc 24 7.90 189.60",
-   "quote_found": true,
-   "verified": true
-  },
-  {
-   "field": "line.5.description",
-   "value": "Precision bearing assembly, 40 mm bore",
-   "page": 1,
-   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
-   "quote_found": false,
-   "verified": false
-  },
-  {
-   "field": "line.5.qty",
-   "value": 12,
-   "page": 1,
-   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
-   "quote_found": false,
-   "verified": false
-  },
-  {
-   "field": "line.5.unit_price",
-   "value": 84.5,
-   "page": 1,
-   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
-   "quote_found": false,
-   "verified": false
-  },
-  {
-   "field": "line.5.line_total",
-   "value": 1,
-   "page": 1,
-   "quote": "Precision bearing assembly, 40 mm bore 12 84.50 1,014.00",
-   "quote_found": false,
-   "verified": false
-  },
-  {
-   "field": "line.6.description",
-   "value": "Linear rail 20mm, 1.5m",
-   "page": 1,
-   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
-   "quote_found": false,
-   "verified": false
-  },
-  {
-   "field": "line.6.qty",
-   "value": 6,
-   "page": 1,
-   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
-   "quote_found": false,
-   "verified": false
-  },
-  {
-   "field": "line.6.unit_price",
-   "value": 96.25,
-   "page": 1,
-   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
-   "quote_found": false,
-   "verified": false
-  },
-  {
-   "field": "line.6.line_total",
-   "value": 577.5,
-   "page": 1,
-   "quote": "Linear rail 20mm, 1.5m 6 96.25 577.50",
-   "quote_found": false,
-   "verified": false
   }
  ]
 }

@@ -1,7 +1,5 @@
-target/
-dbt_packages/
-logs/
-*.duckdb.wal
 .venv/
 __pycache__/
+.pytest_cache/
+.ruff_cache/
 .user.yml

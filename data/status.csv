@@ -1,0 +1,4 @@
+source_file,status,reason,failed_field,detail
+inv_001,landed,,,
+inv_002,landed,,,
+inv_003,quarantined,field_not_found,vendor_name,the model found no text for this field
