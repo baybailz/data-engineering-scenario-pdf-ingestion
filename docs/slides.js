@@ -88,12 +88,15 @@ window.SLIDES = [
       <td class="mono${c.verified ? ' faded' : ''}">page ${S.esc(c.page ?? '—')}
         ${c.verified ? '✓' : '✗'}</td>
       <td class="mono">${S.esc(clip(c.quote))}</td></tr>`).join('');
+    const missed = ex.citations.some(c => !c.verified);
     return `<h2>One invoice, checked</h2>
       <p class="lead">${m(ex.source_file + '.pdf')} · ${ex.page_count} pages ·
         ${S.esc(ex.model)} · ${ex.extract_seconds}s. Left, the text pdfplumber reads.
-        Right, what the model said and the line it says each value came from. Highlighted rows
-        quote something that is not on the page the model named. Those values are dropped, and
-        an invoice missing a required field never lands.</p>
+        Right, what the model said and the line it says each value came from. ${missed
+          ? `Highlighted rows quote something that is not on the page the model named. Those
+             values are dropped, and an invoice missing a required field never lands.`
+          : `Every quote here was found on the page it named. A quote that is not gets its value
+             dropped, and an invoice missing a required field never lands.`}</p>
       ${two(`${S.codePanel(ex.source_file + '.pdf', 'pdfplumber, page by page', text, 'txt', 430)}
         ${verdict(['Field', 'Page · found', 'Quote the model returned'], body)}`,
         '0.85fr 1.15fr')}`;}},
@@ -128,11 +131,16 @@ window.SLIDES = [
     // Name the invoice that was fully cited and still wrong, when there is one:
     // it is the whole argument for checking the totals as well as the quotes.
     const wrong = c.rows.find(r => r.citations_verified === r.citations && r.field_accuracy < 1);
+    const clean = c.field_accuracy === 1 && c.citation_verified_rate === 1;
     return `<h2>The scorecard</h2>
       <p class="lead">${c.fields_correct} of ${c.fields_scored} fields correct
         (${pctv(c.field_accuracy)}), ${pctv(c.citation_verified_rate)} of them traceable to the
-        page they were quoted from. A 3B model on a CPU runner is not an OCR vendor: it drops an
-        item row and it reads a total off the wrong page.${wrong
+        page they were quoted from. ${clean
+          ? `That holds while the queue is on the easy layouts. A 3B model on a CPU runner is not
+             an OCR vendor, and the invoices still waiting are the ones built to break it: a page
+             break through an item row, a total that does not add up, a total cell reading TBD.`
+          : `A 3B model on a CPU runner is not an OCR vendor: it drops an item row and it reads a
+             total off the wrong page.`}${wrong
           ? ` On ${m(wrong.source_file)} every quote checked out and a value beside one of them
             was still wrong.` : ''} A citation proves where a value came from, not that it is
         right. That is why the totals are also checked against the item rows.</p>
