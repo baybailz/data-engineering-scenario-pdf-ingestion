@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-08-22T00:07:50+00:00",
- "action": "reset",
- "passed": 0,
+ "generated_at": "2026-08-22T00:10:33+00:00",
+ "action": "load_next",
+ "passed": 18,
  "failed": 0,
  "history": [
   {
@@ -13,7 +13,17 @@
    "loaded_file": null,
    "passed": 0,
    "failed": 0
+  },
+  {
+   "at": "2026-08-22T00:10:33+00:00",
+   "action": "load_next",
+   "extract": "inv_001.pdf \u00b7 qwen2.5:3b \u00b7 68.4s \u00b7 14.0 tok/s",
+   "verify": "18/18 values verified \u00b7 landed",
+   "publish": "1 invoices \u00b7 3 item rows \u00b7 0 quarantined",
+   "loaded_file": "inv_001",
+   "passed": 18,
+   "failed": 0
   }
  ],
- "python": "[reset] queue, extractions and outputs cleared\n[publish] data/invoices.csv \u00b7 0 rows\n[publish] data/invoice_lines.csv \u00b7 0 rows\n[publish] data/citations.csv \u00b7 0 rows\n[publish] data/quarantine.csv \u00b7 0 rows\n[publish] data/status.csv \u00b7 0 rows"
+ "python": "[pickup] inv_001.pdf\n[extract] qwen2.5:3b \u00b7 68.4s \u00b7 14.0 tok/s \u00b7 2 call(s)\n[verify] 18/18 fields verified against 1 page(s)\n[landed] NT-4471 \u00b7 USD 241.00\n[publish] data/invoices.csv \u00b7 1 rows\n[publish] data/invoice_lines.csv \u00b7 3 rows\n[publish] data/citations.csv \u00b7 18 rows\n[publish] data/quarantine.csv \u00b7 0 rows\n[publish] data/status.csv \u00b7 1 rows"
 }

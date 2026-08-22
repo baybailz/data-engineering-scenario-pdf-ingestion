@@ -1,1 +1,2 @@
 source_file,invoice_number,vendor_name,invoice_date,due_date,currency,total_amount,line_count,line_total_sum,field_count,verified_field_count,page_count,expected_line_count,is_total_consistent,has_due_date,all_fields_cited,are_lines_complete,model_name,extract_seconds,tokens_per_second
+inv_001,NT-4471,Northwind Traders,2026-07-02,2026-08-01,USD,241.00,3,241.00,18,18,1,3,true,true,true,true,qwen2.5:3b,68.4,14.0

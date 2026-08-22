@@ -1,7 +1,226 @@
 {
- "invoices": [],
- "invoice_lines": [],
- "citations": [],
+ "invoices": [
+  {
+   "source_file": "inv_001",
+   "invoice_number": "NT-4471",
+   "vendor_name": "Northwind Traders",
+   "invoice_date": "2026-07-02",
+   "due_date": "2026-08-01",
+   "currency": "USD",
+   "total_amount": 241.0,
+   "line_count": 3,
+   "line_total_sum": 241.0,
+   "field_count": 18,
+   "verified_field_count": 18,
+   "page_count": 1,
+   "expected_line_count": 3,
+   "is_total_consistent": true,
+   "has_due_date": true,
+   "all_fields_cited": true,
+   "are_lines_complete": true,
+   "model_name": "qwen2.5:3b",
+   "extract_seconds": 68.4,
+   "tokens_per_second": 14.0
+  }
+ ],
+ "invoice_lines": [
+  {
+   "source_file": "inv_001",
+   "line_num": 1,
+   "description": "Hex bolt M10x50, zinc",
+   "qty": 200.0,
+   "unit_price": 0.42,
+   "line_total": 84.0
+  },
+  {
+   "source_file": "inv_001",
+   "line_num": 2,
+   "description": "Steel washer M10",
+   "qty": 500.0,
+   "unit_price": 0.08,
+   "line_total": 40.0
+  },
+  {
+   "source_file": "inv_001",
+   "line_num": 3,
+   "description": "Threadlocker 243, 50ml",
+   "qty": 12.0,
+   "unit_price": 9.75,
+   "line_total": 117.0
+  }
+ ],
+ "citations": [
+  {
+   "source_file": "inv_001",
+   "field": "invoice_number",
+   "field_value": "NT-4471",
+   "page_number": 1,
+   "quote": "Invoice No.: NT-4471",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_001",
+   "field": "vendor_name",
+   "field_value": "Northwind Traders",
+   "page_number": 1,
+   "quote": "Northwind Traders",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_001",
+   "field": "invoice_date",
+   "field_value": "2026-07-02",
+   "page_number": 1,
+   "quote": "Invoice Date: 2026-07-02",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_001",
+   "field": "due_date",
+   "field_value": "2026-08-01",
+   "page_number": 1,
+   "quote": "Payment Due: 2026-08-01",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_001",
+   "field": "currency",
+   "field_value": "USD",
+   "page_number": 1,
+   "quote": "Currency: USD",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_001",
+   "field": "total",
+   "field_value": "241.00",
+   "page_number": 1,
+   "quote": "Invoice Total USD 241.00",
+   "is_verified": true,
+   "is_line_field": false
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.1.description",
+   "field_value": "Hex bolt M10x50, zinc",
+   "page_number": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.1.qty",
+   "field_value": 200,
+   "page_number": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.1.unit_price",
+   "field_value": "0.42",
+   "page_number": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.1.line_total",
+   "field_value": "84.0",
+   "page_number": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.2.description",
+   "field_value": "Steel washer M10",
+   "page_number": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.2.qty",
+   "field_value": 500,
+   "page_number": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.2.unit_price",
+   "field_value": "0.08",
+   "page_number": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.2.line_total",
+   "field_value": "40.0",
+   "page_number": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.3.description",
+   "field_value": "Threadlocker 243, 50ml",
+   "page_number": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.3.qty",
+   "field_value": 12,
+   "page_number": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.3.unit_price",
+   "field_value": "9.75",
+   "page_number": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "is_verified": true,
+   "is_line_field": true
+  },
+  {
+   "source_file": "inv_001",
+   "field": "line.3.line_total",
+   "field_value": "117.0",
+   "page_number": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "is_verified": true,
+   "is_line_field": true
+  }
+ ],
  "quarantine": [],
- "status": []
+ "status": [
+  {
+   "source_file": "inv_001",
+   "status": "landed",
+   "reason": null,
+   "failed_field": null,
+   "detail": null
+  }
+ ]
 }

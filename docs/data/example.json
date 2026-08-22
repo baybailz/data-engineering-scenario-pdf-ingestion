@@ -1,1 +1,157 @@
-{}
+{
+ "source_file": "inv_001",
+ "model": "qwen2.5:3b",
+ "pages": [
+  "Northwind Traders\n1420 Kirkland Ave, Suite 300\nSeattle, WA 98109\nINVOICE\nInvoice No.: NT-4471\nInvoice Date: 2026-07-02\nPayment Due: 2026-08-01\nCurrency: USD\nBill To: Meridian Manufacturing Co.\n600 Congress Ave, Floor 12, Austin, TX 78701\nDescription Qty Unit Price Amount\nHex bolt M10x50, zinc 200 0.42 84.00\nSteel washer M10 500 0.08 40.00\nThreadlocker 243, 50ml 12 9.75 117.00\nInvoice Total USD 241.00\nNet 30. Remit to Northwind Traders, account 8841-22190."
+ ],
+ "page_count": 1,
+ "extract_seconds": 68.4,
+ "tokens_per_second": 14.0,
+ "status": "landed",
+ "citations": [
+  {
+   "field": "invoice_number",
+   "value": "NT-4471",
+   "page": 1,
+   "quote": "Invoice No.: NT-4471",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "vendor_name",
+   "value": "Northwind Traders",
+   "page": 1,
+   "quote": "Northwind Traders",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "invoice_date",
+   "value": "2026-07-02",
+   "page": 1,
+   "quote": "Invoice Date: 2026-07-02",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "due_date",
+   "value": "2026-08-01",
+   "page": 1,
+   "quote": "Payment Due: 2026-08-01",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "currency",
+   "value": "USD",
+   "page": 1,
+   "quote": "Currency: USD",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "total",
+   "value": "241.00",
+   "page": 1,
+   "quote": "Invoice Total USD 241.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.1.description",
+   "value": "Hex bolt M10x50, zinc",
+   "page": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.1.qty",
+   "value": 200,
+   "page": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.1.unit_price",
+   "value": 0.42,
+   "page": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.1.line_total",
+   "value": 84.0,
+   "page": 1,
+   "quote": "Hex bolt M10x50, zinc 200 0.42 84.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.2.description",
+   "value": "Steel washer M10",
+   "page": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.2.qty",
+   "value": 500,
+   "page": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.2.unit_price",
+   "value": 0.08,
+   "page": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.2.line_total",
+   "value": 40.0,
+   "page": 1,
+   "quote": "Steel washer M10 500 0.08 40.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.3.description",
+   "value": "Threadlocker 243, 50ml",
+   "page": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.3.qty",
+   "value": 12,
+   "page": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.3.unit_price",
+   "value": 9.75,
+   "page": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "quote_found": true,
+   "verified": true
+  },
+  {
+   "field": "line.3.line_total",
+   "value": 117.0,
+   "page": 1,
+   "quote": "Threadlocker 243, 50ml 12 9.75 117.00",
+   "quote_found": true,
+   "verified": true
+  }
+ ]
+}
